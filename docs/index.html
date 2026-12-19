@@ -1,289 +1,336 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A6344E'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='17' font-weight='800' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
   <title>AtomWeaver — Physics-Guided Foundation Model for Electron Microscopy</title>
-  <meta name="description" content="One Physics-Guided Model. Zero Negative Transfer. Dormant Micrographs to Atomic Laws. Official project portal for AtomWeaver V5-Ultra and AtomWeaver-OpenEM v1.2." />
+  <meta name="description" content="One Physics-Guided Model. Zero Negative Transfer. Dormant Micrographs to Atomic Laws. Official interactive portal for AtomWeaver V5-Ultra and AtomWeaver-OpenEM v1.2." />
   <style>
     :root {
-      --bg: #FCFBF7;
-      --bg-soft: #F5F1E8;
+      --paper: #FCFBF7;
+      --paper-soft: #F5F1E8;
+      --paper-pill: #ECE6D8;
       --card: #FFFFFF;
-      --ink: #1A202C;
-      --ink-body: #334155;
-      --muted: #64748B;
-      --rose: #B8525A;
-      --rose-dark: #973D45;
-      --rose-soft: #FDF2F3;
-      --slate: #5882A6;
-      --slate-dark: #3E6485;
-      --slate-soft: #EFF5FA;
-      --safe: #1F7A5A;
-      --border: #E2E8F0;
-      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Georgia", "Times New Roman", serif;
+      --rule: #E4DECB;
+      --frame: #CFC7B2;
+      --ink: #1A1D24;
+      --ink-body: #4A4E5A;
+      --muted: #6E727F;
+
+      /* Three concept-role semantic colors unified across prose, SVGs, labs & tables */
+      --blue: #245885;
+      --blue-soft: #EDF4FA;
+      --crimson: #A6344E;
+      --crimson-soft: #F9EDF0;
+      --emerald: #2E6F5E;
+      --emerald-soft: #EBF4F1;
+
+      --radius: 14px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", "Songti SC", serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--slate-dark); text-decoration: none; }
-    a:hover { color: var(--rose); }
+    .t-num { color: var(--blue); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .t-event { color: var(--crimson); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .t-safe { color: var(--emerald); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
 
-    /* Top Nav */
-    .topbar {
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--crimson); }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .ico {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      vertical-align: -3px;
+    }
+
+    /* Sticky Editorial Header */
+    header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(252, 251, 247, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      background: rgba(252, 251, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
     }
-    .topbar-inner {
-      max-width: 1180px;
+    .nav-inner {
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .brand-dot {
-      width: 11px; height: 11px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--rose), var(--slate));
+    .brand-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
     }
     .nav-links {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 18px;
+      font-size: 14px;
       font-weight: 600;
     }
-    .nav-links a { color: var(--ink-body); }
-    .nav-links a:hover { color: var(--rose); }
-
-    /* Container */
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-
-    /* Hero */
-    .hero {
-      padding: 52px 0 38px;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 12% 18%, rgba(184, 82, 90, 0.06), transparent 42%),
-                  radial-gradient(circle at 88% 12%, rgba(88, 130, 166, 0.08), transparent 44%),
-                  var(--bg);
-    }
-    .venue-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .nav-links a { color: var(--ink-body); white-space: nowrap; }
+    .nav-links a:hover { color: var(--crimson); }
+    .lang-btn {
+      border: 1px solid var(--frame);
+      background: var(--paper-soft);
+      color: var(--ink);
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--rose-soft);
-      color: var(--rose-dark);
-      font-size: 0.82rem;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1px solid rgba(184, 82, 90, 0.22);
+      cursor: pointer;
+      white-space: nowrap;
     }
-    h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      line-height: 1.2;
-      margin: 18px 0 12px;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-    }
-    .slogan {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--rose-dark);
-      margin: 0 0 16px;
-    }
-    .authors {
-      font-size: 0.98rem;
-      color: var(--ink-body);
-      margin: 0 0 6px;
-    }
-    .authors sup { color: var(--rose); font-weight: 700; }
-    .affils {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin: 0 0 24px;
+    .lang-btn:hover { background: var(--paper-pill); border-color: var(--crimson); color: var(--crimson); }
+    @media (max-width: 820px) {
+      .nav-inner { padding: 10px 16px; gap: 10px; }
+      .brand-tag { display: none; }
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 12px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { font-size: 13px; }
     }
 
-    .cta-row {
+    /* Golden-Ratio Hero: 0.78fr : 1.22fr */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 46px 24px 44px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 36px;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 18px 34px; gap: 24px; }
+    }
+    .venue-line {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .hero-slogan {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--crimson);
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--ink-body);
+      margin: 0 0 16px;
+      max-width: 56ch;
+    }
+    .authors-block {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 22px;
+    }
+    .authors-block strong { color: var(--ink-body); font-weight: 600; }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 30px;
+      gap: 10px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
+      font-size: 14px;
       font-weight: 700;
-      font-size: 0.93rem;
-      border: 1px solid var(--border);
+      border: 1px solid var(--frame);
       background: var(--card);
       color: var(--ink);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-      border-color: var(--slate);
-      color: var(--ink);
-    }
+    .btn:hover { background: var(--paper-soft); border-color: var(--blue); color: var(--ink); }
     .btn-primary {
-      background: var(--rose);
-      border-color: var(--rose);
+      background: var(--crimson);
+      border-color: var(--crimson);
       color: #FFFFFF;
     }
-    .btn-primary:hover { background: var(--rose-dark); border-color: var(--rose-dark); color: #FFFFFF; }
-    .btn-slate {
-      background: var(--slate);
-      border-color: var(--slate);
-      color: #FFFFFF;
-    }
-    .btn-slate:hover { background: var(--slate-dark); border-color: var(--slate-dark); color: #FFFFFF; }
+    .btn-primary:hover { background: #8E2840; border-color: #8E2840; color: #FFFFFF; }
 
-    /* KPI Ribbon */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-top: 8px;
-    }
-    .kpi {
+    .video-stage {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--frame);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 30px rgba(26, 29, 36, 0.07);
     }
-    .kpi-val {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--rose);
-      line-height: 1.2;
-      font-family: var(--font-mono);
-    }
-    .kpi:nth-child(even) .kpi-val { color: var(--slate-dark); }
-    .kpi-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
-
-    /* Sections */
-    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
-    .sec-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--rose);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    h2 {
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
-      margin: 6px 0 10px;
-      color: var(--ink);
-    }
-    .sec-lead { color: var(--ink-body); max-width: 820px; margin: 0 0 26px; }
-
-    /* Video Card */
-    .video-shell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-    .video-shell video {
+    .video-stage video {
       width: 100%;
-      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
       display: block;
-      background: #141922;
+      background: #E9EEF2;
     }
-    .video-meta {
+    .video-caption {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 6px 2px;
-      font-size: 0.88rem;
+      gap: 10px;
+      padding: 10px 4px 2px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
-    /* Interactive Swipe Inspector */
-    .demo-tabs {
+    /* Main Q1-Q6 Scientific Narrative Ladder */
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+    @media (max-width: 640px) { main { padding: 0 18px 52px; } }
+
+    .qa-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 72px;
+    }
+    .qa-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .qa-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+      line-height: 1.24;
+      margin: 0 0 14px;
+      color: var(--ink);
+      max-width: 36ch;
+    }
+    .qa-prose {
+      font-size: 16px;
+      color: var(--ink-body);
+      max-width: 78ch;
+      margin: 0 0 24px;
+    }
+
+    /* Workbench / Lab Container */
+    .workbench {
+      background: var(--paper-soft);
+      border: 1px solid var(--frame);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    @media (max-width: 640px) { .workbench { padding: 15px; } }
+
+    .seg-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
-    .demo-tab {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .seg-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--frame);
       background: var(--card);
       color: var(--ink-body);
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .demo-tab.active {
-      background: var(--rose);
-      border-color: var(--rose);
+    .seg-btn[aria-selected="true"], .seg-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
       color: #FFFFFF;
     }
-    .demo-grid {
+
+    /* Q1: Swipe Inspector Grid */
+    .swipe-grid {
       display: grid;
-      grid-template-columns: minmax(300px, 1.08fr) minmax(290px, 0.92fr);
-      gap: 24px;
+      grid-template-columns: minmax(280px, 1.05fr) minmax(280px, 0.95fr);
+      gap: 22px;
       align-items: start;
     }
-    @media (max-width: 860px) { .demo-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .swipe-grid { grid-template-columns: 1fr; } }
 
-    .swipe-card, .telemetry-card {
+    .panel-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px;
     }
     .swipe-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      background: #0F1419;
+      background: #12161E;
       user-select: none;
     }
     .swipe-stage img {
@@ -294,245 +341,275 @@
       object-fit: cover;
       pointer-events: none;
     }
-    .swipe-after-wrap {
+    .swipe-after {
       position: absolute;
       inset: 0;
       overflow: hidden;
       clip-path: inset(0 0 0 50%);
     }
-    .swipe-divider {
+    .swipe-line {
       position: absolute;
-      top: 0; bottom: 0;
-      left: 50%;
-      width: 3px;
+      top: 0; bottom: 0; left: 50%;
+      width: 2.5px;
       background: #FFFFFF;
-      box-shadow: 0 0 10px rgba(0,0,0,0.45);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
       pointer-events: none;
     }
-    .swipe-badge {
+    .corner-tag {
       position: absolute;
-      top: 12px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 0.78rem;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
       font-weight: 700;
-      background: rgba(20, 25, 34, 0.80);
+      background: rgba(26, 29, 36, 0.84);
       color: #FFFFFF;
-      font-family: var(--font-mono);
     }
-    .swipe-badge.left { left: 12px; }
-    .swipe-badge.right { right: 12px; background: rgba(184, 82, 90, 0.92); }
+    .corner-tag.left { left: 10px; }
+    .corner-tag.right { right: 10px; background: rgba(166, 52, 78, 0.92); }
     .swipe-range {
       width: 100%;
       margin-top: 14px;
-      accent-color: var(--rose);
+      accent-color: var(--crimson);
       cursor: ew-resize;
     }
 
-    .metric-pill {
+    .readout-pill {
       display: inline-block;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 8px;
-      background: var(--rose-soft);
-      color: var(--rose-dark);
-      font-family: var(--font-mono);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-size: 13.5px;
       font-weight: 700;
-      font-size: 0.86rem;
-      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
     }
-
-    .bar-row { margin-bottom: 12px; }
+    .bar-row { margin-bottom: 11px; }
     .bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 13.5px;
       font-weight: 600;
+      color: var(--ink-body);
       margin-bottom: 4px;
     }
     .bar-track {
-      height: 10px;
-      background: var(--bg-soft);
+      height: 9px;
+      background: var(--paper-soft);
       border-radius: 999px;
       overflow: hidden;
     }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--slate);
-      transition: width 0.35s ease;
-    }
-    .bar-fill.rose { background: var(--rose); }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.3s ease; }
+    .bar-fill.crimson { background: var(--crimson); }
+    .bar-fill.emerald { background: var(--emerald); }
 
     .phys-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
-    .phys-chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
+    .phys-item {
+      background: var(--paper);
+      border: 1px solid var(--rule);
       border-radius: 8px;
       padding: 7px 10px;
-      font-size: 0.78rem;
       display: flex;
       justify-content: space-between;
-      font-family: var(--font-mono);
+      font-size: 13px;
     }
+    .phys-item span { color: var(--muted); }
+    .phys-item strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 
-    /* Live Local/Gaia API connector */
-    .api-box {
-      margin-top: 22px;
-      padding: 16px 18px;
-      background: var(--slate-soft);
-      border: 1px solid rgba(88, 130, 166, 0.28);
-      border-radius: 12px;
-      font-size: 0.88rem;
+    .live-hook {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+      color: var(--ink-body);
     }
-    .api-controls {
+    .live-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 10px;
       align-items: center;
     }
-    .api-controls input[type="text"] {
+    .live-controls input[type="text"] {
       flex: 1;
-      min-width: 210px;
-      padding: 8px 12px;
+      min-width: 190px;
+      padding: 7px 10px;
+      border: 1px solid var(--frame);
       border-radius: 8px;
-      border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.83rem;
+      font-size: 13px;
+      background: var(--paper);
     }
 
-    /* Pillars */
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 18px;
-    }
-    .pillar {
+    /* Q2 / Q3 / Q4 Interactive SVG Plots */
+    .chart-shell {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--rose);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
     }
-    .pillar:nth-child(even) { border-top-color: var(--slate); }
-    .pillar h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    .pillar p { margin: 0; font-size: 0.9rem; color: var(--ink-body); }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 11px; height: 11px; border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+    .hover-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--ink-body);
+    }
 
-    /* Figure Gallery */
+    /* Q3 Attrition Grid */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 820px) { .funnel-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .funnel-grid { grid-template-columns: 1fr; } }
+    .funnel-step {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .funnel-step.warn { border-top-color: var(--crimson); }
+    .funnel-step.safe { border-top-color: var(--emerald); }
+    .funnel-val { font-size: 24px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .funnel-step.warn .funnel-val { color: var(--crimson); }
+    .funnel-step.safe .funnel-val { color: var(--emerald); }
+    .funnel-lbl { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    /* Q5 Figure Gallery */
     .fig-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
     .fig-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
       cursor: zoom-in;
-      transition: transform 0.18s ease;
     }
-    .fig-card:hover { transform: translateY(-2px); }
     .fig-card img {
       width: 100%;
-      height: 280px;
+      height: 260px;
       object-fit: contain;
       background: #FFFFFF;
       padding: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
+      display: block;
     }
-    .fig-cap { padding: 14px 16px; }
-    .fig-cap strong { display: block; font-size: 0.95rem; margin-bottom: 4px; color: var(--ink); }
-    .fig-cap span { font-size: 0.84rem; color: var(--muted); }
+    .fig-cap { padding: 13px 15px; }
+    .fig-cap strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+    .fig-cap span { font-size: 13.5px; color: var(--muted); line-height: 1.45; display: block; }
 
-    /* Explorer Table */
-    .table-toolbar {
+    /* Q6 OpenEM Table & BibTeX */
+    .table-tools {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       margin-bottom: 14px;
     }
-    .table-toolbar input {
+    .table-tools input {
       flex: 1;
       min-width: 220px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--frame);
       background: var(--card);
-      font-size: 0.92rem;
+      font-size: 14px;
+      color: var(--ink);
     }
-    .table-wrap {
+    .table-scroll {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
       overflow: auto;
-      max-height: 460px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      max-height: 430px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th {
       position: sticky; top: 0;
-      background: var(--bg-soft);
+      background: var(--paper-soft);
       text-align: left;
       padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--frame);
       font-weight: 700;
       color: var(--ink);
     }
     td {
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
       color: var(--ink-body);
+      vertical-align: top;
     }
-    tr:hover td { background: var(--bg); }
-    .tag-pill {
+    tr:hover td { background: var(--paper); }
+    .id-chip {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      background: var(--slate-soft);
-      color: var(--slate-dark);
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
-    /* BibTeX */
-    .bib-box {
+    .code-panel {
+      margin-top: 22px;
       position: relative;
-      background: #1A202C;
-      color: #F8FAFC;
-      border-radius: 14px;
-      padding: 20px;
+      background: #1A1D24;
+      color: #F4F5F7;
+      border-radius: 12px;
+      padding: 18px 20px;
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 13px;
       overflow-x: auto;
     }
     .copy-btn {
       position: absolute;
-      top: 14px; right: 14px;
-      padding: 7px 12px;
+      top: 12px; right: 12px;
+      padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
-      cursor: pointer;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 0.8rem;
+      cursor: pointer;
     }
-    .copy-btn:hover { background: var(--rose); border-color: var(--rose); }
+    .copy-btn:hover { background: var(--crimson); border-color: var(--crimson); }
 
     /* Lightbox */
     .lightbox {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(26, 29, 36, 0.88);
       display: none;
       align-items: center; justify-content: center;
       padding: 24px;
@@ -546,201 +623,351 @@
     }
 
     footer {
-      padding: 36px 0 48px;
-      font-size: 0.86rem;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 26px 24px 44px;
+      font-size: 13.5px;
       color: var(--muted);
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#"><span class="brand-dot"></span>AtomWeaver</a>
-    <nav class="nav-links">
-      <a href="#overview-video">Video</a>
-      <a href="#interactive-demo">Frozen Demo</a>
-      <a href="#pillars">Four Pillars</a>
-      <a href="#figures">Figures</a>
-      <a href="#openem">OpenEM v1.2</a>
-      <a href="#citation">Citation</a>
-      <a href="https://yonganzhang.github.io/">Yongan Zhang Home</a>
+<!-- Phosphor Duotone & Simple Icons Sprite (Zero native system emojis) -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="ico-play" viewBox="0 0 256 256">
+    <path d="M228.14,118.12,84.14,31.72A12,12,0,0,0,66,42V214a12,12,0,0,0,18.14,10.28l144-86.4A12,12,0,0,0,228.14,118.12Z" fill="currentColor" fill-opacity="0.22"/>
+    <path d="M228.14,118.12,84.14,31.72A12,12,0,0,0,66,42V214a12,12,0,0,0,18.14,10.28l144-86.4A12,12,0,0,0,228.14,118.12Z" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ico-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.67.41.36.79 1.07.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+  </symbol>
+  <symbol id="ico-atom" viewBox="0 0 256 256">
+    <ellipse cx="128" cy="128" rx="44" ry="116" transform="rotate(-45 128 128)" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="16"/>
+    <ellipse cx="128" cy="128" rx="116" ry="44" transform="rotate(-45 128 128)" fill="none" stroke="currentColor" stroke-width="16"/>
+    <circle cx="128" cy="128" r="14" fill="currentColor"/>
+  </symbol>
+  <symbol id="ico-database" viewBox="0 0 256 256">
+    <ellipse cx="128" cy="80" rx="88" ry="48" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16"/>
+    <path d="M40,80v48c0,26.51,39.4,48,88,48s88-21.49,88-48V80" fill="none" stroke="currentColor" stroke-width="16"/>
+    <path d="M40,128v48c0,26.51,39.4,48,88,48s88-21.49,88-48V128" fill="none" stroke="currentColor" stroke-width="16"/>
+  </symbol>
+  <symbol id="ico-sliders" viewBox="0 0 256 256">
+    <circle cx="88" cy="80" r="22" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16"/>
+    <circle cx="168" cy="176" r="22" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16"/>
+    <line x1="40" y1="80" x2="66" y2="80" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+    <line x1="110" y1="80" x2="216" y2="80" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+    <line x1="40" y1="176" x2="146" y2="176" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+    <line x1="190" y1="176" x2="216" y2="176" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-chart" viewBox="0 0 256 256">
+    <rect x="40" y="136" width="44" height="72" rx="6" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16"/>
+    <rect x="106" y="88" width="44" height="120" rx="6" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16"/>
+    <rect x="172" y="48" width="44" height="160" rx="6" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16"/>
+  </symbol>
+  <symbol id="ico-shield" viewBox="0 0 256 256">
+    <path d="M40,56a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8v56c0,68-88,104-88,104S40,180,40,112Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/>
+    <polyline points="92 128 118 152 168 100" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ico-book" viewBox="0 0 256 256">
+    <path d="M48,216a24,24,0,0,1,24-24H208V32H72A24,24,0,0,0,48,56Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/>
+    <polyline points="48 216 48 224 192 224" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <svg class="ico" style="width:22px;height:22px;color:var(--crimson)"><use href="#ico-atom"/></svg>
+      <span>AtomWeaver</span>
+      <span class="brand-tag" data-en="Nature Machine Intelligence" data-zh="Nature Machine Intelligence">Nature Machine Intelligence</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#q1" data-en="Frozen Demo" data-zh="冻结推理">Frozen Demo</a>
+      <a href="#q2" data-en="93 Benchmarks" data-zh="93 项基准">93 Benchmarks</a>
+      <a href="#q3" data-en="Data Recovery" data-zh="数据回收">Data Recovery</a>
+      <a href="#q4" data-en="0D–3D Atlas" data-zh="跨维图谱">0D–3D Atlas</a>
+      <a href="#q5" data-en="Figures" data-zh="全套主图">Figures</a>
+      <a href="#q6" data-en="OpenEM v1.2" data-zh="OpenEM 基准">OpenEM v1.2</a>
+      <a href="https://yonganzhang.github.io/" data-en="Homepage" data-zh="个人主页">Homepage</a>
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">中文</button>
     </nav>
   </div>
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <span class="venue-pill">Submitted to Nature Machine Intelligence · Open-Science Release</span>
-    <h1>A Physics-Guided Foundation Model Paradigm for Data, Knowledge, and Law Recovery in Materials Electron Microscopy</h1>
-    <p class="slogan">One Physics-Guided Model. Zero Negative Transfer. Dormant Micrographs to Atomic Laws.</p>
-    <p class="authors">
-      Wenbo Zhou<sup>1,2,4,†</sup>, Yongan Zhang<sup>2,5,†</sup>, Wenpei Gao<sup>1,6,*</sup>, Jacob G. Smith<sup>6</sup>, Chao Zhang<sup>1</sup>, Jianbo Wu<sup>1</sup>, Tianhao Wu<sup>2,4,*</sup>, Yuntian Chen<sup>2,3,*</sup>, Tao Deng<sup>1</sup>, Dongxiao Zhang<sup>2,3,4,*</sup>
+  <div>
+    <div class="venue-line" data-en="Materials Electron Microscopy Foundation Model" data-zh="材料电子显微学物理引导基础模型">Materials Electron Microscopy Foundation Model</div>
+    <h1 data-en="A physics-guided foundation model for data, knowledge, and law recovery in electron microscopy."
+        data-zh="面向材料电镜数据、知识与规律回收的物理引导基础模型范式。">
+      A physics-guided foundation model for data, knowledge, and law recovery in electron microscopy.
+    </h1>
+    <p class="hero-slogan" data-en="One physics-guided model. Zero negative transfer. Dormant micrographs to atomic laws." data-zh="一套物理引导基础模型，消除跨模态负迁移，将沉睡电镜暗数据转化为可验证原子规律。">
+      One physics-guided model. Zero negative transfer. Dormant micrographs to atomic laws.
     </p>
-    <p class="affils">
-      <sup>1</sup>Shanghai Jiao Tong University · <sup>2</sup>Eastern Institute of Technology, Ningbo · <sup>3</sup>Ningbo Institute of Digital Twin · <sup>4</sup>Zhejiang Key Lab of Industrial Intelligence &amp; Digital Twin · <sup>5</sup>The Hong Kong Polytechnic University · <sup>6</sup>North Carolina State University &nbsp;|&nbsp; <sup>†</sup>Co-first authors &nbsp;<sup>*</sup>Corresponding authors
+    <p class="hero-lead"
+       data-en="AtomWeaver unites a provenance-isolated visual prior, a 12-D electron-scattering MoE router, and progressive three-stage recovery—matching or beating specialists on 91.4% of 93 cross-instrument benchmarks."
+       data-zh="AtomWeaver 耦合防泄漏自监督视觉先验、12 维电子散射物理路由混合专家与三级渐进回收框架，在 93 项跨仪器等预算基准上实现 91.4% 不败率。">
+      AtomWeaver unites a provenance-isolated visual prior, a 12-D electron-scattering MoE router, and progressive three-stage recovery—matching or beating specialists on 91.4% of 93 cross-instrument benchmarks.
+    </p>
+    <p class="authors-block">
+      <strong>Wenbo Zhou<sup>†</sup>, Yongan Zhang<sup>†</sup></strong>, Wenpei Gao*, Jacob G. Smith, Chao Zhang, Jianbo Wu, Tianhao Wu*, Yuntian Chen*, Tao Deng, Dongxiao Zhang*<br />
+      <span data-en="Shanghai Jiao Tong University · Eastern Institute of Technology, Ningbo · The Hong Kong Polytechnic University · NC State University"
+            data-zh="上海交通大学 · 宁波东方理工大学 · 香港理工大学 · 北卡罗来纳州立大学">
+        Shanghai Jiao Tong University · Eastern Institute of Technology, Ningbo · The Hong Kong Polytechnic University · NC State University
+      </span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/YonganZhang/AtomWeaver/blob/main/notebooks/AtomWeaver_OneClick_Colab.ipynb" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#ico-play"/></svg>
+        <span data-en="Open One-Click Colab" data-zh="打开 Colab 一键推理">Open One-Click Colab</span>
+      </a>
+      <a class="btn" href="https://github.com/YonganZhang/AtomWeaver" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#ico-github"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn" href="https://huggingface.co/ZhangYA9989/AtomWeaver-V5-Ultra" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#ico-database"/></svg>
+        <span data-en="Frozen Weights (HF)" data-zh="冻结权重 (HF)">Frozen Weights (HF)</span>
+      </a>
+      <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/AtomWeaver-OpenEM" target="_blank" rel="noopener">
+        <svg class="ico"><use href="#ico-shield"/></svg>
+        <span data-en="OpenEM v1.2 (HF)" data-zh="OpenEM v1.2 基准">OpenEM v1.2 (HF)</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="video-stage" id="overview-video">
+    <video controls preload="none" poster="assets/video_poster.jpg">
+      <source src="assets/atomweaver_explainer_1080p.mp4" type="video/mp4" />
+    </video>
+    <div class="video-caption">
+      <span data-en="Mode 2A PaperClip-style 1080p Research Film · English narration &amp; subtitles"
+            data-zh="模式 2A 回形针风格 1080p 论文全解说动画 · 英文配音与字幕">
+        Mode 2A PaperClip-style 1080p Research Film · English narration &amp; subtitles
+      </span>
+      <a href="assets/atomweaver_explainer_1080p.mp4" download data-en="Download MP4" data-zh="下载 MP4">Download MP4</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- Q1: Negative Transfer & Interactive Frozen-Weight Swipe Workbench -->
+  <section class="qa-section" id="q1">
+    <div class="qa-label"><svg class="ico"><use href="#ico-sliders"/></svg><span data-en="Question 1 — Physics-Guided Routing" data-zh="第一问 — 物理路由消除跨模态负迁移">Question 1 — Physics-Guided Routing</span></div>
+    <h2 data-en="Why do standard vision models fail across electron microscopes, and how does 12-D scattering routing fix it?"
+        data-zh="为何常规视觉模型跨电镜必陷负迁移，12 维电子散射物理路由如何破局？">
+      Why do standard vision models fail across electron microscopes, and how does 12-D scattering routing fix it?
+    </h2>
+    <p class="qa-prose"
+       data-en="HAADF-STEM incoherent Z-contrast, HRTEM phase-contrast fringes, 4D-STEM diffraction disks, and Cryo-EM low-dose projections follow incompatible imaging physics, causing pooled networks to suffer severe <span class='t-event'>cross-modal negative transfer</span>. AtomWeaver computes a zero-parameter <span class='t-num'>12-D electron-scattering descriptor</span> per image (shot-noise MAD, 2D-FFT Bragg peakiness, 8-wedge anisotropy, and radial band ratios) and dynamically gates four parallel experts—Null identity, Crisp Local, Meso Low-Pass, and Polar Fourier—preserving <span class='t-safe'>zero-degradation stability</span> across unseen heterointerfaces."
+       data-zh="HAADF-STEM 非相干原子序数衬度、HRTEM 相衬条纹、4D-STEM 衍射盘与 Cryo-EM 极低剂量投影遵循截然不同的电子散射物理，强行混合训练会导致严重的<span class='t-event'>跨模态负迁移</span>。AtomWeaver 对每张输入图像零参数实时提取 <span class='t-num'>12 维电子散射物理特征</span>（高通散粒噪声、二维傅里叶布拉格峰度、八扇区各向异性与径向频带能量比），并动态门控四路并行专家——零通道恒等保护、锐利局部特征、中尺度低通与极坐标傅里叶专家——在未见异质界面上实现<span class='t-safe'>零退化自适应推理</span>。">
+      HAADF-STEM incoherent Z-contrast, HRTEM phase-contrast fringes, 4D-STEM diffraction disks, and Cryo-EM low-dose projections follow incompatible imaging physics, causing pooled networks to suffer severe <span class="t-event">cross-modal negative transfer</span>. AtomWeaver computes a zero-parameter <span class="t-num">12-D electron-scattering descriptor</span> per image (shot-noise MAD, 2D-FFT Bragg peakiness, 8-wedge anisotropy, and radial band ratios) and dynamically gates four parallel experts—Null identity, Crisp Local, Meso Low-Pass, and Polar Fourier—preserving <span class="t-safe">zero-degradation stability</span> across unseen heterointerfaces.
     </p>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://colab.research.google.com/github/YonganZhang/AtomWeaver/blob/main/notebooks/AtomWeaver_OneClick_Colab.ipynb" target="_blank" rel="noopener">▶ Open One-Click Colab</a>
-      <a class="btn btn-slate" href="https://github.com/YonganZhang/AtomWeaver" target="_blank" rel="noopener">GitHub Repository</a>
-      <a class="btn" href="https://huggingface.co/ZhangYA9989/AtomWeaver-V5-Ultra" target="_blank" rel="noopener">🤗 Frozen Weights (V5-Ultra)</a>
-      <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/AtomWeaver-OpenEM" target="_blank" rel="noopener">🤗 OpenEM v1.2 Benchmark</a>
-      <a class="btn" href="#interactive-demo">🔬 Try Interactive Demo</a>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-val">91.4%</div><div class="kpi-lbl">Win / Non-Inferiority across 93 Equal-Budget Benchmarks</div></div>
-      <div class="kpi"><div class="kpi-val">100.0%</div><div class="kpi-lbl">Leadership in 4D-STEM, EELS, Atomic Loc &amp; Regression</div></div>
-      <div class="kpi"><div class="kpi-val">273</div><div class="kpi-lbl">Publisher-Verified Studies &amp; OpenEM v1.2 Audit</div></div>
-      <div class="kpi"><div class="kpi-val">14.8%→1.1%</div><div class="kpi-lbl">0D-to-3D Local Lattice Strain Convergence</div></div>
-      <div class="kpi"><div class="kpi-val">4.5×</div><div class="kpi-lbl">Single-Atom vs. Dimer Intrinsic Residence Advantage</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="overview-video">
-  <div class="wrap">
-    <div class="sec-tag">00 · Narrated Research Overview</div>
-    <h2>1080p Scientific Explainer Video</h2>
-    <p class="sec-lead">A concise walkthrough of the physics-guided mixture-of-experts foundation model, cryptographic data recovery, 0D-to-3D quantitative knowledge atlas, and single-atom transport law discovery.</p>
-    <div class="video-shell">
-      <video controls preload="metadata" poster="assets/video_poster.jpg">
-        <source src="assets/atomweaver_explainer_1080p.mp4" type="video/mp4" />
-        Your browser does not support HTML5 video.
-      </video>
-      <div class="video-meta">
-        <span><strong>AtomWeaver V5-Ultra &amp; OpenEM v1.2</strong> · Full HD 1920×1080 · English Narration &amp; Subtitles</span>
-        <a href="assets/atomweaver_explainer_1080p.mp4" download>Download MP4</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="interactive-demo">
-  <div class="wrap">
-    <div class="sec-tag">01 · Real Frozen-Weight Inference Showcase</div>
-    <h2>Interactive 4-Paradigm Before / After Inspector</h2>
-    <p class="sec-lead">Drag the slider to compare raw held-out electron micrographs against genuine <strong>frozen AtomWeaver V5-Ultra</strong> forward predictions (no retraining). Inspect live 12-D electron-scattering descriptors and parallel 4-expert MoE routing weights on the right.</p>
-
-    <div class="demo-tabs" id="demoTabs"></div>
-
-    <div class="demo-grid">
-      <div class="swipe-card">
-        <div class="swipe-stage" id="swipeStage">
-          <img id="imgBefore" src="assets/demo_hrtem_denoise_in.png" alt="Raw electron micrograph" />
-          <div class="swipe-after-wrap" id="swipeAfterWrap">
-            <img id="imgAfter" src="assets/demo_hrtem_denoise_out.png" alt="AtomWeaver V5-Ultra prediction" />
+    <div class="workbench">
+      <div class="seg-bar" role="tablist" aria-label="Select frozen inference paradigm" id="demoTabs"></div>
+      <div class="swipe-grid">
+        <div class="panel-card">
+          <div class="swipe-stage">
+            <img id="imgBefore" src="assets/demo_hrtem_denoise_in.png" alt="Raw electron micrograph" />
+            <div class="swipe-after" id="swipeAfterWrap">
+              <img id="imgAfter" src="assets/demo_hrtem_denoise_out.png" alt="AtomWeaver V5-Ultra prediction" />
+            </div>
+            <div class="swipe-line" id="swipeDivider"></div>
+            <span class="corner-tag left" data-en="Raw Input" data-zh="原始输入">Raw Input</span>
+            <span class="corner-tag right">AtomWeaver V5-Ultra</span>
           </div>
-          <div class="swipe-divider" id="swipeDivider"></div>
-          <span class="swipe-badge left">RAW INPUT</span>
-          <span class="swipe-badge right">ATOMWEAVER V5-ULTRA</span>
+          <input type="range" min="0" max="100" value="50" class="swipe-range" id="swipeSlider" aria-label="Before and after split curtain" />
         </div>
-        <input type="range" min="0" max="100" value="50" class="swipe-range" id="swipeSlider" aria-label="Before and after split position" />
-      </div>
 
-      <div class="telemetry-card">
-        <h3 id="demoTitle" style="margin:0 0 8px;">HRTEM Denoising (Pt/CeO2)</h3>
-        <div class="metric-pill" id="demoMetric">Loading real frozen metrics...</div>
+        <div class="panel-card">
+          <h3 id="demoTitle" style="margin:0 0 8px;font-size:17px;">HRTEM Denoising (Pt/CeO2)</h3>
+          <div class="readout-pill" id="demoMetric">Loading frozen readout...</div>
 
-        <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:var(--ink);">Parallel 4-Expert PR-MoE Routing Probabilities</div>
-        <div id="routingBars"></div>
+          <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--ink);" data-en="Parallel 4-Expert PR-MoE Routing Weights" data-zh="并行四专家物理路由权重分布">Parallel 4-Expert PR-MoE Routing Weights</div>
+          <div id="routingBars"></div>
 
-        <div style="font-size:0.86rem;font-weight:700;margin-top:16px;color:var(--ink);">Zero-Parameter 12-D Scattering Physics Descriptor</div>
-        <div class="phys-grid" id="physGrid"></div>
+          <div style="font-size:13.5px;font-weight:700;margin-top:16px;color:var(--ink);" data-en="Zero-Parameter 12-D Scattering Descriptor" data-zh="零参数 12 维电子散射物理特征">Zero-Parameter 12-D Scattering Descriptor</div>
+          <div class="phys-grid" id="physGrid"></div>
 
-        <div class="api-box">
-          <strong>Run on Your Own Micrograph (Local FastAPI / Gaia Endpoint):</strong>
-          <div style="color:var(--ink-body);margin-top:4px;">Start <code>uvicorn demo.app_fastapi:app --port 7860</code> locally (or use Google Colab), then upload any PNG/TIF micrograph below:</div>
-          <div class="api-controls">
-            <input type="text" id="apiEndpoint" value="http://127.0.0.1:7860/predict" aria-label="FastAPI endpoint" />
-            <input type="file" id="userFile" accept="image/*" style="font-size:0.82rem;" />
-            <button class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;" id="runLiveBtn">Run Live</button>
+          <div class="live-hook">
+            <strong data-en="Test your own micrograph via local FastAPI or Gaia endpoint:" data-zh="连接本地 FastAPI 或盖亚服务实时测试任意新电镜图：">Test your own micrograph via local FastAPI or Gaia endpoint:</strong>
+            <div class="live-controls">
+              <input type="text" id="apiEndpoint" value="http://127.0.0.1:7860/predict" aria-label="Inference API URL" />
+              <input type="file" id="userFile" accept="image/*" style="font-size:13px;" />
+              <button type="button" class="btn btn-primary" style="padding:7px 14px;font-size:13.5px;" id="runLiveBtn" data-en="Run inference" data-zh="运行推理">Run inference</button>
+            </div>
+            <div id="liveStatus" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
           </div>
-          <div id="liveStatus" style="margin-top:8px;font-family:var(--font-mono);font-size:0.78rem;color:var(--slate-dark);"></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="pillars">
-  <div class="wrap">
-    <div class="sec-tag">02 · Scientific Architecture</div>
-    <h2>Four Synergistic Research Contributions</h2>
-    <div class="pillar-grid">
-      <div class="pillar">
-        <h3>1. Physics-Guided Foundation Model</h3>
-        <p>Pairs a provenance-isolated multi-dose SSL ResNet34 encoder with a zero-parameter 12-D scattering sensor and 4-expert PR-MoE (Null, Crisp Local, Meso Low-Pass, Polar Fourier), eliminating cross-modal negative transfer across 93 equal-budget benchmarks.</p>
+  <!-- Q2: Interactive 93-Benchmark Stratified Explorer -->
+  <section class="qa-section" id="q2">
+    <div class="qa-label"><svg class="ico"><use href="#ico-chart"/></svg><span data-en="Question 2 — Cross-Instrument Generalization" data-zh="第二问 — 93 项跨仪器等预算基准实证">Question 2 — Cross-Instrument Generalization</span></div>
+    <h2 data-en="How does one foundation backbone hold 91.4% non-inferiority across 93 equal-budget benchmarks?"
+        data-zh="单一基础主干如何在 93 项跨仪器等预算基准上实现 91.4% 不败率？">
+      How does one foundation backbone hold 91.4% non-inferiority across 93 equal-budget benchmarks?
+    </h2>
+    <p class="qa-prose"
+       data-en="Under identical training budgets across six imaging modalities and six quantitative paradigms, AtomWeaver matches or outperforms specialist baselines on <span class='t-num'>85 of 93 tasks (91.4%)</span>—winning strictly on <span class='t-safe'>73 tasks</span> with only <span class='t-event'>8 losses</span> (9.1:1 win-to-loss ratio)—while reaching <span class='t-safe'>100.0% leadership</span> in 4D-STEM, EELS, atomic localization, and physical regression."
+       data-zh="在横跨六大成像模态与六大定量任务范式的严格等预算评测中，AtomWeaver 在 <span class='t-num'>93 项任务中的 85 项（91.4%）</span>上追平或超越领域专用基线——其中 <span class='t-safe'>73 项显著胜出</span>、仅 <span class='t-event'>8 项落后</span>（胜负比 9.1:1）——并在四维衍射（4D-STEM）、电子能量损失谱（EELS）、原子定位与物理回归四大核心任务族达成 <span class='t-safe'>100.0%</span> 全面领先。">
+      Under identical training budgets across six imaging modalities and six quantitative paradigms, AtomWeaver matches or outperforms specialist baselines on <span class="t-num">85 of 93 tasks (91.4%)</span>—winning strictly on <span class="t-safe">73 tasks</span> with only <span class="t-event">8 losses</span> (9.1:1 win-to-loss ratio)—while reaching <span class="t-safe">100.0% leadership</span> in 4D-STEM, EELS, atomic localization, and physical regression.
+    </p>
+
+    <div class="workbench">
+      <div class="seg-bar" role="tablist" aria-label="Stratify 93 benchmarks">
+        <button type="button" class="seg-btn active" id="bmByMod" aria-selected="true" data-en="By 6 Imaging Modalities" data-zh="按六大成像模态分层">By 6 Imaging Modalities</button>
+        <button type="button" class="seg-btn" id="bmByPar" aria-selected="false" data-en="By 6 Task Paradigms" data-zh="按六大任务范式分层">By 6 Task Paradigms</button>
       </div>
-      <div class="pillar">
-        <h3>2. Data Recovery &amp; OpenEM v1.2</h3>
-        <p>Audits 273 verified microscopy studies and reveals only ~5% preserve native detector pixel headers. Introduces cryptographic SHA-256 pretrain-to-eval isolation (0 overlap) and drift purification cutting 86.7% of spurious step noise.</p>
-      </div>
-      <div class="pillar">
-        <h3>3. Cross-Dimensional Knowledge Atlas</h3>
-        <p>Maps dormant 0D single atoms through 3D nanocrystals across 24 native detector channels onto a single parameter-free ruler, uncovering monotonic strain convergence (14.8% → 1.1%) and a 63.7% ferroelectric MPB polarization collapse.</p>
-      </div>
-      <div class="pillar">
-        <h3>4. Atomic Transport Laws &amp; Metadata Bottleneck</h3>
-        <p>Demonstrates deep local chemical escape barriers yielding a 4.5× single-atom intrinsic residence advantage over dimers with reversible flux balance, while proving stripped native headers &amp; frame clocks are the prime barrier to autonomous discovery.</p>
+      <div class="chart-shell">
+        <div class="chart-legend">
+          <span><i class="leg-dot" style="background:var(--emerald)"></i><span data-en="Strict Win" data-zh="显著胜出">Strict Win</span></span>
+          <span><i class="leg-dot" style="background:var(--blue)"></i><span data-en="Statistical Tie" data-zh="统计持平">Statistical Tie</span></span>
+          <span><i class="leg-dot" style="background:var(--crimson)"></i><span data-en="Specialist Loss" data-zh="落后基线">Specialist Loss</span></span>
+        </div>
+        <div id="bmChartHost"></div>
+        <div class="hover-note" id="bmNote" data-en="Hover or click any bar to inspect exact win, tie, and loss counts." data-zh="悬停或点击任意柱条查看精确胜、平、负任务数。">
+          Hover or click any bar to inspect exact win, tie, and loss counts.
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="figures">
-  <div class="wrap">
-    <div class="sec-tag">03 · Publication Figure Suite</div>
-    <h2>Main &amp; Extended Data Figures (Click to Enlarge)</h2>
+  <!-- Q3: Dark-Data Recovery & AtomWeaver-OpenEM v1.2 -->
+  <section class="qa-section" id="q3">
+    <div class="qa-label"><svg class="ico"><use href="#ico-shield"/></svg><span data-en="Question 3 — Provenance-Isolated Data Recovery" data-zh="第三问 — 防泄漏暗数据回收与 OpenEM 基准">Question 3 — Provenance-Isolated Data Recovery</span></div>
+    <h2 data-en="Why do ~95% of public microscopy archives fail direct pooling, and how does OpenEM v1.2 purify them?"
+        data-zh="为何约 95% 的公开电镜档案无法直接复用，OpenEM v1.2 如何完成提纯？">
+      Why do ~95% of public microscopy archives fail direct pooling, and how does OpenEM v1.2 purify them?
+    </h2>
+    <p class="qa-prose"
+       data-en="Auditing <span class='t-num'>273 publisher-verified microscopy studies</span> (<span class='t-num'>255 curated open archives</span>) reveals that only <span class='t-event'>~5%</span> preserve intact native detector pixel headers; the rest strip physical scale bars or mix thermal stage drift into apparent atomic hops. Enforcing a cryptographic <span class='t-safe'>SHA-256 pretrain-to-eval firewall (0 overlap)</span> and thermal-drift purification removes <span class='t-safe'>86.7% of spurious step noise</span> (compressing 259.8k raw detections into 34.6k gold steps and 27.7k recalibrated displacements)."
+       data-zh="对 <span class='t-num'>273 篇出版商实证核验文献</span>（<span class='t-num'>255 份公开档案</span>）的穿透审计揭示：仅约 <span class='t-event'>5%</span> 保留了完整原生探测器像素标头，绝大多数归档在导出时剥离物理标尺或将热漂移伪影混入原子跃迁。通过部署密码学 <span class='t-safe'>SHA-256 跨源防泄漏防火墙（0 重叠）</span>与热漂移提纯门控，系统清除了 <span class='t-safe'>86.7% 的伪步长噪声</span>（将 25.98 万条原始检出提纯为 3.46 万条黄金步与 2.77 万条重校准位移）。">
+      Auditing <span class="t-num">273 publisher-verified microscopy studies</span> (<span class="t-num">255 curated open archives</span>) reveals that only <span class="t-event">~5%</span> preserve intact native detector pixel headers; the rest strip physical scale bars or mix thermal stage drift into apparent atomic hops. Enforcing a cryptographic <span class="t-safe">SHA-256 pretrain-to-eval firewall (0 overlap)</span> and thermal-drift purification removes <span class="t-safe">86.7% of spurious step noise</span> (compressing 259.8k raw detections into 34.6k gold steps and 27.7k recalibrated displacements).
+    </p>
+
+    <div class="workbench">
+      <div class="funnel-grid">
+        <div class="funnel-step">
+          <div class="funnel-val">273</div>
+          <div class="funnel-lbl" data-en="Publisher-verified studies (100% DOI checked)" data-zh="出版商实证核验文献（100% DOI 校验）">Publisher-verified studies (100% DOI checked)</div>
+        </div>
+        <div class="funnel-step warn">
+          <div class="funnel-val">~5%</div>
+          <div class="funnel-lbl" data-en="Public archives retaining native detector headers" data-zh="保留原生探测器物理标头的公开档案比例">Public archives retaining native detector headers</div>
+        </div>
+        <div class="funnel-step safe">
+          <div class="funnel-val">0</div>
+          <div class="funnel-lbl" data-en="SHA-256 pretrain-to-eval hash overlaps (14,506 patches)" data-zh="预训练与评测集 SHA-256 重叠数（零泄漏）">SHA-256 pretrain-to-eval hash overlaps (14,506 patches)</div>
+        </div>
+        <div class="funnel-step safe">
+          <div class="funnel-val">-86.7%</div>
+          <div class="funnel-lbl" data-en="Spurious thermal-drift step noise removed (259.8k → 34.6k)" data-zh="热漂移伪步长噪声清除率（25.98 万 → 3.46 万）">Spurious thermal-drift step noise removed (259.8k → 34.6k)</div>
+        </div>
+      </div>
+      <div class="chart-shell">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:10px;color:var(--ink);" data-en="Thermal-Drift Step Purification & Provenance Attrition Cascade" data-zh="热漂移步长提纯与数据治理留存级联">Thermal-Drift Step Purification &amp; Provenance Attrition Cascade</div>
+        <div id="driftBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q4: Interactive 0D-to-3D Structural Knowledge Atlas -->
+  <section class="qa-section" id="q4">
+    <div class="qa-label"><svg class="ico"><use href="#ico-atom"/></svg><span data-en="Question 4 — Cross-Dimensional Knowledge Recovery" data-zh="第四问 — 0D 至 3D 跨维度结构知识回收">Question 4 — Cross-Dimensional Knowledge Recovery</span></div>
+    <h2 data-en="What physical law emerges when 0D single atoms through 3D nanocrystals share one parameter-free ruler?"
+        data-zh="当 0D 单原子至 3D 纳米晶置于同一无参物理标尺下，浮现出何种跨维规律？">
+      What physical law emerges when 0D single atoms through 3D nanocrystals share one parameter-free ruler?
+    </h2>
+    <p class="qa-prose"
+       data-en="Projecting dormant qualitative micrographs across <span class='t-num'>24 native-header detector channels</span> (<span class='t-num'>23 atomic-resolution channels</span> with quantitative lattice strain) onto one parameter-free atomic ruler reveals a monotonic structural law: unconstrained local lattice-strain dispersion converges by more than an order of magnitude from <span class='t-event'>14.8% in 0D single-atom dopants</span> down to <span class='t-safe'>1.1% in 3D metallic nanocrystals</span>. Along the same unified scale, ferroelectric morphotropic phase boundaries exhibit a sharp <span class='t-event'>63.7% polarization collapse</span> while microporous confinement narrows catalyst dispersion into a shared interatomic spacing window."
+       data-zh="将跨越 <span class='t-num'>24 条原生标头探测通道</span>（其中 <span class='t-num'>23 条原子分辨通道</span>具备定量晶格应变测量）的沉睡静态电镜图投射至同一无参原子标尺，一项单调跨维规律随之浮现：无约束局部晶格应变离散度由 <span class='t-event'>0D 单原子掺杂体系的 14.8%</span> 跨数量级单调收敛至 <span class='t-safe'>3D 金属纳米晶的 1.1%</span>。在同一标尺下，铁电准同型相界呈现高达 <span class='t-event'>63.7% 的极化骤降</span>，而微孔限域载体将催化单原子间距约束至共享稳定窗口。">
+      Projecting dormant qualitative micrographs across <span class="t-num">24 native-header detector channels</span> (<span class="t-num">23 atomic-resolution channels</span> with quantitative lattice strain) onto one parameter-free atomic ruler reveals a monotonic structural law: unconstrained local lattice-strain dispersion converges by more than an order of magnitude from <span class="t-event">14.8% in 0D single-atom dopants</span> down to <span class="t-safe">1.1% in 3D metallic nanocrystals</span>. Along the same unified scale, ferroelectric morphotropic phase boundaries exhibit a sharp <span class="t-event">63.7% polarization collapse</span> while microporous confinement narrows catalyst dispersion into a shared interatomic spacing window.
+    </p>
+
+    <div class="workbench">
+      <div class="chart-shell">
+        <div class="chart-legend">
+          <span><i class="leg-dot" style="background:var(--crimson)"></i><span data-en="23 Atomic-Resolution Native Channels (Measured Strain MAD %)" data-zh="23 条原子分辨原生通道实测局部应变离散度 (%)">23 Atomic-Resolution Native Channels (Measured Strain MAD %)</span></span>
+          <span><i class="leg-dot" style="background:var(--emerald)"></i><span data-en="0D → 3D Monotonic Convergence Envelope (14.8% → 1.1%)" data-zh="0D → 3D 单调收敛趋势包络 (14.8% → 1.1%)">0D → 3D Monotonic Convergence Envelope (14.8% → 1.1%)</span></span>
+        </div>
+        <div id="strainPlotHost"></div>
+        <div class="hover-note" id="strainNote" data-en="Hover any native detector channel point to inspect its dimensionality tier, interior atomic column count, median nearest-neighbor spacing (Å), and strain MAD (%)." data-zh="悬停任意原生探测通道散点，查看维度层级、内部原子柱数、最近邻中位间距 (Å) 与局部应变离散度 (%)。">
+          Hover any native detector channel point to inspect its dimensionality tier, interior atomic column count, median nearest-neighbor spacing (Å), and strain MAD (%).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q5: Operando Transport Laws, Archival Metadata Bottleneck & Cleanroom V9 Figures -->
+  <section class="qa-section" id="q5">
+    <div class="qa-label"><svg class="ico"><use href="#ico-book"/></svg><span data-en="Question 5 — Atomic Transport Laws &amp; Full Figure Suite" data-zh="第五问 — 单原子输运规律与全套顶刊主图">Question 5 — Atomic Transport Laws &amp; Full Figure Suite</span></div>
+    <h2 data-en="What governs single-atom longevity in operando movies, and what truly blocks autonomous discovery?"
+        data-zh="原位视频中单原子稳定性的本质势垒是什么？真正卡住自主材料发现的瓶颈在哪里？">
+      What governs single-atom longevity in operando movies, and what truly blocks autonomous discovery?
+    </h2>
+    <p class="qa-prose"
+       data-en="Calibrated operando trajectories demonstrate that deep local chemical escape barriers—rather than non-Markovian memory—govern single-atom stability, conferring a <span class='t-safe'>4.5-fold intrinsic residence advantage</span> to isolated single atoms over dimers while obeying <span class='t-num'>microscopic reversible flux balance (0.990–0.993)</span> across vacuum and liquid-cell supports. Contrasting AtomWeaver's strong model generalization against pervasive metadata loss across public movies proves that <span class='t-event'>stripped native detector headers and hardware frame clocks</span>—not visual model capacity—constitute the primary bottleneck to autonomous materials discovery."
+       data-zh="标定原位演化轨迹证明：主导单原子稳定性的并非非马尔可夫记忆，而是深局域化学逃逸势垒——它赋予孤立单原子较二聚体高 <span class='t-safe'>4.5 倍的本征驻留优势</span>，并在真空与液相载体中严格遵循<span class='t-num'>微观可逆通量平衡（0.990–0.993）</span>。将基础模型的高泛化能力与公开原位视频的元数据流失对照，证实<span class='t-event'>归档导出时被剥离的原生像素标头与硬件帧时钟</span>（而非视觉模型能力）才是制约自主材料发现的首要瓶颈。">
+      Calibrated operando trajectories demonstrate that deep local chemical escape barriers—rather than non-Markovian memory—govern single-atom stability, conferring a <span class="t-safe">4.5-fold intrinsic residence advantage</span> to isolated single atoms over dimers while obeying <span class="t-num">microscopic reversible flux balance (0.990–0.993)</span> across vacuum and liquid-cell supports. Contrasting AtomWeaver's strong model generalization against pervasive metadata loss across public movies proves that <span class="t-event">stripped native detector headers and hardware frame clocks</span>—not visual model capacity—constitute the primary bottleneck to autonomous materials discovery.
+    </p>
+
     <div class="fig-grid">
-      <div class="fig-card" data-full="assets/fig1.png"><img src="assets/fig1.png" alt="Figure 1" loading="lazy" /><div class="fig-cap"><strong>Figure 1 · Cross-Modal Foundation Model &amp; 93-Benchmark Validation</strong><span>Physics-routed MoE architecture, real 4-paradigm frozen predictions, and 91.4% equal-budget non-inferiority.</span></div></div>
-      <div class="fig-card" data-full="assets/fig2.png"><img src="assets/fig2.png" alt="Figure 2" loading="lazy" /><div class="fig-cap"><strong>Figure 2 · Dark-Data Recovery &amp; AtomWeaver-OpenEM v1.2</strong><span>273-study archival audit funnel, native-header survival (~5%), SHA-256 firewall, and -86.7% drift purification.</span></div></div>
-      <div class="fig-card" data-full="assets/fig3.png"><img src="assets/fig3.png" alt="Figure 3" loading="lazy" /><div class="fig-cap"><strong>Figure 3 · 0D-to-3D Quantitative Physical Knowledge Atlas</strong><span>Monotonic lattice-strain convergence (14.8% → 1.1%), ferroelectric MPB collapse (63.7%), and porous confinement.</span></div></div>
-      <div class="fig-card" data-full="assets/fig4.png"><img src="assets/fig4.png" alt="Figure 4" loading="lazy" /><div class="fig-cap"><strong>Figure 4 · Calibrated Operando Single-Atom Kinetic Laws</strong><span>Reversible flux balance, deep local chemical escape barriers, and 4.5× single-atom residence advantage over dimers.</span></div></div>
-      <div class="fig-card" data-full="assets/fig5.png"><img src="assets/fig5.png" alt="Figure 5" loading="lazy" /><div class="fig-cap"><strong>Figure 5 · Human-AI Discovery Paradigm &amp; Archival Metadata Bottleneck</strong><span>Cross-system physical synthesis, metadata loss diagnosis across public videos, and sintering-resistant design map.</span></div></div>
-      <div class="fig-card" data-full="assets/ed_fig1.png"><img src="assets/ed_fig1.png" alt="Extended Data Figure 1" loading="lazy" /><div class="fig-cap"><strong>Extended Data Fig. 1 · Full 93-Benchmark Stratified Performance</strong><span>Complete per-benchmark breakdown across 32 PSNR restoration, 55 [0,1] metric, and 6 physical regression tasks.</span></div></div>
+      <div class="fig-card" data-full="assets/fig1.png"><img src="assets/fig1.png" alt="Figure 1" loading="lazy" /><div class="fig-cap"><strong data-en="Figure 1 — Cross-Modal Foundation Model &amp; 93-Benchmark Validation" data-zh="图 1 — 物理引导基础模型架构与 93 项跨仪器基准验证">Figure 1 — Cross-Modal Foundation Model &amp; 93-Benchmark Validation</strong><span data-en="PR-MoE architecture, 4-paradigm frozen predictions, and 91.4% equal-budget non-inferiority." data-zh="物理路由混合专家架构、四大范式冻结预测与 91.4% 等预算不败率。">PR-MoE architecture, 4-paradigm frozen predictions, and 91.4% equal-budget non-inferiority.</span></div></div>
+      <div class="fig-card" data-full="assets/fig2.png"><img src="assets/fig2.png" alt="Figure 2" loading="lazy" /><div class="fig-cap"><strong data-en="Figure 2 — Dark-Data Recovery &amp; AtomWeaver-OpenEM v1.2" data-zh="图 2 — 暗数据防泄漏治理与 AtomWeaver-OpenEM 基准">Figure 2 — Dark-Data Recovery &amp; AtomWeaver-OpenEM v1.2</strong><span data-en="273-study provenance funnel, ~5% native-header survival, SHA-256 firewall, and -86.7% drift purification." data-zh="273 篇文献溯源漏斗、约 5% 原生标头留存、SHA-256 防火墙与 86.7% 热漂移提纯。">273-study provenance funnel, ~5% native-header survival, SHA-256 firewall, and -86.7% drift purification.</span></div></div>
+      <div class="fig-card" data-full="assets/fig3.png"><img src="assets/fig3.png" alt="Figure 3" loading="lazy" /><div class="fig-cap"><strong data-en="Figure 3 — 0D-to-3D Quantitative Physical Knowledge Atlas" data-zh="图 3 — 0D 至 3D 跨维度定量结构知识图谱">Figure 3 — 0D-to-3D Quantitative Physical Knowledge Atlas</strong><span data-en="Monotonic strain convergence (14.8% → 1.1%), 63.7% ferroelectric MPB collapse, and porous confinement." data-zh="晶格应变单调收敛（14.8% → 1.1%）、铁电相界 63.7% 极化降幅与微孔限域效应。">Monotonic strain convergence (14.8% → 1.1%), 63.7% ferroelectric MPB collapse, and porous confinement.</span></div></div>
+      <div class="fig-card" data-full="assets/fig4.png"><img src="assets/fig4.png" alt="Figure 4" loading="lazy" /><div class="fig-cap"><strong data-en="Figure 4 — Calibrated Operando Single-Atom Kinetic Laws" data-zh="图 4 — 标定原位单原子动力学与驻留规律">Figure 4 — Calibrated Operando Single-Atom Kinetic Laws</strong><span data-en="Reversible flux balance, local chemical escape barriers, and 4.5× single-atom residence advantage." data-zh="可逆通量平衡、局域化学逃逸势垒与单原子 4.5 倍本征驻留优势。">Reversible flux balance, local chemical escape barriers, and 4.5× single-atom residence advantage.</span></div></div>
+      <div class="fig-card" data-full="assets/fig5.png"><img src="assets/fig5.png" alt="Figure 5" loading="lazy" /><div class="fig-cap"><strong data-en="Figure 5 — Human-AI Synthesis &amp; Archival Metadata Bottleneck" data-zh="图 5 — 跨体系综合规律与归档元数据瓶颈诊断">Figure 5 — Human-AI Synthesis &amp; Archival Metadata Bottleneck</strong><span data-en="Cross-system geometric overlap, public video metadata audit, and sintering-resistant carrier design map." data-zh="跨体系几何重叠、公开原位视频元数据损失审计与抗烧结载体设计相图。">Cross-system geometric overlap, public video metadata audit, and sintering-resistant carrier design map.</span></div></div>
+      <div class="fig-card" data-full="assets/ed_fig1.png"><img src="assets/ed_fig1.png" alt="Extended Data Figure 1" loading="lazy" /><div class="fig-cap"><strong data-en="Extended Data Fig. 1 — Full 93-Benchmark Stratified Readout" data-zh="扩展数据图 1 — 93 项等预算基准全量分层对照">Extended Data Fig. 1 — Full 93-Benchmark Stratified Readout</strong><span data-en="Per-benchmark breakdown across 32 PSNR restoration, 55 [0,1] metric, and 6 physical regression tasks." data-zh="涵盖 32 项 PSNR 复原、55 项 [0,1] 指标与 6 项物理定量回归的逐项结果。">Per-benchmark breakdown across 32 PSNR restoration, 55 [0,1] metric, and 6 physical regression tasks.</span></div></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="openem">
-  <div class="wrap">
-    <div class="sec-tag">04 · Interactive Benchmark &amp; Atlas Explorer</div>
-    <h2>AtomWeaver-OpenEM v1.2 Registry</h2>
-    <p class="sec-lead">Filter all 100 Track-I supervised microscopy benchmarks and 29 Track-II cross-dimensional physical atlas cohorts directly from the cryptographically verified OpenEM v1.2 manifest.</p>
+  <!-- Q6: OpenEM v1.2 Registry & One-Click Reproducibility -->
+  <section class="qa-section" id="q6" style="border-bottom:none;">
+    <div class="qa-label"><svg class="ico"><use href="#ico-database"/></svg><span data-en="Question 6 — Open Benchmark &amp; Verification" data-zh="第六问 — OpenEM v1.2 开源基准与本地复现">Question 6 — Open Benchmark &amp; Verification</span></div>
+    <h2 data-en="Inspect all 100 Track-I benchmarks, 29 Track-II physical atlas cohorts, and pure-PyTorch reproduction"
+        data-zh="检索全部 100 项监督基准、29 组物理图谱队列与纯 PyTorch 一键复现">
+      Inspect all 100 Track-I benchmarks, 29 Track-II physical atlas cohorts, and pure-PyTorch reproduction
+    </h2>
+    <p class="qa-prose"
+       data-en="Every benchmark manifest, cryptographic SHA-256 firewall receipt, pure-PyTorch model definition (zero <code>scipy</code>/<code>timm</code> lock-in), and frozen Hugging Face weight file is openly verifiable in under 60 seconds."
+       data-zh="全部基准清单、SHA-256 防泄漏回执、纯 PyTorch 模型源码（零 <code>scipy</code>/<code>timm</code> 依赖锁死）及 Hugging Face 冻结权重均可在 60 秒内完成本地端到端复核。">
+      Every benchmark manifest, cryptographic SHA-256 firewall receipt, pure-PyTorch model definition (zero <code>scipy</code>/<code>timm</code> lock-in), and frozen Hugging Face weight file is openly verifiable in under 60 seconds.
+    </p>
 
-    <div class="table-toolbar">
-      <button class="demo-tab active" id="tabTrack1">Track I · 100 Benchmarks</button>
-      <button class="demo-tab" id="tabTrack2">Track II · 29 Physical Atlas Cohorts</button>
-      <input type="text" id="tableSearch" placeholder="Filter by ID, material, modality, or DOI (e.g., STEM, BM180, Pt, 4D)..." />
-      <span id="rowCount" style="font-family:var(--font-mono);font-size:0.84rem;color:var(--muted);"></span>
+    <div class="workbench">
+      <div class="table-tools" role="tablist" aria-label="OpenEM registry track selector">
+        <button type="button" class="seg-btn active" id="tabTrack1" aria-selected="true" data-en="Track I — 100 Benchmarks" data-zh="赛道一 — 100 项监督基准">Track I — 100 Benchmarks</button>
+        <button type="button" class="seg-btn" id="tabTrack2" aria-selected="false" data-en="Track II — 29 Atlas Cohorts" data-zh="赛道二 — 29 组物理图谱">Track II — 29 Atlas Cohorts</button>
+        <input type="text" id="tableSearch" placeholder="Filter by ID, material, modality, or DOI (e.g., BM180, Pt, 4D-STEM)..." aria-label="Filter OpenEM entries" />
+        <span id="rowCount" class="num" style="font-size:13.5px;color:var(--muted);font-weight:600;"></span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-en="ID" data-zh="编号">ID</th>
+              <th data-en="Dataset / Material System" data-zh="数据集 / 材料体系">Dataset / Material System</th>
+              <th data-en="Task / Dimensionality" data-zh="任务 / 维度">Task / Dimensionality</th>
+              <th data-en="Metric / Observable" data-zh="核心指标 / 物理量">Metric / Observable</th>
+              <th data-en="Rights &amp; DOI" data-zh="许可与出处 DOI">Rights &amp; DOI</th>
+            </tr>
+          </thead>
+          <tbody id="openemTbody"></tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Dataset / Material System</th>
-            <th>Task / Dimensionality</th>
-            <th>Primary Metric / Observable</th>
-            <th>Rights &amp; Source DOI</th>
-          </tr>
-        </thead>
-        <tbody id="openemTbody"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="citation">
-  <div class="wrap">
-    <div class="sec-tag">05 · Cite &amp; Reproduce</div>
-    <h2>BibTeX Citation</h2>
-    <div class="bib-box">
-      <button class="copy-btn" id="copyBib">Copy BibTeX</button>
+    <div class="code-panel">
+      <button type="button" class="copy-btn" id="copyBib" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
       <pre id="bibText" style="margin:0;white-space:pre-wrap;">@article{zhou2026atomweaver,
   title   = {A Physics-Guided Foundation Model Paradigm for Data, Knowledge, and Law Recovery in Materials Electron Microscopy},
   author  = {Zhou, Wenbo and Zhang, Yongan and Gao, Wenpei and Smith, Jacob G. and Zhang, Chao and Wu, Jianbo and Wu, Tianhao and Chen, Yuntian and Deng, Tao and Zhang, Dongxiao},
@@ -749,37 +976,72 @@
   url     = {https://github.com/YonganZhang/AtomWeaver}
 }</pre>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    AtomWeaver Open-Science Release · Code under MIT · AtomWeaver-OpenEM v1.2 under CC-BY-4.0 · Hosted on <a href="https://github.com/YonganZhang/AtomWeaver">GitHub</a> &amp; <a href="https://huggingface.co/ZhangYA9989">Hugging Face</a> · <a href="https://yonganzhang.github.io/">Yongan Zhang Homepage</a>
-  </div>
+  <span data-en="AtomWeaver Open-Science Release · Code under MIT · AtomWeaver-OpenEM v1.2 under CC-BY-4.0"
+        data-zh="AtomWeaver 开源科学发布 · 代码采用 MIT 协议 · AtomWeaver-OpenEM v1.2 采用 CC-BY-4.0 协议">
+    AtomWeaver Open-Science Release · Code under MIT · AtomWeaver-OpenEM v1.2 under CC-BY-4.0
+  </span>
+  <span>
+    <a href="https://github.com/YonganZhang/AtomWeaver">GitHub</a> &nbsp;/&nbsp;
+    <a href="https://huggingface.co/ZhangYA9989/AtomWeaver-V5-Ultra">HF Weights</a> &nbsp;/&nbsp;
+    <a href="https://huggingface.co/datasets/ZhangYA9989/AtomWeaver-OpenEM">HF OpenEM</a> &nbsp;/&nbsp;
+    <a href="https://yonganzhang.github.io/">Yongan Zhang</a>
+  </span>
 </footer>
 
-<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Enlarged figure" /></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+  <img id="lightboxImg" src="" alt="Enlarged figure" />
+</div>
 
 <script>
+let LANG = 'en';
 let portalData = null;
 let currentTask = 'hrtem_denoise';
+let currentBmView = 'modality';
 let currentTrack = 'track1';
 
-function setSwipe(pct) {
-  const wrap = document.getElementById('swipeAfterWrap');
-  const div = document.getElementById('swipeDivider');
-  wrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
-  div.style.left = `${pct}%`;
+function applyLanguage(lang) {
+  LANG = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('langToggle').textContent = lang === 'en' ? '中文' : 'EN';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute(lang === 'zh' ? 'data-zh' : 'data-en');
+    if (val !== null) el.innerHTML = val;
+  });
+  document.getElementById('tableSearch').placeholder = lang === 'zh'
+    ? '按编号、材料体系、模态或 DOI 检索（如 BM180、Pt、4D-STEM）...'
+    : 'Filter by ID, material, modality, or DOI (e.g., BM180, Pt, 4D-STEM)...';
+  if (portalData) {
+    renderDemo(currentTask);
+    renderBmChart();
+    renderDriftBars();
+    renderStrainPlot();
+    renderTable();
+  }
 }
 
-document.getElementById('swipeSlider').addEventListener('input', (e) => setSwipe(e.target.value));
+document.getElementById('langToggle').addEventListener('click', () => {
+  applyLanguage(LANG === 'en' ? 'zh' : 'en');
+});
+
+/* Q1: Swipe Curtain & Real MoE Telemetry */
+function setSwipe(pct) {
+  document.getElementById('swipeAfterWrap').style.clipPath = `inset(0 0 0 ${pct}%)`;
+  document.getElementById('swipeDivider').style.left = `${pct}%`;
+}
+document.getElementById('swipeSlider').addEventListener('input', e => setSwipe(e.target.value));
 
 function renderDemo(taskKey) {
-  if (!portalData) return;
   currentTask = taskKey;
   const card = portalData.demo_cards.find(d => d.task === taskKey) || portalData.demo_cards[0];
-  document.querySelectorAll('#demoTabs .demo-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.task === card.task);
+  document.querySelectorAll('#demoTabs .seg-btn').forEach(btn => {
+    const active = btn.dataset.task === card.task;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
   });
   document.getElementById('imgBefore').src = card.in_img;
   document.getElementById('imgAfter').src = card.out_img;
@@ -787,42 +1049,207 @@ function renderDemo(taskKey) {
   document.getElementById('demoMetric').textContent = card.metric_badge;
 
   const r = card.expert_routing_probs;
-  const bars = [
-    ['E0 · Null Identity (Anti-Negative-Transfer)', r.E0_null_identity, false],
-    ['E1 · Crisp Local Peak & Edge Expert', r.E1_crisp_local, true],
-    ['E2 · Meso-Context & Low-Pass Expert', r.E2_meso_lowpass, false],
-    ['E3 · Polar (r, θ) 8×8 Fourier Expert', r.E3_polar_fourier, true],
-  ];
-  document.getElementById('routingBars').innerHTML = bars.map(([label, val, isRose]) => `
+  const labels = LANG === 'zh'
+    ? [
+        ['E0 零通道恒等保护（防负迁移）', r.E0_null_identity, ''],
+        ['E1 锐利局部峰值与边界专家', r.E1_crisp_local, 'crimson'],
+        ['E2 中尺度上下文与低通专家', r.E2_meso_lowpass, 'emerald'],
+        ['E3 极坐标 (r, θ) 8×8 傅里叶专家', r.E3_polar_fourier, 'crimson'],
+      ]
+    : [
+        ['E0 Null Identity (Anti-Negative-Transfer)', r.E0_null_identity, ''],
+        ['E1 Crisp Local Peak & Edge Expert', r.E1_crisp_local, 'crimson'],
+        ['E2 Meso-Context & Low-Pass Expert', r.E2_meso_lowpass, 'emerald'],
+        ['E3 Polar (r, θ) 8×8 Fourier Expert', r.E3_polar_fourier, 'crimson'],
+      ];
+  document.getElementById('routingBars').innerHTML = labels.map(([lbl, val, cls]) => `
     <div class="bar-row">
-      <div class="bar-head"><span>${label}</span><span style="font-family:var(--font-mono);">${(val * 100).toFixed(1)}%</span></div>
-      <div class="bar-track"><div class="bar-fill ${isRose ? 'rose' : ''}" style="width:${Math.min(100, val * 100).toFixed(1)}%"></div></div>
+      <div class="bar-head"><span>${lbl}</span><span class="num">${(val * 100).toFixed(1)}%</span></div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.min(100, val * 100).toFixed(1)}%"></div></div>
     </div>
   `).join('');
 
   const p = card.physics_descriptor_12d;
   const keys = ['sigma_mad', 'kappa_bragg', 'eta_aniso', 'edge_to_noise', 'freq_low_ratio', 'freq_mid_ratio', 'freq_high_ratio', 'intensity_std'];
   document.getElementById('physGrid').innerHTML = keys.map(k => `
-    <div class="phys-chip"><span style="color:var(--muted);">${k}</span><strong>${Number(p[k] ?? 0).toFixed(3)}</strong></div>
+    <div class="phys-item"><span>${k}</span><strong>${Number(p[k] ?? 0).toFixed(3)}</strong></div>
   `).join('');
 }
 
+/* Q2: Interactive SVG Stratified 93-Benchmark Chart */
+function renderBmChart() {
+  const rows = currentBmView === 'modality' ? portalData.bm93_by_modality : portalData.bm93_by_paradigm;
+  const W = 760, rowH = 44, padL = 225, padR = 88, padT = 12;
+  const H = padT + rows.length * rowH + 14;
+  const barW = W - padL - padR;
+
+  const svgRows = rows.map((r, i) => {
+    const y = padT + i * rowH;
+    const wWin = (r.win / r.n) * barW;
+    const wTie = (r.tie / r.n) * barW;
+    const wLoss = (r.loss / r.n) * barW;
+    const name = LANG === 'zh' ? r.name_zh : r.name_en;
+    return `
+      <g class="bm-row" data-idx="${i}" style="cursor:pointer">
+        <text x="${padL - 12}" y="${y + 22}" text-anchor="end" font-size="13.5" font-weight="600" fill="#1A1D24">${name} (${r.n})</text>
+        <rect x="${padL}" y="${y + 7}" width="${wWin.toFixed(1)}" height="22" rx="4" fill="#2E6F5E"/>
+        <rect x="${(padL + wWin).toFixed(1)}" y="${y + 7}" width="${wTie.toFixed(1)}" height="22" fill="#245885"/>
+        <rect x="${(padL + wWin + wTie).toFixed(1)}" y="${y + 7}" width="${wLoss.toFixed(1)}" height="22" rx="3" fill="#A6344E"/>
+        <text x="${padL + barW + 12}" y="${y + 23}" font-size="14" font-weight="700" fill="${r.rate >= 99.9 ? '#2E6F5E' : '#1A1D24'}">${r.rate.toFixed(1)}%</text>
+      </g>
+    `;
+  }).join('');
+
+  document.getElementById('bmChartHost').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:860px;display:block;" role="img" aria-label="93-benchmark stratified chart">
+      ${svgRows}
+    </svg>
+  `;
+  document.querySelectorAll('.bm-row').forEach(g => {
+    const show = () => {
+      const r = rows[Number(g.dataset.idx)];
+      const name = LANG === 'zh' ? r.name_zh : r.name_en;
+      document.getElementById('bmNote').innerHTML = LANG === 'zh'
+        ? `<strong>${name}</strong>（共 <span class="t-num">${r.n}</span> 项等预算基准）：<span class="t-safe">${r.win} 项显著胜出</span>，<span class="t-num">${r.tie} 项统计持平</span>，<span class="t-event">${r.loss} 项落后</span> — 综合不败率 <strong>${r.rate.toFixed(1)}%</strong>。`
+        : `<strong>${name}</strong> (<span class="t-num">${r.n}</span> equal-budget tasks): <span class="t-safe">${r.win} strict wins</span>, <span class="t-num">${r.tie} ties</span>, <span class="t-event">${r.loss} losses</span> — <strong>${r.rate.toFixed(1)}%</strong> non-inferiority.`;
+    };
+    g.addEventListener('mouseenter', show);
+    g.addEventListener('click', show);
+  });
+}
+
+document.getElementById('bmByMod').addEventListener('click', () => {
+  currentBmView = 'modality';
+  document.getElementById('bmByMod').classList.add('active');
+  document.getElementById('bmByMod').setAttribute('aria-selected', 'true');
+  document.getElementById('bmByPar').classList.remove('active');
+  document.getElementById('bmByPar').setAttribute('aria-selected', 'false');
+  renderBmChart();
+});
+document.getElementById('bmByPar').addEventListener('click', () => {
+  currentBmView = 'paradigm';
+  document.getElementById('bmByPar').classList.add('active');
+  document.getElementById('bmByPar').setAttribute('aria-selected', 'true');
+  document.getElementById('bmByMod').classList.remove('active');
+  document.getElementById('bmByMod').setAttribute('aria-selected', 'false');
+  renderBmChart();
+});
+
+/* Q3: Thermal-Drift Step Purification Bars */
+function renderDriftBars() {
+  const items = LANG === 'zh'
+    ? [
+        ['原始未过滤追踪步长（含热漂移与伪匹配）', 259800, 100, 'crimson', '259,800 步 (100%)'],
+        ['黄金物理门控提纯后有效步长（清除 86.7% 伪步长）', 34600, 13.3, 'emerald', '34,600 步 (13.3%)'],
+        ['R1 多倾角重校准标定步长（进入跨体系规律拟合）', 27700, 10.7, '', '27,700 步 (10.7%)'],
+      ]
+    : [
+        ['Raw unfiltered detections (thermal drift & spurious jumps)', 259800, 100, 'crimson', '259,800 steps (100%)'],
+        ['Gold physics-gated steps (-86.7% spurious noise removed)', 34600, 13.3, 'emerald', '34,600 steps (13.3%)'],
+        ['R1 recalibrated multi-tilt steps (cross-system kinetic law)', 27700, 10.7, '', '27,700 steps (10.7%)'],
+      ];
+  document.getElementById('driftBars').innerHTML = items.map(([lbl, _, pct, cls, txt]) => `
+    <div class="bar-row">
+      <div class="bar-head"><span>${lbl}</span><span class="num">${txt}</span></div>
+      <div class="bar-track" style="height:11px;"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+    </div>
+  `).join('');
+}
+
+/* Q4: Interactive SVG 0D->3D Native 24-Channel Strain Convergence Plot */
+function renderStrainPlot() {
+  const raw = (portalData.native_24_channels || []).filter(r => r.local_nn_strain_mad_pct && !isNaN(Number(r.local_nn_strain_mad_pct)));
+  const tiers = ['0D', '1D', '2D', '2D/3D', '3D'];
+  const W = 780, H = 300, padL = 64, padR = 30, padT = 24, padB = 46;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxY = 16.5;
+
+  const xForTier = t => {
+    const idx = tiers.indexOf(t);
+    const k = idx >= 0 ? idx : 3;
+    return padL + (k / (tiers.length - 1)) * plotW;
+  };
+  const yForVal = v => padT + plotH - (Math.min(maxY, Math.max(0, v)) / maxY) * plotH;
+
+  // Reference envelope curve from 0D (14.8%) through 2D/3D (~3.1%) to 3D (1.1%)
+  const envPts = [
+    [xForTier('0D'), yForVal(14.8)],
+    [xForTier('1D'), yForVal(8.6)],
+    [xForTier('2D'), yForVal(4.5)],
+    [xForTier('2D/3D'), yForVal(2.6)],
+    [xForTier('3D'), yForVal(1.1)],
+  ];
+  const envPath = envPts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+  const gridLines = [0, 4, 8, 12, 16].map(v => {
+    const y = yForVal(v);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E4DECB" stroke-dasharray="4 4"/>
+      <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#6E727F">${v}%</text>
+    `;
+  }).join('');
+
+  const xTicks = tiers.map(t => {
+    const x = xForTier(t);
+    return `<text x="${x}" y="${H - 14}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1D24">${t}</text>`;
+  }).join('');
+
+  // Deterministic slight jitter per tier so overlapping channels are all clickable
+  const tierCounts = {};
+  const dots = raw.map((r, idx) => {
+    const t = r.dim_tier || '2D/3D';
+    tierCounts[t] = (tierCounts[t] || 0) + 1;
+    const jitter = ((tierCounts[t] % 7) - 3) * 7.5;
+    const cx = xForTier(t) + jitter;
+    const val = Number(r.local_nn_strain_mad_pct);
+    const cy = yForVal(val);
+    return `<circle class="ch-dot" data-idx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.2" fill="#A6344E" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1.6" style="cursor:pointer"/>`;
+  }).join('');
+
+  document.getElementById('strainPlotHost').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:860px;display:block;" role="img" aria-label="0D to 3D local lattice strain convergence plot">
+      ${gridLines}
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#CFC7B2" stroke-width="1.5"/>
+      <path d="${envPath}" fill="none" stroke="#2E6F5E" stroke-width="3" stroke-dasharray="7 5"/>
+      <circle cx="${xForTier('0D')}" cy="${yForVal(14.8)}" r="7" fill="#2E6F5E" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="${xForTier('0D') + 14}" y="${yForVal(14.8) - 8}" font-size="13" font-weight="700" fill="#2E6F5E">0D Dopants: 14.8%</text>
+      <circle cx="${xForTier('3D')}" cy="${yForVal(1.1)}" r="7" fill="#2E6F5E" stroke="#FFFFFF" stroke-width="2"/>
+      <line x1="${xForTier('3D')}" y1="${yForVal(1.1) - 9}" x2="${xForTier('3D')}" y2="${yForVal(1.1) - 36}" stroke="#2E6F5E" stroke-width="1.3"/>
+      <text x="${xForTier('3D')}" y="${yForVal(1.1) - 42}" text-anchor="end" font-size="13" font-weight="700" fill="#2E6F5E">3D Nanocrystals: 1.1%</text>
+      ${dots}
+      ${xTicks}
+    </svg>
+  `;
+  document.querySelectorAll('.ch-dot').forEach(el => {
+    const show = () => {
+      const r = raw[Number(el.dataset.idx)];
+      document.getElementById('strainNote').innerHTML = LANG === 'zh'
+        ? `<strong>${r.family_id}</strong>（${r.dim_tier} 通道 · ${r.detector}）：内部原子柱 <span class="t-num">${r.n_interior_columns}</span> 个，中位最近邻间距 <span class="t-num">${Number(r.nn_median_A).toFixed(2)} Å</span>，实测局部应变离散度 <span class="t-event">${Number(r.local_nn_strain_mad_pct).toFixed(2)}%</span>，标定状态 <span class="t-safe">${r.control_status}</span>。`
+        : `<strong>${r.family_id}</strong> (${r.dim_tier} · ${r.detector}): <span class="t-num">${r.n_interior_columns}</span> interior atomic columns, median NN spacing <span class="t-num">${Number(r.nn_median_A).toFixed(2)} Å</span>, measured local strain MAD <span class="t-event">${Number(r.local_nn_strain_mad_pct).toFixed(2)}%</span> (<span class="t-safe">${r.control_status}</span>).`;
+    };
+    el.addEventListener('mouseenter', show);
+    el.addEventListener('click', show);
+  });
+}
+
+/* Q6: OpenEM v1.2 Registry Table */
 function renderTable() {
-  if (!portalData) return;
   const q = (document.getElementById('tableSearch').value || '').trim().toLowerCase();
   const rows = currentTrack === 'track1' ? portalData.benchmarks : portalData.track2_atlas_entries;
   const filtered = rows.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
-  document.getElementById('rowCount').textContent = `Showing ${filtered.length} / ${rows.length} entries`;
+  document.getElementById('rowCount').textContent = LANG === 'zh'
+    ? `显示 ${filtered.length} / ${rows.length} 条`
+    : `Showing ${filtered.length} / ${rows.length}`;
   document.getElementById('openemTbody').innerHTML = filtered.map(r => {
     const doi = r.pub_doi && r.pub_doi.startsWith('10.')
       ? `<a href="https://doi.org/${r.pub_doi}" target="_blank" rel="noopener">${r.pub_doi}</a>`
       : (r.pub_doi || '—');
     return `
       <tr>
-        <td><span class="tag-pill">${r.id || r.record_id}</span></td>
+        <td><span class="id-chip">${r.id || r.record_id}</span></td>
         <td><strong>${r.name || '—'}</strong></td>
         <td>${r.task || '—'}</td>
-        <td style="font-family:var(--font-mono);font-size:0.81rem;">${r.metric || '—'}</td>
+        <td class="num">${r.metric || '—'}</td>
         <td>${r.rights || '—'} · ${doi}</td>
       </tr>
     `;
@@ -832,18 +1259,22 @@ function renderTable() {
 document.getElementById('tabTrack1').addEventListener('click', () => {
   currentTrack = 'track1';
   document.getElementById('tabTrack1').classList.add('active');
+  document.getElementById('tabTrack1').setAttribute('aria-selected', 'true');
   document.getElementById('tabTrack2').classList.remove('active');
+  document.getElementById('tabTrack2').setAttribute('aria-selected', 'false');
   renderTable();
 });
 document.getElementById('tabTrack2').addEventListener('click', () => {
   currentTrack = 'track2';
   document.getElementById('tabTrack2').classList.add('active');
+  document.getElementById('tabTrack2').setAttribute('aria-selected', 'true');
   document.getElementById('tabTrack1').classList.remove('active');
+  document.getElementById('tabTrack1').setAttribute('aria-selected', 'false');
   renderTable();
 });
 document.getElementById('tableSearch').addEventListener('input', renderTable);
 
-// Lightbox
+/* Figure Lightbox */
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lightboxImg');
 document.querySelectorAll('.fig-card').forEach(card => {
@@ -853,28 +1284,29 @@ document.querySelectorAll('.fig-card').forEach(card => {
   });
 });
 lb.addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-// Copy BibTeX
+/* Copy BibTeX */
 document.getElementById('copyBib').addEventListener('click', () => {
   navigator.clipboard.writeText(document.getElementById('bibText').textContent);
   const btn = document.getElementById('copyBib');
-  btn.textContent = 'Copied!';
-  setTimeout(() => btn.textContent = 'Copy BibTeX', 1600);
+  btn.textContent = LANG === 'zh' ? '已复制' : 'Copied';
+  setTimeout(() => { btn.textContent = LANG === 'zh' ? '复制 BibTeX' : 'Copy BibTeX'; }, 1500);
 });
 
-// Live FastAPI custom upload connector
+/* Live Local / Gaia FastAPI Connector */
 document.getElementById('runLiveBtn').addEventListener('click', async () => {
   const endpoint = document.getElementById('apiEndpoint').value.trim();
   const fileInput = document.getElementById('userFile');
   const statusEl = document.getElementById('liveStatus');
-  statusEl.textContent = 'Sending micrograph to frozen AtomWeaver FastAPI server...';
+  statusEl.textContent = LANG === 'zh' ? '正在请求冻结权重服务...' : 'Running frozen AtomWeaver inference...';
   const fd = new FormData();
   fd.append('task', currentTask);
   fd.append('return_image', 'true');
   if (fileInput.files && fileInput.files[0]) {
     fd.append('file', fileInput.files[0]);
     const reader = new FileReader();
-    reader.onload = (ev) => { document.getElementById('imgBefore').src = ev.target.result; };
+    reader.onload = ev => { document.getElementById('imgBefore').src = ev.target.result; };
     reader.readAsDataURL(fileInput.files[0]);
   }
   try {
@@ -884,25 +1316,30 @@ document.getElementById('runLiveBtn').addEventListener('click', async () => {
     if (data.prediction_png_base64) {
       document.getElementById('imgAfter').src = `data:image/png;base64,${data.prediction_png_base64}`;
     }
-    statusEl.textContent = `Live inference OK (${data.benchmark_id}) · E0=${data.expert_routing_probs.E0_null_identity}, E3=${data.expert_routing_probs.E3_polar_fourier}`;
+    statusEl.textContent = `OK (${data.benchmark_id}) — E0=${data.expert_routing_probs.E0_null_identity}, E3=${data.expert_routing_probs.E3_polar_fourier}`;
   } catch (err) {
-    statusEl.textContent = `Could not reach ${endpoint} (${err.message}). Start uvicorn locally or use One-Click Colab above.`;
+    statusEl.textContent = LANG === 'zh'
+      ? `未连接到 ${endpoint}（请先在本地运行 uvicorn demo.app_fastapi:app 或点击顶部 Colab 体验）`
+      : `Could not reach ${endpoint}. Run uvicorn demo.app_fastapi:app locally or open One-Click Colab above.`;
   }
 });
 
-// Hydrate from portal_data.json
+/* Hydrate */
 fetch('data/portal_data.json')
   .then(r => r.json())
   .then(data => {
     portalData = data;
     const tabs = document.getElementById('demoTabs');
     tabs.innerHTML = data.demo_cards.map(c =>
-      `<button class="demo-tab" data-task="${c.task}">${c.title}</button>`
+      `<button type="button" class="seg-btn" role="tab" data-task="${c.task}">${c.title}</button>`
     ).join('');
-    tabs.querySelectorAll('.demo-tab').forEach(btn => {
+    tabs.querySelectorAll('.seg-btn').forEach(btn => {
       btn.addEventListener('click', () => renderDemo(btn.dataset.task));
     });
     renderDemo(data.demo_cards[0].task);
+    renderBmChart();
+    renderDriftBars();
+    renderStrainPlot();
     renderTable();
   })
   .catch(err => {
