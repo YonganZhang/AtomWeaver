@@ -1,0 +1,3036 @@
+{
+  "schema_version": "phase3b_verified_macro_knowledge_atlas_v1_1",
+  "generated_utc": "2026-12-17T20:14:44.718005+00:00",
+  "mainline_anchor": "AtomWeaver 跨模态电镜基础视觉框架的『模型创新、数据回收、知识回收、规律回收』四大子刊主线（以深度学习验证物理规律与知识挖掘为核心，绝不盲目堆文献数量）",
+  "phase3b_blocker3_resolutions": [
+    "NEM-0025: 1,920-column cropped band strictly named '1,920-column interior band (64 px edge crop)' with explicit cross-reference to true 2,048-column full width in 03b (r = 0.978595, row 340); intensity amplitude offset attribution explicitly stated as unresolved (NOT attributed to missing line coordinates).",
+    "EXP-03 (D228): explicitly derived solely from Ni_STEM_Original.tif (64 interior columns; usable short width 3.75 nm < 4.0 nm static physical gate -> PHYSICAL_WIDTH_HOLD; Co_STEM_Original.tif has 0 masked columns); synthetic_control_status = PASS_SYNTHETIC_RECOVERY_EXPLORATORY strictly separated from physical_admission_status = PHYSICAL_WIDTH_HOLD.",
+    "D69 (EXP-14): detector/channel label set strictly to 'bright_ser_detector_unconfirmed' matching T3-23 (detector identity unconfirmed).",
+    "Synthetic recovery error medians (0.1452 percentage points for +2.0% stretch; 0.0014 px for shift in (dy, dx) order) explicitly scoped to 23 measurable channels (including flagged cases, excluding D228 Co with 0 masked columns)."
+  ],
+  "qc_contact_sheet_reference": {
+    "filename": "qc_phase3a_macro_atlas.png",
+    "source_frozen_path": "/mnt/data/yongan-admin-2/projects/课题组-文博师兄-原子追踪-26f14c/_outputs/macro_upgrade_20261217/phase3a_macro_atlas/qc_phase3a_macro_atlas.png",
+    "sha256": "99fc81aad3c0adba839b21ecaf2f16837beb0f80214ab476847611a9ce7e79b8",
+    "unchanged_from_phase3a": true
+  },
+  "execution_guardrails": {
+    "offline_cpu_only": true,
+    "gpu_used": false,
+    "model_weights_loaded": false,
+    "network_calls": 0,
+    "deterministic_seed": 20261217,
+    "s2_full_clearances_claimed": 0,
+    "public_release_authorized": false,
+    "reserve_downloads_performed": 0
+  },
+  "summary_tallies": {
+    "newly_processed_native_channels": 24,
+    "wave2a_pass_static_channels": 18,
+    "local_classd_static_channels": 6,
+    "newly_processed_families": 8,
+    "net_new_wave2a_families_excluding_nem0001_local_match": 3,
+    "independent_experimental_publication_ids_synthesized": 14,
+    "specimen_independence_caveat": "Publication counts alone (14 distinct experimental publication IDs: 3/2/6/3) cannot establish specimen independence.",
+    "experimental_by_dimensionality": {
+      "0D": 3,
+      "1D/2D": 2,
+      "2D/3D": 6,
+      "3D": 3
+    },
+    "separated_non_experimental_and_negative_tiers": 3,
+    "channels_passing_noncollinear_20deg_z15_fft": "23/24",
+    "channels_passing_synthetic_perturbation_controls": "18/24",
+    "channels_flagged_exploratory_control_flag": 6,
+    "channels_with_physical_width_hold_lt_4nm": [
+      "D228__Ni_STEM_Original.tif__HAADF"
+    ],
+    "channels_with_zero_interior_columns": [
+      "D228__Co_STEM_Original.tif__HAADF"
+    ],
+    "measurable_channels_for_synthetic_error_medians": 23,
+    "synthetic_error_medians_scope_note": "Computed across 23 measurable channels (including flagged cases, excluding D228 Co_STEM_Original.tif which has 0 masked interior columns); shift vectors are in (dy, dx) order.",
+    "shift_vector_axis_order": "(dy, dx)",
+    "median_2pct_strain_recovery_abs_err_pp": 0.1452,
+    "median_rigid_shift_recovery_err_px": 0.0014
+  },
+  "paired_detector_local_registration": {
+    "nem0019_nii2_1144_emd_4x4": {
+      "pair_label": "NEM-0019 NiI2 1144 EMD (HAADF vs inverted BF)",
+      "diagnostic_scope_note": "Residuals measure patch-vector scatter around the median local shift across disjoint interior patches; independent physical landmark accuracy remains open.",
+      "grid_shape": [
+        4,
+        4
+      ],
+      "n_disjoint_interior_patches": 16,
+      "held_out_border_px": [
+        128,
+        128
+      ],
+      "median_local_shift_dy_dx_px": [
+        0.0,
+        -0.02
+      ],
+      "median_residual_px": 0.04236,
+      "iqr_residual_px": 0.0346,
+      "max_residual_px": 0.12166,
+      "local_ncc_median": 0.5903,
+      "local_ncc_iqr": 0.0408,
+      "local_ncc_min": 0.5337,
+      "local_ncc_max": 0.6216,
+      "patches": [
+        {
+          "grid_rc": [
+            0,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            128,
+            576,
+            128,
+            576
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.0
+          ],
+          "local_ncc": 0.6086
+        },
+        {
+          "grid_rc": [
+            0,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            128,
+            576,
+            576,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.02
+          ],
+          "local_ncc": 0.6088
+        },
+        {
+          "grid_rc": [
+            0,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            128,
+            576,
+            1024,
+            1472
+          ],
+          "shift_dy_dx_px": [
+            -0.02,
+            -0.06
+          ],
+          "local_ncc": 0.597
+        },
+        {
+          "grid_rc": [
+            0,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            128,
+            576,
+            1472,
+            1920
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            -0.04
+          ],
+          "local_ncc": 0.5902
+        },
+        {
+          "grid_rc": [
+            1,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            576,
+            1024,
+            128,
+            576
+          ],
+          "shift_dy_dx_px": [
+            -0.02,
+            0.04
+          ],
+          "local_ncc": 0.6109
+        },
+        {
+          "grid_rc": [
+            1,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            576,
+            1024,
+            576,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            -0.04
+          ],
+          "local_ncc": 0.5904
+        },
+        {
+          "grid_rc": [
+            1,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            576,
+            1024,
+            1024,
+            1472
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            -0.02
+          ],
+          "local_ncc": 0.5682
+        },
+        {
+          "grid_rc": [
+            1,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            576,
+            1024,
+            1472,
+            1920
+          ],
+          "shift_dy_dx_px": [
+            -0.02,
+            -0.14
+          ],
+          "local_ncc": 0.5566
+        },
+        {
+          "grid_rc": [
+            2,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            1024,
+            1472,
+            128,
+            576
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            -0.08
+          ],
+          "local_ncc": 0.6216
+        },
+        {
+          "grid_rc": [
+            2,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            1024,
+            1472,
+            576,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            -0.02,
+            0.02
+          ],
+          "local_ncc": 0.608
+        },
+        {
+          "grid_rc": [
+            2,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            1024,
+            1472,
+            1024,
+            1472
+          ],
+          "shift_dy_dx_px": [
+            0.04,
+            -0.08
+          ],
+          "local_ncc": 0.5867
+        },
+        {
+          "grid_rc": [
+            2,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            1024,
+            1472,
+            1472,
+            1920
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.02
+          ],
+          "local_ncc": 0.564
+        },
+        {
+          "grid_rc": [
+            3,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            1472,
+            1920,
+            128,
+            576
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            0.02
+          ],
+          "local_ncc": 0.6213
+        },
+        {
+          "grid_rc": [
+            3,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            1472,
+            1920,
+            576,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            -0.04
+          ],
+          "local_ncc": 0.586
+        },
+        {
+          "grid_rc": [
+            3,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            1472,
+            1920,
+            1024,
+            1472
+          ],
+          "shift_dy_dx_px": [
+            -0.04,
+            0.08
+          ],
+          "local_ncc": 0.5669
+        },
+        {
+          "grid_rc": [
+            3,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            1472,
+            1920,
+            1472,
+            1920
+          ],
+          "shift_dy_dx_px": [
+            -0.04,
+            -0.02
+          ],
+          "local_ncc": 0.5337
+        }
+      ]
+    },
+    "nem0025_lsmo_pbtio3_3x6": {
+      "pair_label": "NEM-0025 LSMO-PbTiO3 (ADF.dm4 vs inverted ABF.dm3)",
+      "diagnostic_scope_note": "Residuals measure patch-vector scatter around the median local shift across disjoint interior patches; independent physical landmark accuracy remains open.",
+      "grid_shape": [
+        3,
+        6
+      ],
+      "n_disjoint_interior_patches": 18,
+      "held_out_border_px": [
+        64,
+        64
+      ],
+      "median_local_shift_dy_dx_px": [
+        0.01,
+        0.02
+      ],
+      "median_residual_px": 0.04562,
+      "iqr_residual_px": 0.05826,
+      "max_residual_px": 1.14215,
+      "local_ncc_median": 0.6811,
+      "local_ncc_iqr": 0.157,
+      "local_ncc_min": 0.33,
+      "local_ncc_max": 0.8095,
+      "patches": [
+        {
+          "grid_rc": [
+            0,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            64,
+            362,
+            64,
+            384
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            0.1
+          ],
+          "local_ncc": 0.5274
+        },
+        {
+          "grid_rc": [
+            0,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            64,
+            362,
+            384,
+            704
+          ],
+          "shift_dy_dx_px": [
+            -0.04,
+            -0.5
+          ],
+          "local_ncc": 0.4117
+        },
+        {
+          "grid_rc": [
+            0,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            64,
+            362,
+            704,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            -0.04,
+            0.04
+          ],
+          "local_ncc": 0.5551
+        },
+        {
+          "grid_rc": [
+            0,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            64,
+            362,
+            1024,
+            1344
+          ],
+          "shift_dy_dx_px": [
+            -0.02,
+            -0.04
+          ],
+          "local_ncc": 0.5724
+        },
+        {
+          "grid_rc": [
+            0,
+            4
+          ],
+          "box_y0_y1_x0_x1": [
+            64,
+            362,
+            1344,
+            1664
+          ],
+          "shift_dy_dx_px": [
+            0.12,
+            -0.02
+          ],
+          "local_ncc": 0.4182
+        },
+        {
+          "grid_rc": [
+            0,
+            5
+          ],
+          "box_y0_y1_x0_x1": [
+            64,
+            362,
+            1664,
+            1984
+          ],
+          "shift_dy_dx_px": [
+            0.08,
+            -1.12
+          ],
+          "local_ncc": 0.33
+        },
+        {
+          "grid_rc": [
+            1,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            362,
+            661,
+            64,
+            384
+          ],
+          "shift_dy_dx_px": [
+            -0.04,
+            0.02
+          ],
+          "local_ncc": 0.7035
+        },
+        {
+          "grid_rc": [
+            1,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            362,
+            661,
+            384,
+            704
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.0
+          ],
+          "local_ncc": 0.6753
+        },
+        {
+          "grid_rc": [
+            1,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            362,
+            661,
+            704,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            -0.02
+          ],
+          "local_ncc": 0.7658
+        },
+        {
+          "grid_rc": [
+            1,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            362,
+            661,
+            1024,
+            1344
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.04
+          ],
+          "local_ncc": 0.8095
+        },
+        {
+          "grid_rc": [
+            1,
+            4
+          ],
+          "box_y0_y1_x0_x1": [
+            362,
+            661,
+            1344,
+            1664
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            -0.1
+          ],
+          "local_ncc": 0.8083
+        },
+        {
+          "grid_rc": [
+            1,
+            5
+          ],
+          "box_y0_y1_x0_x1": [
+            362,
+            661,
+            1664,
+            1984
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            0.02
+          ],
+          "local_ncc": 0.7815
+        },
+        {
+          "grid_rc": [
+            2,
+            0
+          ],
+          "box_y0_y1_x0_x1": [
+            661,
+            960,
+            64,
+            384
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            0.04
+          ],
+          "local_ncc": 0.7175
+        },
+        {
+          "grid_rc": [
+            2,
+            1
+          ],
+          "box_y0_y1_x0_x1": [
+            661,
+            960,
+            384,
+            704
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.04
+          ],
+          "local_ncc": 0.7131
+        },
+        {
+          "grid_rc": [
+            2,
+            2
+          ],
+          "box_y0_y1_x0_x1": [
+            661,
+            960,
+            704,
+            1024
+          ],
+          "shift_dy_dx_px": [
+            0.0,
+            0.02
+          ],
+          "local_ncc": 0.6927
+        },
+        {
+          "grid_rc": [
+            2,
+            3
+          ],
+          "box_y0_y1_x0_x1": [
+            661,
+            960,
+            1024,
+            1344
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            -0.06
+          ],
+          "local_ncc": 0.687
+        },
+        {
+          "grid_rc": [
+            2,
+            4
+          ],
+          "box_y0_y1_x0_x1": [
+            661,
+            960,
+            1344,
+            1664
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            0.02
+          ],
+          "local_ncc": 0.6716
+        },
+        {
+          "grid_rc": [
+            2,
+            5
+          ],
+          "box_y0_y1_x0_x1": [
+            661,
+            960,
+            1664,
+            1984
+          ],
+          "shift_dy_dx_px": [
+            0.02,
+            0.06
+          ],
+          "local_ncc": 0.6623
+        }
+      ]
+    }
+  },
+  "nem0025_same_source_replication_check": {
+    "check_role": "SAME_SOURCE_REPLICATION_CHECK_NOT_INDEPENDENT_GROUND_TRUTH",
+    "readme_adf_lineage_note": "dataset readme.txt names ADF.dm3 while Figshare v1 pins ADF.dm4 (0.00962135 nm/px vs CSV step 0.00962803 nm, +0.0694%); DM3-vs-DM4 equivalence remains unverified.",
+    "independent_extraction_summary": {
+      "extraction_band_scope": "1,920-column interior band (64 px edge crop)",
+      "extraction_column_slice": [
+        64,
+        1984
+      ],
+      "image_total_columns": 2048,
+      "detected_top_slab_edge_row": 347,
+      "detected_PbTiO3_LSMO_interface_row": 711,
+      "n_detected_A_site_planes": 15,
+      "detected_interface_plane_index": 7,
+      "n_unit_cells_measured": 14
+    },
+    "adf_intensity_profile_comparison": {
+      "coordinate_mapping_status": "UNSCORABLE_LINE_ORIGIN_UNSPECIFIED",
+      "measurement_band_scope": "1,920-column interior band (64 px edge crop)",
+      "reason": "exact line-box x-origin/width/angle unspecified (UNSCORABLE_LINE_ORIGIN_UNSPECIFIED); intensity amplitude offset attribution unresolved",
+      "frozen_independent_anchor_row": 347,
+      "frozen_anchor_1920col_interior_band_mean_vs_csv": {
+        "pearson_r": 0.43589,
+        "mean_bias_counts": -21083.07,
+        "rmse_counts": 35728.53,
+        "zscore_rmse": 1.0622
+      },
+      "frozen_anchor_1920col_interior_band_p90_vs_csv": {
+        "pearson_r": 0.44493,
+        "mean_bias_counts": 4218.1,
+        "rmse_counts": 33497.97,
+        "zscore_rmse": 1.0536
+      },
+      "diagnostic_best_lag_row": 340,
+      "diagnostic_best_lag_1920col_interior_band_mean_vs_csv": {
+        "pearson_r": 0.97923,
+        "mean_bias_counts": -21496.45,
+        "rmse_counts": 27085.57,
+        "zscore_rmse": 0.2038
+      },
+      "diagnostic_best_lag_1920col_interior_band_p90_vs_csv": {
+        "pearson_r": 0.98236,
+        "mean_bias_counts": 3449.99,
+        "rmse_counts": 6905.34,
+        "zscore_rmse": 0.1878
+      },
+      "true_2048col_full_width_cross_reference_03b": {
+        "source_receipt": "phase2_wave2a/03b_wave2a_timing_and_lineage_correction.json",
+        "column_count": 2048,
+        "best_lag_row": 340,
+        "pearson_r": 0.978595,
+        "note": "True 2,048-column uncropped row-mean comparison reproduces 03b best-lag row 340 with Pearson r = 0.978595 (separate from the 1,920-column interior band with 64 px edge crop above)."
+      }
+    },
+    "stem_profiles_csv_comparison": {
+      "c_over_a_field_wide_comparison": {
+        "status": "UNSCORABLE_LINE_ORIGIN_UNSPECIFIED",
+        "reason": "Independent [110]_pc pseudocubic c/a_pc = c/(sqrt(2)*a_proj) yields ~1.036 in bright top layer (PbTiO3) vs ~0.980 in dimmer bottom layer (LSMO), whereas STEM profiles.csv shows c/a ~1.04-1.07 for uc=-4..+2 and ~0.98-0.995 for uc=+4..+9; exact unit-cell origin, c/a normalization, and P_up/P_down domain box boundaries are unspecified in dataset readme.txt.",
+        "matched_unit_cells": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "n_matched_unit_cells": 14,
+        "bright_top_layer_mean_ca_pc": 1.03777,
+        "dim_bottom_layer_mean_ca_pc": 0.97987,
+        "vs_author_mean_Pup_Pdown": {
+          "pearson_r": -0.5348,
+          "bias": -0.01562,
+          "rmse": 0.05631
+        },
+        "vs_author_P_up": {
+          "pearson_r": -0.4349,
+          "bias": -0.02595,
+          "rmse": 0.06305
+        },
+        "vs_author_P_down": {
+          "pearson_r": -0.6139,
+          "bias": -0.00529,
+          "rmse": 0.05272
+        },
+        "independent_ca_pc_by_uc": {
+          "-6": 1.00045,
+          "-5": 0.96331,
+          "-4": 0.96893,
+          "-3": 0.99388,
+          "-2": 1.00104,
+          "-1": 0.95159,
+          "0": 0.99257,
+          "1": 1.01943,
+          "2": 1.04784,
+          "3": 1.07816,
+          "4": 1.00371,
+          "5": 1.03837,
+          "6": 1.0329,
+          "7": 1.04399
+        },
+        "author_mean_ca_by_uc": {
+          "-6": 1.0116,
+          "-5": 1.03759,
+          "-4": 1.04872,
+          "-3": 1.05188,
+          "-2": 1.05143,
+          "-1": 1.05094,
+          "0": 1.05181,
+          "1": 1.04261,
+          "2": 1.04645,
+          "3": 1.00886,
+          "4": 0.9847,
+          "5": 0.98122,
+          "6": 0.9951,
+          "7": 0.99195
+        }
+      },
+      "polar_displacement_P_up_vs_P_down": {
+        "status": "UNSCORABLE_LINE_ORIGIN_UNSPECIFIED",
+        "reason": "dataset readme.txt does not specify the x-coordinates separating the P_up and P_down ferroelectric domains, nor the exact O-vs-B sign/polarity origin in ABF.dm3."
+      },
+      "octahedral_tilt_P_up_vs_P_down": {
+        "status": "UNSCORABLE_LINE_ORIGIN_UNSPECIFIED",
+        "reason": "Octahedral tilt requires domain-specific O-column sublattice indexing and unspecified P_up/P_down box coordinates."
+      }
+    }
+  },
+  "native_channel_measurements_24": [
+    {
+      "channel_uid": "NEM-0001__Fig. 1g_unprocessed grey scale.dm4__Fig. 1g_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig1g",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Fig. 1g_unprocessed grey scale.dm4",
+      "detector": "Fig. 1g_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        568,
+        568
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.123152,
+      "native_y_A_px": 0.123152,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 6.995,
+      "usable_short_width_nm": 6.5763,
+      "usable_equiv_width_nm": 6.5763,
+      "usable_area_frac": 0.8839,
+      "roi_box_y0_y1_x0_x1": [
+        39,
+        551,
+        39,
+        551
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 3e-06,
+      "clipping_high_frac": 3e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 28,
+        "n_noncollinear_directions_20deg": 5,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 10084.98,
+        "dominant_d1_A": 3.0026,
+        "dominant_d2_A": 3.0026,
+        "pair_azimuth_sep_deg": 90.0,
+        "scale_anchor_period_px": 24.38095238095238,
+        "scale_anchor_d_A": 3.0026
+      },
+      "column_graph": {
+        "n_total_columns": 200,
+        "n_interior_columns": 98,
+        "nn_median_px": 33.1666,
+        "nn_median_A": 4.0845,
+        "nn_iqr_A": 0.0722,
+        "nn_cv_pct": 1.311,
+        "voronoi_n_complete_cells": 98,
+        "voronoi_area_cv_pct": 1.226,
+        "local_nn_strain_mad_pct": 0.649
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9848,
+        "strain_recovery_abs_err_pp": 0.0152,
+        "strain_recovery_abs_err_pct": 0.0152,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5012,
+          -0.9993
+        ],
+        "shift_recovery_err_px": 0.0014,
+        "shift_n_matched": 98,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 2c_unprocessed grey scale.dm4__Fig. 2c_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig2c",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Fig. 2c_unprocessed grey scale.dm4",
+      "detector": "Fig. 2c_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        400,
+        400
+      ],
+      "dtype": "float64",
+      "native_x_A_px": 0.245293,
+      "native_y_A_px": 0.245293,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 9.8117,
+      "usable_short_width_nm": 9.223,
+      "usable_equiv_width_nm": 9.223,
+      "usable_area_frac": 0.8836,
+      "roi_box_y0_y1_x0_x1": [
+        12,
+        388,
+        12,
+        388
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 6e-06,
+      "clipping_high_frac": 6e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 6,
+        "n_noncollinear_directions_20deg": 4,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 277.56,
+        "dominant_d1_A": 4.2053,
+        "dominant_d2_A": 2.969,
+        "pair_azimuth_sep_deg": 43.16,
+        "scale_anchor_period_px": 17.144124297292002,
+        "scale_anchor_d_A": 4.2053
+      },
+      "column_graph": {
+        "n_total_columns": 219,
+        "n_interior_columns": 119,
+        "nn_median_px": 22.8358,
+        "nn_median_A": 5.6015,
+        "nn_iqr_A": 0.4553,
+        "nn_cv_pct": 6.026,
+        "voronoi_n_complete_cells": 119,
+        "voronoi_area_cv_pct": 5.552,
+        "local_nn_strain_mad_pct": 3.067
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.6553,
+        "strain_recovery_abs_err_pp": 0.3447,
+        "strain_recovery_abs_err_pct": 0.3447,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5024,
+          -0.9999
+        ],
+        "shift_recovery_err_px": 0.0024,
+        "shift_n_matched": 119,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 2d_unprocessed grey scale.dm4__Fig. 2d_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig2d",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "EXPLORATORY_CONTROL_FLAG",
+      "s2_full_clearance": false,
+      "filename": "Fig. 2d_unprocessed grey scale.dm4",
+      "detector": "Fig. 2d_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        400,
+        400
+      ],
+      "dtype": "float64",
+      "native_x_A_px": 0.245293,
+      "native_y_A_px": 0.245293,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 9.8117,
+      "usable_short_width_nm": 9.223,
+      "usable_equiv_width_nm": 9.223,
+      "usable_area_frac": 0.8836,
+      "roi_box_y0_y1_x0_x1": [
+        12,
+        388,
+        12,
+        388
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 6e-06,
+      "clipping_high_frac": 6e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 4,
+        "n_noncollinear_directions_20deg": 4,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 327.63,
+        "dominant_d1_A": 4.2053,
+        "dominant_d2_A": 2.8766,
+        "pair_azimuth_sep_deg": 43.27,
+        "scale_anchor_period_px": 17.144124297292002,
+        "scale_anchor_d_A": 4.2053
+      },
+      "column_graph": {
+        "n_total_columns": 211,
+        "n_interior_columns": 111,
+        "nn_median_px": 22.6443,
+        "nn_median_A": 5.5545,
+        "nn_iqr_A": 0.3129,
+        "nn_cv_pct": 4.175,
+        "voronoi_n_complete_cells": 111,
+        "voronoi_area_cv_pct": 8.356,
+        "local_nn_strain_mad_pct": 3.098
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.3513,
+        "strain_recovery_abs_err_pp": 0.6487,
+        "strain_recovery_abs_err_pct": 0.6487,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5002,
+          -0.9992
+        ],
+        "shift_recovery_err_px": 0.0008,
+        "shift_n_matched": 111,
+        "control_status": "EXPLORATORY_CONTROL_FLAG",
+        "control_flag_reasons": [
+          "STRAIN_ERR_GT_0.5PP(0.6487)"
+        ]
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 2e_unprocessed grey scale.dm4__Fig. 2e_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig2e",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Fig. 2e_unprocessed grey scale.dm4",
+      "detector": "Fig. 2e_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        400,
+        400
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.245293,
+      "native_y_A_px": 0.245293,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 9.8117,
+      "usable_short_width_nm": 9.223,
+      "usable_equiv_width_nm": 9.223,
+      "usable_area_frac": 0.8836,
+      "roi_box_y0_y1_x0_x1": [
+        12,
+        388,
+        12,
+        388
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 6e-06,
+      "clipping_high_frac": 6e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 5,
+        "n_noncollinear_directions_20deg": 4,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 886.97,
+        "dominant_d1_A": 4.2053,
+        "dominant_d2_A": 2.9736,
+        "pair_azimuth_sep_deg": 48.7,
+        "scale_anchor_period_px": 17.144124297292002,
+        "scale_anchor_d_A": 4.2053
+      },
+      "column_graph": {
+        "n_total_columns": 211,
+        "n_interior_columns": 109,
+        "nn_median_px": 23.1246,
+        "nn_median_A": 5.6723,
+        "nn_iqr_A": 0.2618,
+        "nn_cv_pct": 3.421,
+        "voronoi_n_complete_cells": 109,
+        "voronoi_area_cv_pct": 4.399,
+        "local_nn_strain_mad_pct": 1.894
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.927,
+        "strain_recovery_abs_err_pp": 0.073,
+        "strain_recovery_abs_err_pct": 0.073,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5005,
+          -1.0
+        ],
+        "shift_recovery_err_px": 0.0005,
+        "shift_n_matched": 109,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 3d_unprocessed grey scale.dm4__Fig. 3d_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig3d",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Fig. 3d_unprocessed grey scale.dm4",
+      "detector": "Fig. 3d_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        478,
+        478
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.098117,
+      "native_y_A_px": 0.098117,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 4.69,
+      "usable_short_width_nm": 4.4153,
+      "usable_equiv_width_nm": 4.4153,
+      "usable_area_frac": 0.8863,
+      "roi_box_y0_y1_x0_x1": [
+        14,
+        464,
+        14,
+        464
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 4e-06,
+      "clipping_high_frac": 4e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 12,
+        "n_noncollinear_directions_20deg": 4,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 1327.95,
+        "dominant_d1_A": 2.8382,
+        "dominant_d2_A": 2.8266,
+        "pair_azimuth_sep_deg": 84.81,
+        "scale_anchor_period_px": 28.927095593995126,
+        "scale_anchor_d_A": 2.8382
+      },
+      "column_graph": {
+        "n_total_columns": 108,
+        "n_interior_columns": 40,
+        "nn_median_px": 38.8979,
+        "nn_median_A": 3.8166,
+        "nn_iqr_A": 0.1211,
+        "nn_cv_pct": 2.353,
+        "voronoi_n_complete_cells": 40,
+        "voronoi_area_cv_pct": 5.302,
+        "local_nn_strain_mad_pct": 2.428
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.5556,
+        "strain_recovery_abs_err_pp": 0.4444,
+        "strain_recovery_abs_err_pct": 0.4444,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5018,
+          -0.9999
+        ],
+        "shift_recovery_err_px": 0.0019,
+        "shift_n_matched": 40,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 4b_unprocessed grey scale.dm4__Fig. 4b_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig4b",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Fig. 4b_unprocessed grey scale.dm4",
+      "detector": "Fig. 4b_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        480,
+        480
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.164203,
+      "native_y_A_px": 0.164203,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 7.8817,
+      "usable_short_width_nm": 7.422,
+      "usable_equiv_width_nm": 7.422,
+      "usable_area_frac": 0.8867,
+      "roi_box_y0_y1_x0_x1": [
+        14,
+        466,
+        14,
+        466
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.0001,
+      "clipping_high_frac": 4e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 17,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 513.43,
+        "dominant_d1_A": 2.9664,
+        "dominant_d2_A": 4.1951,
+        "pair_azimuth_sep_deg": 45.0,
+        "scale_anchor_period_px": 18.06555333368995,
+        "scale_anchor_d_A": 2.9664
+      },
+      "column_graph": {
+        "n_total_columns": 278,
+        "n_interior_columns": 156,
+        "nn_median_px": 24.4855,
+        "nn_median_A": 4.0206,
+        "nn_iqr_A": 0.1309,
+        "nn_cv_pct": 2.414,
+        "voronoi_n_complete_cells": 156,
+        "voronoi_area_cv_pct": 3.523,
+        "local_nn_strain_mad_pct": 1.609
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9771,
+        "strain_recovery_abs_err_pp": 0.0229,
+        "strain_recovery_abs_err_pct": 0.0229,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5004,
+          -0.9998
+        ],
+        "shift_recovery_err_px": 0.0004,
+        "shift_n_matched": 154,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 4f_unprocessed grey scale.dm4__Fig. 4f_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig4f",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Fig. 4f_unprocessed grey scale.dm4",
+      "detector": "Fig. 4f_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        512,
+        512
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.127126,
+      "native_y_A_px": 0.127126,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 6.5088,
+      "usable_short_width_nm": 6.1275,
+      "usable_equiv_width_nm": 6.1275,
+      "usable_area_frac": 0.8862,
+      "roi_box_y0_y1_x0_x1": [
+        15,
+        497,
+        15,
+        497
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 4e-06,
+      "clipping_high_frac": 4e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 9,
+        "n_noncollinear_directions_20deg": 5,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 1607.18,
+        "dominant_d1_A": 2.7939,
+        "dominant_d2_A": 2.7939,
+        "pair_azimuth_sep_deg": 86.3,
+        "scale_anchor_period_px": 21.977308274720066,
+        "scale_anchor_d_A": 2.7939
+      },
+      "column_graph": {
+        "n_total_columns": 212,
+        "n_interior_columns": 111,
+        "nn_median_px": 29.9101,
+        "nn_median_A": 3.8023,
+        "nn_iqr_A": 0.1454,
+        "nn_cv_pct": 2.834,
+        "voronoi_n_complete_cells": 111,
+        "voronoi_area_cv_pct": 4.313,
+        "local_nn_strain_mad_pct": 2.037
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.8489,
+        "strain_recovery_abs_err_pp": 0.1511,
+        "strain_recovery_abs_err_pct": 0.1511,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.4986,
+          -1.0009
+        ],
+        "shift_recovery_err_px": 0.0017,
+        "shift_n_matched": 111,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0001__Fig. 4g_unprocessed grey scale.dm4__Fig. 4g_unprocessed grey scale",
+      "family_id": "NEM-0001",
+      "parent_family_id": "PF_NEM0001_10.1038_s41467-026-74440-y",
+      "acquisition_group_id": "ACQ_NEM0001_Fig4g",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "material": "Perovskite crystal intrinsic dislocations (pulsed-beam STEM)",
+      "dim_tier": "2D/3D",
+      "provenance_role": "PRIOR_LOCAL_CONTROL_PROMOTED",
+      "prior_local_tag": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "EXPLORATORY_CONTROL_FLAG",
+      "s2_full_clearance": false,
+      "filename": "Fig. 4g_unprocessed grey scale.dm4",
+      "detector": "Fig. 4g_unprocessed grey scale",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        761,
+        761
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.081764,
+      "native_y_A_px": 0.081764,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 6.2223,
+      "usable_short_width_nm": 5.8461,
+      "usable_equiv_width_nm": 5.8461,
+      "usable_area_frac": 0.8828,
+      "roi_box_y0_y1_x0_x1": [
+        226,
+        738,
+        226,
+        738
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.000264,
+      "clipping_high_frac": 2e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 12,
+        "n_noncollinear_directions_20deg": 4,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 4578.28,
+        "dominant_d1_A": 2.816,
+        "dominant_d2_A": 2.816,
+        "pair_azimuth_sep_deg": 84.55,
+        "scale_anchor_period_px": 34.4408470526112,
+        "scale_anchor_d_A": 2.816
+      },
+      "column_graph": {
+        "n_total_columns": 91,
+        "n_interior_columns": 32,
+        "nn_median_px": 45.5628,
+        "nn_median_A": 3.7254,
+        "nn_iqr_A": 0.1448,
+        "nn_cv_pct": 2.881,
+        "voronoi_n_complete_cells": 32,
+        "voronoi_area_cv_pct": 1.702,
+        "local_nn_strain_mad_pct": 1.329
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.4966,
+        "strain_recovery_abs_err_pp": 0.5034,
+        "strain_recovery_abs_err_pct": 0.5034,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5003,
+          -1.0002
+        ],
+        "shift_recovery_err_px": 0.0004,
+        "shift_n_matched": 32,
+        "control_status": "EXPLORATORY_CONTROL_FLAG",
+        "control_flag_reasons": [
+          "STRAIN_ERR_GT_0.5PP(0.5034)"
+        ]
+      }
+    },
+    {
+      "channel_uid": "NEM-0016__4b.dm4__4b",
+      "family_id": "NEM-0016",
+      "parent_family_id": "PF_NEM0016_10.1021_acs.nanolett.9b01508",
+      "acquisition_group_id": "ACQ_NEM0016_FIG4_SERIES",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "material": "Self-catalyzed III-V semiconductor nanowires (3ML/twin defects)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "EXPLORATORY_CONTROL_FLAG",
+      "s2_full_clearance": false,
+      "filename": "4b.dm4",
+      "detector": "4b",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        228,
+        723
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.240534,
+      "native_y_A_px": 0.240534,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 5.4842,
+      "usable_short_width_nm": 5.0993,
+      "usable_equiv_width_nm": 9.3122,
+      "usable_area_frac": 0.9092,
+      "roi_box_y0_y1_x0_x1": [
+        8,
+        220,
+        8,
+        520
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 6e-06,
+      "clipping_high_frac": 6e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 14,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 5455.51,
+        "dominant_d1_A": 3.1871,
+        "dominant_d2_A": 1.9985,
+        "pair_azimuth_sep_deg": 34.61,
+        "scale_anchor_period_px": 13.25,
+        "scale_anchor_d_A": 3.1871
+      },
+      "column_graph": {
+        "n_total_columns": 485,
+        "n_interior_columns": 317,
+        "nn_median_px": 12.4896,
+        "nn_median_A": 3.0042,
+        "nn_iqr_A": 0.3945,
+        "nn_cv_pct": 9.734,
+        "voronoi_n_complete_cells": 317,
+        "voronoi_area_cv_pct": 12.08,
+        "local_nn_strain_mad_pct": 6.045
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 0.9568,
+        "strain_recovery_abs_err_pp": 1.0432,
+        "strain_recovery_abs_err_pct": 1.0432,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5002,
+          -0.9977
+        ],
+        "shift_recovery_err_px": 0.0023,
+        "shift_n_matched": 314,
+        "control_status": "EXPLORATORY_CONTROL_FLAG",
+        "control_flag_reasons": [
+          "STRAIN_ERR_GT_0.5PP(1.0432)"
+        ]
+      }
+    },
+    {
+      "channel_uid": "NEM-0016__4c.dm4__4c",
+      "family_id": "NEM-0016",
+      "parent_family_id": "PF_NEM0016_10.1021_acs.nanolett.9b01508",
+      "acquisition_group_id": "ACQ_NEM0016_FIG4_SERIES",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "material": "Self-catalyzed III-V semiconductor nanowires (3ML/twin defects)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "4c.dm4",
+      "detector": "4c",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        186,
+        784
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.240534,
+      "native_y_A_px": 0.240534,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 4.4739,
+      "usable_short_width_nm": 4.0891,
+      "usable_equiv_width_nm": 8.6912,
+      "usable_area_frac": 0.8953,
+      "roi_box_y0_y1_x0_x1": [
+        8,
+        178,
+        8,
+        520
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 7e-06,
+      "clipping_high_frac": 7e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 12,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 3279.49,
+        "dominant_d1_A": 3.1454,
+        "dominant_d2_A": 3.2441,
+        "pair_azimuth_sep_deg": 71.5,
+        "scale_anchor_period_px": 13.076923076923077,
+        "scale_anchor_d_A": 3.1454
+      },
+      "column_graph": {
+        "n_total_columns": 368,
+        "n_interior_columns": 210,
+        "nn_median_px": 13.1814,
+        "nn_median_A": 3.1706,
+        "nn_iqr_A": 0.3544,
+        "nn_cv_pct": 8.286,
+        "voronoi_n_complete_cells": 210,
+        "voronoi_area_cv_pct": 6.497,
+        "local_nn_strain_mad_pct": 4.569
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.6607,
+        "strain_recovery_abs_err_pp": 0.3393,
+        "strain_recovery_abs_err_pct": 0.3393,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.4968,
+          -0.9934
+        ],
+        "shift_recovery_err_px": 0.0074,
+        "shift_n_matched": 209,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0016__4d.dm4__4d",
+      "family_id": "NEM-0016",
+      "parent_family_id": "PF_NEM0016_10.1021_acs.nanolett.9b01508",
+      "acquisition_group_id": "ACQ_NEM0016_FIG4_SERIES",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "material": "Self-catalyzed III-V semiconductor nanowires (3ML/twin defects)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "4d.dm4",
+      "detector": "4d",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        270,
+        891
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.240534,
+      "native_y_A_px": 0.240534,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 6.4944,
+      "usable_short_width_nm": 6.1096,
+      "usable_equiv_width_nm": 11.3396,
+      "usable_area_frac": 0.9238,
+      "roi_box_y0_y1_x0_x1": [
+        8,
+        262,
+        87,
+        599
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 4e-06,
+      "clipping_high_frac": 4e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 17,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 13876.43,
+        "dominant_d1_A": 3.8185,
+        "dominant_d2_A": 3.122,
+        "pair_azimuth_sep_deg": 65.87,
+        "scale_anchor_period_px": 15.875,
+        "scale_anchor_d_A": 3.8185
+      },
+      "column_graph": {
+        "n_total_columns": 489,
+        "n_interior_columns": 326,
+        "nn_median_px": 13.5973,
+        "nn_median_A": 3.2706,
+        "nn_iqr_A": 0.2841,
+        "nn_cv_pct": 6.439,
+        "voronoi_n_complete_cells": 326,
+        "voronoi_area_cv_pct": 6.089,
+        "local_nn_strain_mad_pct": 3.494
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.7658,
+        "strain_recovery_abs_err_pp": 0.2342,
+        "strain_recovery_abs_err_pct": 0.2342,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5,
+          -1.0015
+        ],
+        "shift_recovery_err_px": 0.0015,
+        "shift_n_matched": 324,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0016__5a.dm4__5a",
+      "family_id": "NEM-0016",
+      "parent_family_id": "PF_NEM0016_10.1021_acs.nanolett.9b01508",
+      "acquisition_group_id": "ACQ_NEM0016_FIG5_SERIES",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "material": "Self-catalyzed III-V semiconductor nanowires (3ML/twin defects)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "5a.dm4",
+      "detector": "5a",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        372,
+        1502
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.240534,
+      "native_y_A_px": 0.240534,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 8.9479,
+      "usable_short_width_nm": 8.4187,
+      "usable_equiv_width_nm": 17.3118,
+      "usable_area_frac": 0.9271,
+      "roi_box_y0_y1_x0_x1": [
+        11,
+        361,
+        502,
+        1014
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 2e-06,
+      "clipping_high_frac": 2e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 20,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 8544.46,
+        "dominant_d1_A": 3.238,
+        "dominant_d2_A": 3.1693,
+        "pair_azimuth_sep_deg": 67.89,
+        "scale_anchor_period_px": 13.461538461538462,
+        "scale_anchor_d_A": 3.238
+      },
+      "column_graph": {
+        "n_total_columns": 837,
+        "n_interior_columns": 636,
+        "nn_median_px": 13.1979,
+        "nn_median_A": 3.1745,
+        "nn_iqr_A": 0.2552,
+        "nn_cv_pct": 5.96,
+        "voronoi_n_complete_cells": 636,
+        "voronoi_area_cv_pct": 5.071,
+        "local_nn_strain_mad_pct": 3.448
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.8548,
+        "strain_recovery_abs_err_pp": 0.1452,
+        "strain_recovery_abs_err_pct": 0.1452,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5014,
+          -1.0068
+        ],
+        "shift_recovery_err_px": 0.0069,
+        "shift_n_matched": 636,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0016__S8b.dm4__S8b",
+      "family_id": "NEM-0016",
+      "parent_family_id": "PF_NEM0016_10.1021_acs.nanolett.9b01508",
+      "acquisition_group_id": "ACQ_NEM0016_FIGS8_SERIES",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "material": "Self-catalyzed III-V semiconductor nanowires (3ML/twin defects)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "EXPLORATORY_CONTROL_FLAG",
+      "s2_full_clearance": false,
+      "filename": "S8b.dm4",
+      "detector": "S8b",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        358,
+        1608
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.240534,
+      "native_y_A_px": 0.240534,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 8.6111,
+      "usable_short_width_nm": 8.0819,
+      "usable_equiv_width_nm": 17.5589,
+      "usable_area_frac": 0.9257,
+      "roi_box_y0_y1_x0_x1": [
+        11,
+        347,
+        845,
+        1357
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 2e-06,
+      "clipping_high_frac": 2e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 21,
+        "n_noncollinear_directions_20deg": 5,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 7054.44,
+        "dominant_d1_A": 3.1074,
+        "dominant_d2_A": 3.2402,
+        "pair_azimuth_sep_deg": 72.74,
+        "scale_anchor_period_px": 12.91896239128898,
+        "scale_anchor_d_A": 3.1074
+      },
+      "column_graph": {
+        "n_total_columns": 834,
+        "n_interior_columns": 645,
+        "nn_median_px": 12.337,
+        "nn_median_A": 2.9675,
+        "nn_iqr_A": 0.3002,
+        "nn_cv_pct": 7.5,
+        "voronoi_n_complete_cells": 645,
+        "voronoi_area_cv_pct": 6.399,
+        "local_nn_strain_mad_pct": 4.429
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.4177,
+        "strain_recovery_abs_err_pp": 0.5823,
+        "strain_recovery_abs_err_pct": 0.5823,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5005,
+          -1.005
+        ],
+        "shift_recovery_err_px": 0.0051,
+        "shift_n_matched": 644,
+        "control_status": "EXPLORATORY_CONTROL_FLAG",
+        "control_flag_reasons": [
+          "STRAIN_ERR_GT_0.5PP(0.5823)"
+        ]
+      }
+    },
+    {
+      "channel_uid": "NEM-0016__s7a.dm4__s7a",
+      "family_id": "NEM-0016",
+      "parent_family_id": "PF_NEM0016_10.1021_acs.nanolett.9b01508",
+      "acquisition_group_id": "ACQ_NEM0016_s7a",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "material": "Self-catalyzed III-V semiconductor nanowires (3ML/twin defects)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "s7a.dm4",
+      "detector": "s7a",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        394,
+        957
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.160356,
+      "native_y_A_px": 0.160356,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 6.318,
+      "usable_short_width_nm": 5.9332,
+      "usable_equiv_width_nm": 9.4216,
+      "usable_area_frac": 0.9155,
+      "roi_box_y0_y1_x0_x1": [
+        12,
+        382,
+        12,
+        524
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 3e-06,
+      "clipping_high_frac": 3e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 13,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 2247.19,
+        "dominant_d1_A": 3.2329,
+        "dominant_d2_A": 2.0037,
+        "pair_azimuth_sep_deg": 35.06,
+        "scale_anchor_period_px": 20.160998200297378,
+        "scale_anchor_d_A": 3.2329
+      },
+      "column_graph": {
+        "n_total_columns": 369,
+        "n_interior_columns": 244,
+        "nn_median_px": 20.141,
+        "nn_median_A": 3.2297,
+        "nn_iqr_A": 0.2079,
+        "nn_cv_pct": 4.772,
+        "voronoi_n_complete_cells": 244,
+        "voronoi_area_cv_pct": 6.153,
+        "local_nn_strain_mad_pct": 3.41
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.708,
+        "strain_recovery_abs_err_pp": 0.292,
+        "strain_recovery_abs_err_pct": 0.292,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5021,
+          -1.0013
+        ],
+        "shift_recovery_err_px": 0.0025,
+        "shift_n_matched": 244,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0019__1144 STEM HAADF-BF 4.00 Mx.emd__BF",
+      "family_id": "NEM-0019",
+      "parent_family_id": "PF_NEM0019_10.1021_acsnano.5c19196",
+      "acquisition_group_id": "ACQ_NEM0019_EMD1144_PAIRED_HAADF_BF",
+      "pub_doi": "10.1021/acsnano.5c19196",
+      "material": "NiI2 (2D vdW transition metal diiodide)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "1144 STEM HAADF-BF 4.00 Mx.emd",
+      "detector": "BF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": true,
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "float64",
+      "native_x_A_px": 0.121992,
+      "native_y_A_px": 0.121992,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 24.9839,
+      "usable_short_width_nm": 24.2032,
+      "usable_equiv_width_nm": 24.2032,
+      "usable_area_frac": 0.9385,
+      "roi_box_y0_y1_x0_x1": [
+        1219,
+        1731,
+        503,
+        1015
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.0,
+      "clipping_high_frac": 0.0,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 13,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 9946.59,
+        "dominant_d1_A": 1.9509,
+        "dominant_d2_A": 1.9509,
+        "pair_azimuth_sep_deg": 61.06,
+        "scale_anchor_period_px": 15.992193217393261,
+        "scale_anchor_d_A": 1.9509
+      },
+      "column_graph": {
+        "n_total_columns": 811,
+        "n_interior_columns": 599,
+        "nn_median_px": 17.8145,
+        "nn_median_A": 2.1732,
+        "nn_iqr_A": 0.0681,
+        "nn_cv_pct": 2.324,
+        "voronoi_n_complete_cells": 599,
+        "voronoi_area_cv_pct": 4.04,
+        "local_nn_strain_mad_pct": 2.02
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9888,
+        "strain_recovery_abs_err_pp": 0.0112,
+        "strain_recovery_abs_err_pct": 0.0112,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5003,
+          -1.0002
+        ],
+        "shift_recovery_err_px": 0.0004,
+        "shift_n_matched": 596,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0019__1144 STEM HAADF-BF 4.00 Mx.emd__HAADF",
+      "family_id": "NEM-0019",
+      "parent_family_id": "PF_NEM0019_10.1021_acsnano.5c19196",
+      "acquisition_group_id": "ACQ_NEM0019_EMD1144_PAIRED_HAADF_BF",
+      "pub_doi": "10.1021/acsnano.5c19196",
+      "material": "NiI2 (2D vdW transition metal diiodide)",
+      "dim_tier": "1D/2D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "1144 STEM HAADF-BF 4.00 Mx.emd",
+      "detector": "HAADF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "float64",
+      "native_x_A_px": 0.121992,
+      "native_y_A_px": 0.121992,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 24.9839,
+      "usable_short_width_nm": 24.2032,
+      "usable_equiv_width_nm": 24.2032,
+      "usable_area_frac": 0.9385,
+      "roi_box_y0_y1_x0_x1": [
+        32,
+        544,
+        32,
+        544
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.0,
+      "clipping_high_frac": 0.0,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 18,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 15091.97,
+        "dominant_d1_A": 2.0762,
+        "dominant_d2_A": 1.9654,
+        "pair_azimuth_sep_deg": 61.85,
+        "scale_anchor_period_px": 17.01945588005206,
+        "scale_anchor_d_A": 2.0762
+      },
+      "column_graph": {
+        "n_total_columns": 753,
+        "n_interior_columns": 558,
+        "nn_median_px": 17.9255,
+        "nn_median_A": 2.1868,
+        "nn_iqr_A": 0.0677,
+        "nn_cv_pct": 2.295,
+        "voronoi_n_complete_cells": 558,
+        "voronoi_area_cv_pct": 3.151,
+        "local_nn_strain_mad_pct": 1.441
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9269,
+        "strain_recovery_abs_err_pp": 0.0731,
+        "strain_recovery_abs_err_pct": 0.0731,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5001,
+          -1.0006
+        ],
+        "shift_recovery_err_px": 0.0006,
+        "shift_n_matched": 554,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0025__ABF.dm3__ABF",
+      "family_id": "NEM-0025",
+      "parent_family_id": "PF_NEM0025_10.1021_acsami.9b21619",
+      "acquisition_group_id": "ACQ_NEM0025_PAIRED_ABF_ADF_INTERFACE",
+      "pub_doi": "10.1021/acsami.9b21619",
+      "material": "La0.7Sr0.3MnO3-PbTiO3 epitaxial oxide interface",
+      "dim_tier": "2D/3D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "ABF.dm3",
+      "detector": "ABF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": true,
+      "shape": [
+        1024,
+        2048
+      ],
+      "dtype": "float32",
+      "native_x_A_px": 0.096214,
+      "native_y_A_px": 0.096214,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 9.8523,
+      "usable_short_width_nm": 9.2557,
+      "usable_equiv_width_nm": 13.0132,
+      "usable_area_frac": 0.8723,
+      "roi_box_y0_y1_x0_x1": [
+        404,
+        916,
+        1460,
+        1972
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.0,
+      "clipping_high_frac": 0.0,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 34,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 48998.1,
+        "dominant_d1_A": 1.9705,
+        "dominant_d2_A": 2.8927,
+        "pair_azimuth_sep_deg": 86.63,
+        "scale_anchor_period_px": 20.48,
+        "scale_anchor_d_A": 1.9705
+      },
+      "column_graph": {
+        "n_total_columns": 207,
+        "n_interior_columns": 117,
+        "nn_median_px": 28.1648,
+        "nn_median_A": 2.7098,
+        "nn_iqr_A": 0.03,
+        "nn_cv_pct": 0.821,
+        "voronoi_n_complete_cells": 117,
+        "voronoi_area_cv_pct": 4.127,
+        "local_nn_strain_mad_pct": 1.486
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 2.0124,
+        "strain_recovery_abs_err_pp": 0.0124,
+        "strain_recovery_abs_err_pct": 0.0124,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5011,
+          -1.0004
+        ],
+        "shift_recovery_err_px": 0.0012,
+        "shift_n_matched": 117,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "NEM-0025__ADF.dm4__ADF",
+      "family_id": "NEM-0025",
+      "parent_family_id": "PF_NEM0025_10.1021_acsami.9b21619",
+      "acquisition_group_id": "ACQ_NEM0025_PAIRED_ABF_ADF_INTERFACE",
+      "pub_doi": "10.1021/acsami.9b21619",
+      "material": "La0.7Sr0.3MnO3-PbTiO3 epitaxial oxide interface",
+      "dim_tier": "2D/3D",
+      "provenance_role": "WAVE2A_NET_NEW_STATIC",
+      "prior_local_tag": "NET_NEW_CCBY4",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "ADF.dm4",
+      "detector": "ADF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        1024,
+        2048
+      ],
+      "dtype": "float32",
+      "native_x_A_px": 0.096214,
+      "native_y_A_px": 0.096214,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 9.8523,
+      "usable_short_width_nm": 6.8793,
+      "usable_equiv_width_nm": 11.2561,
+      "usable_area_frac": 0.6526,
+      "roi_box_y0_y1_x0_x1": [
+        383,
+        895,
+        1317,
+        1829
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.0,
+      "clipping_high_frac": 0.0,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 26,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 45331.77,
+        "dominant_d1_A": 3.7893,
+        "dominant_d2_A": 2.7325,
+        "pair_azimuth_sep_deg": 86.82,
+        "scale_anchor_period_px": 39.38461538461539,
+        "scale_anchor_d_A": 3.7893
+      },
+      "column_graph": {
+        "n_total_columns": 157,
+        "n_interior_columns": 102,
+        "nn_median_px": 28.1829,
+        "nn_median_A": 2.7116,
+        "nn_iqr_A": 0.0317,
+        "nn_cv_pct": 0.868,
+        "voronoi_n_complete_cells": 102,
+        "voronoi_area_cv_pct": 5.867,
+        "local_nn_strain_mad_pct": 0.894
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9501,
+        "strain_recovery_abs_err_pp": 0.0499,
+        "strain_recovery_abs_err_pct": 0.0499,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5001,
+          -0.9999
+        ],
+        "shift_recovery_err_px": 0.0001,
+        "shift_n_matched": 102,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "D228__Co_STEM_Original.tif__HAADF",
+      "family_id": "D228",
+      "parent_family_id": "PF_D228_10.1126_sciadv.ado8956",
+      "acquisition_group_id": "ACQ_D228_Co_STEM_Original",
+      "pub_doi": "10.1126/sciadv.ado8956",
+      "material": "Co-doped monolayer graphene (isolated SA dopants)",
+      "dim_tier": "0D",
+      "provenance_role": "NEW_NATIVE_CLASSD_STATIC",
+      "prior_local_tag": "V4_CLASSD_COUNTED_ONCE",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "ZERO_INTERIOR_COLUMNS_HOLD",
+      "physical_admission_reason": "0 masked interior columns extracted under frozen untuned mask/detector",
+      "synthetic_control_status": "EXPLORATORY_CONTROL_FLAG",
+      "s2_full_clearance": false,
+      "filename": "Co_STEM_Original.tif",
+      "detector": "HAADF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "native_x_A_px": 0.078125,
+      "native_y_A_px": 0.078125,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 8.0,
+      "usable_short_width_nm": 7.5156,
+      "usable_equiv_width_nm": 7.5156,
+      "usable_area_frac": 0.8826,
+      "roi_box_y0_y1_x0_x1": [
+        31,
+        543,
+        479,
+        991
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 9e-06,
+      "clipping_high_frac": 1e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 1,
+        "n_noncollinear_directions_20deg": 1,
+        "passes_noncollinear_20deg_z15": false,
+        "max_fft_z_annular_mad": 33.9,
+        "dominant_d1_A": 3.9223,
+        "dominant_d2_A": null,
+        "pair_azimuth_sep_deg": null,
+        "scale_anchor_period_px": 50.205730595375115,
+        "scale_anchor_d_A": 3.9223
+      },
+      "column_graph": {
+        "n_total_columns": 11,
+        "n_interior_columns": 0,
+        "nn_median_px": null,
+        "nn_median_A": null,
+        "nn_iqr_A": null,
+        "nn_cv_pct": null,
+        "voronoi_n_complete_cells": 0,
+        "voronoi_area_cv_pct": null,
+        "local_nn_strain_mad_pct": null
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": null,
+        "strain_recovery_abs_err_pp": null,
+        "strain_recovery_abs_err_pct": null,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": null,
+        "shift_recovery_err_px": null,
+        "shift_n_matched": 0,
+        "control_status": "EXPLORATORY_CONTROL_FLAG",
+        "control_flag_reasons": [
+          "INSUFFICIENT_INTERIOR_COLUMNS"
+        ]
+      }
+    },
+    {
+      "channel_uid": "D228__Ni_STEM_Original.tif__HAADF",
+      "family_id": "D228",
+      "parent_family_id": "PF_D228_10.1126_sciadv.ado8956",
+      "acquisition_group_id": "ACQ_D228_Ni_STEM_Original",
+      "pub_doi": "10.1126/sciadv.ado8956",
+      "material": "Ni-doped monolayer graphene (isolated SA dopants)",
+      "dim_tier": "0D",
+      "provenance_role": "NEW_NATIVE_CLASSD_STATIC",
+      "prior_local_tag": "V4_CLASSD_COUNTED_ONCE",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "PHYSICAL_WIDTH_HOLD",
+      "physical_admission_reason": "usable short width 3.75 nm < 4.0 nm static physical gate",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "Ni_STEM_Original.tif",
+      "detector": "HAADF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "float32",
+      "native_x_A_px": 0.15625,
+      "native_y_A_px": 0.15625,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 4.0,
+      "usable_short_width_nm": 3.75,
+      "usable_equiv_width_nm": 3.75,
+      "usable_area_frac": 0.8789,
+      "roi_box_y0_y1_x0_x1": [
+        8,
+        248,
+        8,
+        248
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 1.5e-05,
+      "clipping_high_frac": 1.5e-05,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 6,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 94.61,
+        "dominant_d1_A": 2.0337,
+        "dominant_d2_A": 2.0337,
+        "pair_azimuth_sep_deg": 61.93,
+        "scale_anchor_period_px": 13.01582746911937,
+        "scale_anchor_d_A": 2.0337
+      },
+      "column_graph": {
+        "n_total_columns": 123,
+        "n_interior_columns": 64,
+        "nn_median_px": 14.4454,
+        "nn_median_A": 2.2571,
+        "nn_iqr_A": 0.6408,
+        "nn_cv_pct": 21.046,
+        "voronoi_n_complete_cells": 64,
+        "voronoi_area_cv_pct": 32.357,
+        "local_nn_strain_mad_pct": 14.763
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9605,
+        "strain_recovery_abs_err_pp": 0.0395,
+        "strain_recovery_abs_err_pct": 0.0395,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.4986,
+          -0.9986
+        ],
+        "shift_recovery_err_px": 0.002,
+        "shift_n_matched": 63,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "D69__1B3_2.ser__bright_ser_detector_unconfirmed",
+      "family_id": "D69",
+      "parent_family_id": "PF_D69_10.1038_s41467-025-68113-5",
+      "acquisition_group_id": "ACQ_D69_1B3_2",
+      "pub_doi": "10.1038/s41467-025-68113-5",
+      "material": "Au {100} nanocube hard-soft interface (group 1B3)",
+      "dim_tier": "3D",
+      "provenance_role": "NEW_NATIVE_CLASSD_STATIC",
+      "prior_local_tag": "V4_CLASSD_COUNTED_ONCE",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "1B3_2.ser",
+      "detector": "bright_ser_detector_unconfirmed",
+      "detector_identity_confirmed": false,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "uint16",
+      "native_x_A_px": 0.159664,
+      "native_y_A_px": 0.159664,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 16.3496,
+      "usable_short_width_nm": 12.7092,
+      "usable_equiv_width_nm": 13.9425,
+      "usable_area_frac": 0.7272,
+      "roi_box_y0_y1_x0_x1": [
+        31,
+        543,
+        222,
+        734
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 3e-06,
+      "clipping_high_frac": 1e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 28,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 151011.26,
+        "dominant_d1_A": 2.3757,
+        "dominant_d2_A": 2.4329,
+        "pair_azimuth_sep_deg": 72.07,
+        "scale_anchor_period_px": 14.879697759208868,
+        "scale_anchor_d_A": 2.3757
+      },
+      "column_graph": {
+        "n_total_columns": 1022,
+        "n_interior_columns": 775,
+        "nn_median_px": 15.498,
+        "nn_median_A": 2.4745,
+        "nn_iqr_A": 0.0485,
+        "nn_cv_pct": 1.452,
+        "voronoi_n_complete_cells": 775,
+        "voronoi_area_cv_pct": 1.487,
+        "local_nn_strain_mad_pct": 0.924
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.999,
+        "strain_recovery_abs_err_pp": 0.001,
+        "strain_recovery_abs_err_pct": 0.001,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.4998,
+          -1.0
+        ],
+        "shift_recovery_err_px": 0.0002,
+        "shift_n_matched": 775,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "D69__1C_2.ser__bright_ser_detector_unconfirmed",
+      "family_id": "D69",
+      "parent_family_id": "PF_D69_10.1038_s41467-025-68113-5",
+      "acquisition_group_id": "ACQ_D69_1C_2",
+      "pub_doi": "10.1038/s41467-025-68113-5",
+      "material": "Au {100} nanocube hard-soft interface (group 1C)",
+      "dim_tier": "3D",
+      "provenance_role": "NEW_NATIVE_CLASSD_STATIC",
+      "prior_local_tag": "V4_CLASSD_COUNTED_ONCE",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "1C_2.ser",
+      "detector": "bright_ser_detector_unconfirmed",
+      "detector_identity_confirmed": false,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "uint16",
+      "native_x_A_px": 0.112899,
+      "native_y_A_px": 0.112899,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 11.5609,
+      "usable_short_width_nm": 9.8448,
+      "usable_equiv_width_nm": 10.2652,
+      "usable_area_frac": 0.7884,
+      "roi_box_y0_y1_x0_x1": [
+        31,
+        543,
+        203,
+        715
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 1e-06,
+      "clipping_high_frac": 1e-06,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 12,
+        "n_noncollinear_directions_20deg": 5,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 47622.07,
+        "dominant_d1_A": 2.3122,
+        "dominant_d2_A": 2.0631,
+        "pair_azimuth_sep_deg": 87.95,
+        "scale_anchor_period_px": 20.48,
+        "scale_anchor_d_A": 2.3122
+      },
+      "column_graph": {
+        "n_total_columns": 586,
+        "n_interior_columns": 481,
+        "nn_median_px": 17.8843,
+        "nn_median_A": 2.0191,
+        "nn_iqr_A": 0.0288,
+        "nn_cv_pct": 1.057,
+        "voronoi_n_complete_cells": 474,
+        "voronoi_area_cv_pct": 3.089,
+        "local_nn_strain_mad_pct": 1.364
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 2.0006,
+        "strain_recovery_abs_err_pp": 0.0006,
+        "strain_recovery_abs_err_pct": 0.0006,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.4998,
+          -1.0003
+        ],
+        "shift_recovery_err_px": 0.0003,
+        "shift_n_matched": 481,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    },
+    {
+      "channel_uid": "D193__64097065c747-Fig. 3D.dm4__HAADF",
+      "family_id": "D193",
+      "parent_family_id": "PF_D193_10.1073_pnas.2213650120",
+      "acquisition_group_id": "ACQ_D193_64097065c747-Fig. 3D",
+      "pub_doi": "10.1073/pnas.2213650120",
+      "material": "BiFeO3/SrRuO3 epitaxial interface misfit dislocation",
+      "dim_tier": "2D/3D",
+      "provenance_role": "NEW_NATIVE_CLASSD_STATIC",
+      "prior_local_tag": "V4_CLASSD_COUNTED_ONCE",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "EXPLORATORY_CONTROL_FLAG",
+      "s2_full_clearance": false,
+      "filename": "64097065c747-Fig. 3D.dm4",
+      "detector": "HAADF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        2048,
+        2048
+      ],
+      "dtype": "uint32",
+      "native_x_A_px": 0.061588,
+      "native_y_A_px": 0.061588,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 12.6132,
+      "usable_short_width_nm": 12.219,
+      "usable_equiv_width_nm": 12.219,
+      "usable_area_frac": 0.9385,
+      "roi_box_y0_y1_x0_x1": [
+        282,
+        794,
+        166,
+        678
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.009458,
+      "clipping_high_frac": 0.0,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 15,
+        "n_noncollinear_directions_20deg": 6,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 6124.1,
+        "dominant_d1_A": 3.9416,
+        "dominant_d2_A": 2.8666,
+        "pair_azimuth_sep_deg": 90.0,
+        "scale_anchor_period_px": 64.0,
+        "scale_anchor_d_A": 3.9416
+      },
+      "column_graph": {
+        "n_total_columns": 75,
+        "n_interior_columns": 24,
+        "nn_median_px": 46.0357,
+        "nn_median_A": 2.8352,
+        "nn_iqr_A": 0.036,
+        "nn_cv_pct": 0.942,
+        "voronoi_n_complete_cells": 24,
+        "voronoi_area_cv_pct": 1.731,
+        "local_nn_strain_mad_pct": 0.666
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.9902,
+        "strain_recovery_abs_err_pp": 0.0098,
+        "strain_recovery_abs_err_pct": 0.0098,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.4995,
+          -1.0003
+        ],
+        "shift_recovery_err_px": 0.0006,
+        "shift_n_matched": 24,
+        "control_status": "EXPLORATORY_CONTROL_FLAG",
+        "control_flag_reasons": [
+          "LOW_INTERIOR_COLS(24)"
+        ]
+      }
+    },
+    {
+      "channel_uid": "D108__HAADF_YAO_final1.tiff__HAADF",
+      "family_id": "D108",
+      "parent_family_id": "PF_D108_10.1063_5.0317226",
+      "acquisition_group_id": "ACQ_D108_HAADF_YAO_final1",
+      "pub_doi": "10.1063/5.0317226",
+      "material": "WO3/YAlO3 (YAO) epitaxial strained thin-film interface",
+      "dim_tier": "2D/3D",
+      "provenance_role": "NEW_NATIVE_CLASSD_STATIC",
+      "prior_local_tag": "V4_CLASSD_COUNTED_ONCE",
+      "measurement_tier": "EXPLORATORY_CPU_VALIDATED",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "physical_admission_reason": "usable short width >= 4.0 nm; exploratory only (0 S2 clearances)",
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "s2_full_clearance": false,
+      "filename": "APL25-AR-1194R_Data.zip::Fig2/HAADF_YAO_final1.tiff",
+      "detector": "HAADF",
+      "detector_identity_confirmed": true,
+      "polarity_inverted_for_columns": false,
+      "shape": [
+        2005,
+        2185
+      ],
+      "dtype": "float64",
+      "native_x_A_px": 0.281469,
+      "native_y_A_px": 0.281469,
+      "anisotropy_pct": 0.0,
+      "fov_short_nm": 56.4345,
+      "usable_short_width_nm": 54.6331,
+      "usable_equiv_width_nm": 57.1102,
+      "usable_area_frac": 0.9397,
+      "roi_box_y0_y1_x0_x1": [
+        78,
+        590,
+        1359,
+        1871
+      ],
+      "roi_usable_frac": 1.0,
+      "clipping_low_frac": 0.0,
+      "clipping_high_frac": 0.0,
+      "fft_noncollinear": {
+        "n_halfplane_peaks_z15": 17,
+        "n_noncollinear_directions_20deg": 5,
+        "passes_noncollinear_20deg_z15": true,
+        "max_fft_z_annular_mad": 12594.0,
+        "dominant_d1_A": 3.8935,
+        "dominant_d2_A": 1.064,
+        "pair_azimuth_sep_deg": 75.25,
+        "scale_anchor_period_px": 13.832786610132459,
+        "scale_anchor_d_A": 3.8935
+      },
+      "column_graph": {
+        "n_total_columns": 418,
+        "n_interior_columns": 344,
+        "nn_median_px": 13.9328,
+        "nn_median_A": 3.9217,
+        "nn_iqr_A": 0.4966,
+        "nn_cv_pct": 9.388,
+        "voronoi_n_complete_cells": 338,
+        "voronoi_area_cv_pct": 53.815,
+        "local_nn_strain_mad_pct": 18.615
+      },
+      "synthetic_recovery_controls": {
+        "target_strain_pct": 2.0,
+        "strain_recovery_measured_pct": 1.7757,
+        "strain_recovery_abs_err_pp": 0.2243,
+        "strain_recovery_abs_err_pct": 0.2243,
+        "target_shift_dy_dx_px": [
+          1.5,
+          -1.0
+        ],
+        "shift_recovery_measured_dy_dx_px": [
+          1.5027,
+          -0.9999
+        ],
+        "shift_recovery_err_px": 0.0027,
+        "shift_n_matched": 337,
+        "control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+        "control_flag_reasons": []
+      }
+    }
+  ],
+  "cross_dimensional_experimental_synthesis_14": [
+    {
+      "atlas_id": "EXP-01",
+      "dim_tier": "0D",
+      "evidence_tier": "STATIC_LAW_ANCHOR",
+      "source_id": "Mitchell et al. (2022)",
+      "pub_doi": "10.1021/jacs.1c12466",
+      "v4_table3_link": "T3-10",
+      "material_system": "Pt1/NC low-density single atoms on porous N-doped carbon",
+      "sample_scope": "10 test images (607 manual / 701 CNN sites) + 75 new images",
+      "primary_structural_observable": "Boundary-corrected Clark-Evans R_CE = 0.986 [0.954, 1.016] (manual, p=0.56); 1.018 [0.967, 1.068] (CNN); 1.021 [0.996, 1.044] (75 new)",
+      "local_disorder_metric_pct": null,
+      "synthetic_control_status": "V4_CLEANROOM_VERIFIED",
+      "physical_admission_status": "V4_STATIC_LAW_ANCHOR",
+      "dedup_and_scope_boundary": "2D projected point set CSR-compatible after edge correction; does not prove random formation or absence of dynamics."
+    },
+    {
+      "atlas_id": "EXP-02",
+      "dim_tier": "0D",
+      "evidence_tier": "STATIC_LAW_ANCHOR",
+      "source_id": "Rossi et al. (2024) [4 subsets]",
+      "pub_doi": "10.1002/adma.202307991",
+      "v4_table3_link": "T3-11..T3-14",
+      "material_system": "High-density Pt / Ni / Pd / Ru / NiPd / NiPdPt SACs on N-doped carbon",
+      "sample_scope": "49 HAADF-STEM images, 37,207 projected sites across 6 metal subsets (Zenodo 8095964)",
+      "primary_structural_observable": "Projected NN medians: Pt 2.733 A (9,770), Ni 3.040 A (4,233), Pd 2.069 A (9,484), Ru 2.965 A (3,662), NiPd 2.978 A (3,416), NiPdPt 2.721 A (6,642; 60.98% in 2.0-3.8 A)",
+      "local_disorder_metric_pct": null,
+      "synthetic_control_status": "V4_CLEANROOM_VERIFIED",
+      "physical_admission_status": "V4_STATIC_LAW_ANCHOR",
+      "dedup_and_scope_boundary": "Descriptive 2D projected NN distributions only; no thermodynamic well, repulsion, or 3D bonding claims."
+    },
+    {
+      "atlas_id": "EXP-03",
+      "dim_tier": "0D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "Chesnyak et al. (2024) [D228]",
+      "pub_doi": "10.1126/sciadv.ado8956",
+      "v4_table3_link": "T3-22 (NEW_NATIVE_CLASSD_STATIC, counted once)",
+      "material_system": "Co/Ni-doped monolayer graphene (2 native TIFFs: Co & Ni fields)",
+      "sample_scope": "derived solely from Ni_STEM_Original.tif (64 interior columns; usable short width 3.75 nm < 4.0 nm static physical gate -> PHYSICAL_WIDTH_HOLD; Co_STEM_Original.tif has 0 masked columns)",
+      "primary_structural_observable": "Ni_STEM_Original.tif only (64 cols): median projected NN = 2.2571 A; NN CV = 21.046%; Voronoi area CV = 32.357%; local-3 strain MAD = 14.763%",
+      "local_disorder_metric_pct": 14.763,
+      "synthetic_control_status": "PASS_SYNTHETIC_RECOVERY_EXPLORATORY",
+      "synthetic_control_detail": "Ni_STEM_Original.tif PASS_SYNTHETIC_RECOVERY_EXPLORATORY (1/2 channels; +2% err=0.0395 pp, shift err=0.002 px); Co_STEM_Original.tif EXPLORATORY_CONTROL_FLAG (0 masked columns)",
+      "physical_admission_status": "PHYSICAL_WIDTH_HOLD",
+      "dedup_and_scope_boundary": "derived solely from Ni_STEM_Original.tif (64 interior columns; usable short width 3.75 nm < 4.0 nm static physical gate -> PHYSICAL_WIDTH_HOLD; Co_STEM_Original.tif has 0 masked columns); synthetic_control_status = PASS_SYNTHETIC_RECOVERY_EXPLORATORY kept strictly separate from physical_admission_status = PHYSICAL_WIDTH_HOLD; counted ONCE under V4 NEW_NATIVE_CLASSD_STATIC; 0 S2 clearances; no chemistry from HAADF brightness alone."
+    },
+    {
+      "atlas_id": "EXP-04",
+      "dim_tier": "1D/2D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "NEM-0019 (NiI2 1144 EMD)",
+      "pub_doi": "10.1021/acsnano.5c19196",
+      "v4_table3_link": "WAVE2A_NET_NEW (CC BY 4.0)",
+      "material_system": "2D layered NiI2 (paired HAADF+BF 200 kV Titan; FeI2 80 kV stacks kept separate on HOLD)",
+      "sample_scope": "2 paired channels (1 field, 24.98x24.98 nm), 1157 interior columns; 4x4 local reg scatter med=0.04236 px, max=0.12166 px (independent landmark accuracy open)",
+      "primary_structural_observable": "Median projected NN = 2.18 A; NN CV = 2.309%; Voronoi area CV = 3.595%; local-3 strain MAD = 1.731%",
+      "local_disorder_metric_pct": 1.731,
+      "synthetic_control_status": "PASS=2/2 (+2% err=0.0421 pp, shift err=0.0005 px)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "EXPLORATORY_CPU_VALIDATED; 1 field (2 channels); FeI2 stacks strictly excluded/separated; S2 width >=10 nm flag only (0 full S2 clearance)."
+    },
+    {
+      "atlas_id": "EXP-05",
+      "dim_tier": "1D/2D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "NEM-0016 (III-V Nanowires)",
+      "pub_doi": "10.1021/acs.nanolett.9b01508",
+      "v4_table3_link": "WAVE2A_NET_NEW (CC BY 4.0)",
+      "material_system": "Self-catalyzed III-V semiconductor nanowires (3ML defects & Sigma3 twin facets)",
+      "sample_scope": "6 PASS_STATIC DM4 channels (4b/4c/4d/5a/S8b/s7a), 2378 interior columns (0.1604-0.2405 A/px)",
+      "primary_structural_observable": "Median projected NN = 3.1726 A; NN CV = 6.97%; Voronoi area CV = 6.276%; local-3 strain MAD = 3.962%",
+      "local_disorder_metric_pct": 3.962,
+      "synthetic_control_status": "PASS=4/6 (+2% err=0.3156 pp, shift err=0.0038 px)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "EXPLORATORY_CPU_VALIDATED; 6 files do not establish 6 independent wires or a timed series; static projected columns only."
+    },
+    {
+      "atlas_id": "EXP-06",
+      "dim_tier": "2D/3D",
+      "evidence_tier": "STATIC_KNOWLEDGE_RECOVERY",
+      "source_id": "Nelson et al. (2020)",
+      "pub_doi": "10.1038/s41467-020-19907-2",
+      "v4_table3_link": "T3-17",
+      "material_system": "Undoped BiFeO3 / SrTiO3(001) epitaxial film (109 deg & 180 deg domain walls)",
+      "sample_scope": "47,950 finite lattice sites / 47,298 valid polarization sites (Zenodo 4122471)",
+      "primary_structural_observable": "109 deg wall in-plane shear Delta_gamma = -0.976 deg [-1.150, -0.804] (vs max placebo 0.356 deg); 180 deg wall control = -0.036 deg [-0.078, 0.007]",
+      "local_disorder_metric_pct": null,
+      "synthetic_control_status": "V4_CLEANROOM_VERIFIED",
+      "physical_admission_status": "V4_STATIC_KNOWLEDGE_RECOVERY",
+      "dedup_and_scope_boundary": "Single-image 109/180 deg wall quantitative supplement; 180 deg normal step inconclusive (specimen thickness unknown)."
+    },
+    {
+      "atlas_id": "EXP-07",
+      "dim_tier": "2D/3D",
+      "evidence_tier": "STATIC_KNOWLEDGE_RECOVERY",
+      "source_id": "Nelson, Ghosh et al. (2021)",
+      "pub_doi": "10.1038/s41524-021-00613-6",
+      "v4_table3_link": "T3-18",
+      "material_system": "SmxBi1-xFeO3 epitaxial films (x = 0%, 7%, 10%, 13%, 20% Sm)",
+      "sample_scope": "14 H5 scenes, 355,974 valid unit cells (Zenodo 4555978/4555979)",
+      "primary_structural_observable": "Median cation polarization (0->7->10->13->20% Sm): 42.04 -> 33.59 -> 24.13 -> 15.27 -> 22.07 pm (-63.68% drop to x=13% MPB; assumed a0=396 pm)",
+      "local_disorder_metric_pct": null,
+      "synthetic_control_status": "V4_CLEANROOM_VERIFIED",
+      "physical_admission_status": "V4_STATIC_KNOWLEDGE_RECOVERY",
+      "dedup_and_scope_boundary": "5 static compositions with spatial correlation and assumed a0=396 pm; not a continuous time-evolving transition."
+    },
+    {
+      "atlas_id": "EXP-08",
+      "dim_tier": "2D/3D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "NEM-0025 (LSMO-PbTiO3)",
+      "pub_doi": "10.1021/acsami.9b21619",
+      "v4_table3_link": "WAVE2A_NET_NEW (CC BY 4.0)",
+      "material_system": "La0.7Sr0.3MnO3-PbTiO3 ferroelectric-ferromagnetic oxide interface (paired ADF+ABF)",
+      "sample_scope": "2 paired channels (1 field, 9.85x19.70 nm), 219 interior columns; 3x6 local reg scatter med=0.04562 px (max 1.14215 px; independent landmark accuracy open)",
+      "primary_structural_observable": "Median projected NN = 2.7107 A; NN CV = 0.845%; Voronoi area CV = 4.997%; local-3 strain MAD = 1.19%; 1,920-column interior band (64 px edge crop) best-lag r=0.97923 (true 2,048-col full width in 03b: r=0.978595)",
+      "local_disorder_metric_pct": 1.19,
+      "synthetic_control_status": "PASS=2/2 (+2% err=0.0312 pp, shift err=0.0006 px)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "EXPLORATORY_CPU_VALIDATED; author CSVs strictly same-source replication; exact line-box x-origin/width/angle unspecified (UNSCORABLE_LINE_ORIGIN_UNSPECIFIED); intensity amplitude offset attribution unresolved; 1,920-column interior band (64 px edge crop) distinguished from true 2,048-column full width in 03b (r = 0.978595)."
+    },
+    {
+      "atlas_id": "EXP-09",
+      "dim_tier": "2D/3D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "NEM-0001 / D103 (Perovskite disloc)",
+      "pub_doi": "10.1038/s41467-026-74440-y",
+      "v4_table3_link": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT (D103 CONTROL_ONLY)",
+      "material_system": "Perovskite intrinsic dislocation structures (pulsed electron beam STEM)",
+      "sample_scope": "8 PASS_STATIC DM4 channels (all 13 files exact local match to D103), 776 interior columns",
+      "primary_structural_observable": "Median projected NN = 4.0526 A; NN CV = 2.857%; Voronoi area CV = 4.356%; local-3 strain MAD = 1.966%",
+      "local_disorder_metric_pct": 1.966,
+      "synthetic_control_status": "PASS=6/8 (+2% err=0.2479 pp, shift err=0.0011 px)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "PRIOR_LOCAL_MATCH_NO_DOUBLE_COUNT; retained strictly as exploratory/control record; Fig. 2c borderline CNR 5.001."
+    },
+    {
+      "atlas_id": "EXP-10",
+      "dim_tier": "2D/3D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "Li et al. (2023) [D193]",
+      "pub_doi": "10.1073/pnas.2213650120",
+      "v4_table3_link": "T3-24 (NEW_NATIVE_CLASSD_STATIC, counted once)",
+      "material_system": "BiFeO3/SrRuO3 epitaxial interface misfit dislocation core (Fig. 3D DM4)",
+      "sample_scope": "1 native DM4 (0.0616 A/px, 12.61 nm), 24 interior columns",
+      "primary_structural_observable": "Median projected NN = 2.8352 A; NN CV = 0.942%; Voronoi area CV = 1.731%; local-3 strain MAD = 0.666%",
+      "local_disorder_metric_pct": 0.666,
+      "synthetic_control_status": "PASS=0/1 (+2% err=0.0098 pp, shift err=0.0006 px; LOW_INTERIOR_COLS=24)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "EXPLORATORY_CPU_VALIDATED; counted ONCE under V4 NEW_NATIVE_CLASSD_STATIC; 0 S2 clearances."
+    },
+    {
+      "atlas_id": "EXP-11",
+      "dim_tier": "2D/3D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "Sun et al. (2026) [D108]",
+      "pub_doi": "10.1063/5.0317226",
+      "v4_table3_link": "T3-25 (NEW_NATIVE_CLASSD_STATIC, counted once)",
+      "material_system": "Anisotropically strained WO3 thin film / YAlO3 (YAO) epitaxial interface",
+      "sample_scope": "1 native calibrated TIFF (0.2815 A/px, 56.43x61.50 nm), 344 interior columns",
+      "primary_structural_observable": "Median projected NN = 3.9217 A; NN CV = 9.388%; Voronoi area CV = 53.815%; local-3 strain MAD = 18.615%",
+      "local_disorder_metric_pct": 18.615,
+      "synthetic_control_status": "PASS=1/1 (+2% err=0.2243 pp, shift err=0.0027 px)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "EXPLORATORY_CPU_VALIDATED; counted ONCE under V4 NEW_NATIVE_CLASSD_STATIC; near 0.30 A/px upper boundary; 0 S2 clearances."
+    },
+    {
+      "atlas_id": "EXP-12",
+      "dim_tier": "3D",
+      "evidence_tier": "STATIC_KNOWLEDGE_RECOVERY",
+      "source_id": "Eliasson & Erni (2024)",
+      "pub_doi": "10.1038/s41524-024-01360-0",
+      "v4_table3_link": "T3-15",
+      "material_system": "Pt nanoparticles / CeO2{111} epitaxial support interface ([110] zone axis)",
+      "sample_scope": "5 Pt particles (U1-U5), 12 experimental time-averaged HAADF-STEM images",
+      "primary_structural_observable": "In-plane spacing ratio deviation eps_par = -1.53% [-2.48%, -0.58%] (conservative ref-row -0.90% [-1.50%, -0.30%]; 5/5 negative)",
+      "local_disorder_metric_pct": null,
+      "synthetic_control_status": "V4_CLEANROOM_VERIFIED",
+      "physical_admission_status": "V4_STATIC_KNOWLEDGE_RECOVERY",
+      "dedup_and_scope_boundary": "Strictly relative in-plane spacing ratio; cannot distinguish Pt contraction vs 1-2% apparent CeO2 expansion."
+    },
+    {
+      "atlas_id": "EXP-13",
+      "dim_tier": "3D",
+      "evidence_tier": "STATIC_KNOWLEDGE_RECOVERY",
+      "source_id": "Yuan et al. (2025) [EMcopilot]",
+      "pub_doi": "10.1038/s41524-025-01800-5",
+      "v4_table3_link": "T3-16",
+      "material_system": "Au@ZSM-5 zeolite vs PtSn/Al2O3 (NP & Cluster) supported nanocatalysts",
+      "sample_scope": "166 manual masks (132 eligible >=5 particles: 76 Au + 33 NP + 23 Cluster; 4,604/4,705 particles)",
+      "primary_structural_observable": "Dimensionless equivalent diameter P90/P10 mean (median): Au@ZSM-5 1.991 (1.925), PtSn NP 2.051 (1.944), PtSn Cluster 2.231 (2.067)",
+      "local_disorder_metric_pct": null,
+      "synthetic_control_status": "V4_CLEANROOM_VERIFIED",
+      "physical_admission_status": "V4_STATIC_KNOWLEDGE_RECOVERY",
+      "dedup_and_scope_boundary": "2D projected manual mask statistics only; no 3D pore confinement causation or Ostwald ripening claim."
+    },
+    {
+      "atlas_id": "EXP-14",
+      "dim_tier": "3D",
+      "evidence_tier": "EXPLORATORY_CPU_VALIDATED",
+      "source_id": "Li et al. (2026) [D69]",
+      "pub_doi": "10.1038/s41467-025-68113-5",
+      "v4_table3_link": "T3-23 (NEW_NATIVE_CLASSD_STATIC, counted once)",
+      "material_system": "Au {100} nanocube hard-soft interface (2 bright .ser views: 1B3_2 & 1C_2; bright_ser_detector_unconfirmed)",
+      "sample_scope": "2 bright_ser_detector_unconfirmed native .ser channels (16.35 & 11.56 nm; 6 sibling views grouped; detector identity unconfirmed per T3-23), 1256 interior columns",
+      "primary_structural_observable": "Median projected NN = 2.2468 A; NN CV = 1.254%; Voronoi area CV = 2.288%; local-3 strain MAD = 1.144%",
+      "local_disorder_metric_pct": 1.144,
+      "synthetic_control_status": "PASS=2/2 (+2% err=0.0008 pp, shift err=0.0003 px)",
+      "physical_admission_status": "EXPLORATORY_STATIC_ADMITTED",
+      "dedup_and_scope_boundary": "EXPLORATORY_CPU_VALIDATED; detector label bright_ser_detector_unconfirmed (detector identity remains unconfirmed per T3-23); counted ONCE under V4 NEW_NATIVE_CLASSD_STATIC; 2.404 A period not assigned to (111); 0 S2 clearances."
+    }
+  ],
+  "separated_simulated_and_negative_boundary_tiers": [
+    {
+      "atlas_id": "SIM-01",
+      "dim_tier": "SIMULATED_2D_COMPUTED",
+      "evidence_tier": "COMPUTED_SIMULATED_BENCHMARK",
+      "source_id": "Yang et al. (2025) [AutoMat / STEM2Mat]",
+      "pub_doi": "arXiv:2505.12650",
+      "v4_table3_link": "T3-20",
+      "material_system": "Computed 2D crystals (618 simulated iDPC-STEM, 447 CIFs with 69 symbols [no Nb], 456 DFT)",
+      "sample_scope": "Tier 1/2/3: 16/562/40 sim images, 30/358/59 CIFs",
+      "primary_structural_observable": "R1 median space groups 164/162/32 (exported CIF _space_group_IT_number=1); DFT decomp energy 0.354/0.440/0.210 eV; canonical match 9.22%",
+      "synthetic_control_status": "NON_EXPERIMENTAL_COMPUTED",
+      "physical_admission_status": "EXCLUDED_NON_EXPERIMENTAL",
+      "dedup_and_scope_boundary": "STRICTLY COMPUTED/SIMULATED — never pooled with the 14 experimental papers."
+    },
+    {
+      "atlas_id": "SIM-02",
+      "dim_tier": "SIMULATED_SYNTHETIC_BENCHMARK",
+      "evidence_tier": "SYNTHETIC_BENCHMARK",
+      "source_id": "Lin et al. (2021) [TEMImageNet]",
+      "pub_doi": "10.1038/s41598-021-84499-w",
+      "v4_table3_link": "T3-19",
+      "material_system": "Synthetic atomic-column multi-crystal/NP benchmark + historical low-dose SSIM sweep",
+      "sample_scope": "BM007 5-Seed Loc F1 = 0.8613 vs 0.8100; 2,368 synthetic low-dose scenes (SSIM 1.00->0.45)",
+      "primary_structural_observable": "Surface vs interior recall gap widens from -0.24 pp to -5.89 pp [-6.53, -5.24] pp at SSIM 0.45",
+      "synthetic_control_status": "NON_EXPERIMENTAL_SYNTHETIC",
+      "physical_admission_status": "EXCLUDED_NON_EXPERIMENTAL",
+      "dedup_and_scope_boundary": "STRICTLY SYNTHETIC BENCHMARK — never extrapolated as experimental discovery."
+    },
+    {
+      "atlas_id": "NEG-01",
+      "dim_tier": "NEGATIVE_BOUNDARY_PUBLISHED_CROPS",
+      "evidence_tier": "NEGATIVE_METHOD_BOUNDARY",
+      "source_id": "Shamshirgar et al. (2026) [MXenes]",
+      "pub_doi": "10.1126/science.aeh5957",
+      "v4_table3_link": "T3-21",
+      "material_system": "2D rare-earth carbide MXenes (Y2CF2, Y2CBr2, Tm2CF2, Pr2CBr2, Ho2CBr2) published figure crops",
+      "sample_scope": "5 [11-20] side-view published panels lacking native DM4/SER headers",
+      "primary_structural_observable": "5/5 INCONCLUSIVE_METHOD_DISAGREEMENT_OR_FAILURE (Scope B abs error 48.11%-166.10%; 6 BLIND_ESTIMATE_FAILED cells; 0/5 Scope A scale signoff)",
+      "synthetic_control_status": "NEGATIVE_BOUNDARY_AUDIT",
+      "physical_admission_status": "INCONCLUSIVE_NEGATIVE_BOUNDARY",
+      "dedup_and_scope_boundary": "STRICTLY NEGATIVE METHODOLOGICAL BOUNDARY — never pooled with experimental structural discoveries."
+    }
+  ]
+}

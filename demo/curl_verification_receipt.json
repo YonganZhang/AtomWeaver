@@ -1,0 +1,138 @@
+{
+  "endpoint": "http://127.0.0.1:17860/predict",
+  "tasks": {
+    "hrtem_denoise": {
+      "benchmark_id": "BM180",
+      "clean_output": {
+        "output_mean": 0.302234,
+        "l1_delta_vs_input": 0.092226,
+        "expert_routing_probs": {
+          "E0_null_identity": 0.70132,
+          "E1_crisp_local": 0.09394,
+          "E2_meso_lowpass": 0.09177,
+          "E3_polar_fourier": 0.11297
+        }
+      },
+      "perturbed_sigma008_output": {
+        "output_mean": 0.312342,
+        "l1_delta_vs_input": 0.10771,
+        "expert_routing_probs": {
+          "E0_null_identity": 0.70147,
+          "E1_crisp_local": 0.09388,
+          "E2_meso_lowpass": 0.0918,
+          "E3_polar_fourier": 0.11285
+        }
+      },
+      "verified_prediction_delta": 0.025592,
+      "verified_sigma_mad_delta": 0.02048,
+      "verified_routing_delta": 0.00015,
+      "status": "PASS_LIVE_FROZEN_INFERENCE"
+    },
+    "pacbed_restore": {
+      "benchmark_id": "BM070",
+      "clean_output": {
+        "output_mean": 0.489761,
+        "l1_delta_vs_input": 0.105365,
+        "expert_routing_probs": {
+          "E0_null_identity": 0.80794,
+          "E1_crisp_local": 0.08532,
+          "E2_meso_lowpass": 0.05399,
+          "E3_polar_fourier": 0.05274
+        }
+      },
+      "perturbed_sigma008_output": {
+        "output_mean": 0.491452,
+        "l1_delta_vs_input": 0.11746,
+        "expert_routing_probs": {
+          "E0_null_identity": 0.80895,
+          "E1_crisp_local": 0.08526,
+          "E2_meso_lowpass": 0.05352,
+          "E3_polar_fourier": 0.05228
+        }
+      },
+      "verified_prediction_delta": 0.013786,
+      "verified_sigma_mad_delta": 0.01562,
+      "verified_routing_delta": 0.00101,
+      "status": "PASS_LIVE_FROZEN_INFERENCE"
+    },
+    "catalyst_seg": {
+      "benchmark_id": "BM204",
+      "clean_output": {
+        "mean_confidence": 0.951965,
+        "class_fractions": {
+          "class_0": 0.894058,
+          "class_1": 0.103729,
+          "class_2": 0.002213
+        },
+        "expert_routing_probs": {
+          "E0_null_identity": 0.57945,
+          "E1_crisp_local": 0.16499,
+          "E2_meso_lowpass": 0.12461,
+          "E3_polar_fourier": 0.13095
+        }
+      },
+      "perturbed_sigma008_output": {
+        "mean_confidence": 0.952694,
+        "class_fractions": {
+          "class_0": 0.899109,
+          "class_1": 0.098923,
+          "class_2": 0.001968
+        },
+        "expert_routing_probs": {
+          "E0_null_identity": 0.5979,
+          "E1_crisp_local": 0.15252,
+          "E2_meso_lowpass": 0.12565,
+          "E3_polar_fourier": 0.12392
+        }
+      },
+      "verified_prediction_delta": 0.005535,
+      "verified_sigma_mad_delta": 0.05552,
+      "verified_routing_delta": 0.01845,
+      "status": "PASS_LIVE_FROZEN_INFERENCE"
+    },
+    "atomic_loc": {
+      "benchmark_id": "BM007",
+      "clean_output": {
+        "n_detected_atoms": 91,
+        "prob_mean": 0.054437,
+        "expert_routing_probs": {
+          "E0_null_identity": 0.07645,
+          "E1_crisp_local": 0.04182,
+          "E2_meso_lowpass": 0.38663,
+          "E3_polar_fourier": 0.4951
+        }
+      },
+      "perturbed_sigma008_output": {
+        "n_detected_atoms": 91,
+        "prob_mean": 0.052489,
+        "expert_routing_probs": {
+          "E0_null_identity": 0.07971,
+          "E1_crisp_local": 0.04229,
+          "E2_meso_lowpass": 0.38573,
+          "E3_polar_fourier": 0.49227
+        }
+      },
+      "verified_prediction_delta": 0.001948,
+      "verified_sigma_mad_delta": 0.01633,
+      "verified_routing_delta": 0.00326,
+      "status": "PASS_LIVE_FROZEN_INFERENCE"
+    }
+  },
+  "health": {
+    "status": "ok",
+    "device": "cpu",
+    "tasks": [
+      "hrtem_denoise",
+      "pacbed_restore",
+      "catalyst_seg",
+      "atomic_loc"
+    ],
+    "loaded_models": []
+  },
+  "upload_png_test": {
+    "status": "PASS",
+    "source": "upload:tmpfjnp303d.png",
+    "output_mean": 0.300756,
+    "png_base64_len": 43284
+  }
+}

@@ -1,0 +1,19 @@
+name: atomweaver
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.24
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - pillow>=10.0
+  - pip:
+      - torch>=2.1.0
+      - huggingface-hub>=0.23.0
+      - fastapi>=0.110.0
+      - uvicorn>=0.29.0
+      - python-multipart>=0.0.9
+      - pytest>=8.0.0

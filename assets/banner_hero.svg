@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="AtomWeaver banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCFBF7"/>
+      <stop offset="55%" stop-color="#F7F4EC"/>
+      <stop offset="100%" stop-color="#EEF3F7"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8525A"/>
+      <stop offset="50%" stop-color="#C8756C"/>
+      <stop offset="100%" stop-color="#5882A6"/>
+    </linearGradient>
+    <style>
+      .title { font-family: 'Plus Jakarta Sans', 'DejaVu Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; font-size: 56px; fill: #1A202C; letter-spacing: -0.02em; }
+      .slogan { font-family: 'Plus Jakarta Sans', 'DejaVu Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; font-size: 21px; fill: #4A5568; letter-spacing: 0.01em; }
+      .pulse { animation: pulseAnim 4s ease-in-out infinite; transform-origin: center; }
+      .orbit { animation: orbitSpin 18s linear infinite; transform-origin: 1055px 122px; }
+      .orbit2 { animation: orbitSpinRev 14s linear infinite; transform-origin: 145px 122px; }
+      @keyframes pulseAnim { 0%, 100% { opacity: 0.55; } 50% { opacity: 1.0; } }
+      @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes orbitSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="236" rx="18" fill="url(#bgGrad)" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="8" rx="4" fill="url(#accentBar)"/>
+
+  <!-- Left atomic lattice motif -->
+  <g opacity="0.88">
+    <circle cx="145" cy="122" r="54" fill="none" stroke="#5882A6" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <g class="orbit2">
+      <circle cx="145" cy="68" r="6" fill="#5882A6"/>
+      <circle cx="199" cy="122" r="5" fill="#B8525A"/>
+      <circle cx="91" cy="122" r="4.5" fill="#7CA0BC"/>
+    </g>
+    <circle cx="145" cy="122" r="14" fill="#B8525A" opacity="0.16"/>
+    <circle cx="145" cy="122" r="7" fill="#B8525A" class="pulse"/>
+  </g>
+
+  <!-- Right reciprocal-space polar Fourier motif -->
+  <g opacity="0.88">
+    <circle cx="1055" cy="122" r="54" fill="none" stroke="#B8525A" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <circle cx="1055" cy="122" r="32" fill="none" stroke="#5882A6" stroke-width="1.2" opacity="0.7"/>
+    <g class="orbit">
+      <circle cx="1055" cy="68" r="5.5" fill="#B8525A"/>
+      <circle cx="1102" cy="149" r="5.5" fill="#5882A6"/>
+      <circle cx="1008" cy="149" r="5.5" fill="#5882A6"/>
+    </g>
+    <circle cx="1055" cy="122" r="7" fill="#5882A6" class="pulse"/>
+  </g>
+
+  <!-- Two lines only: Title + Unified Slogan -->
+  <text x="600" y="114" text-anchor="middle" class="title">AtomWeaver</text>
+  <text x="600" y="160" text-anchor="middle" class="slogan">One Physics-Guided Model. Zero Negative Transfer. Dormant Micrographs to Atomic Laws.</text>
+</svg>

@@ -1,0 +1,104 @@
+{
+  "schema_version": "atomweaver_prospective_dynamic_meta_protocol_v1",
+  "frozen_utc": "2026-12-17T19:49:41.534194+00:00",
+  "status": "FROZEN_PREREGISTRATION_TEMPLATE_PENDING_SELECTION_HYGIENE_RULE_RECOVERY",
+  "governance_blocker_disclosed": "Project-referenced _wiki-methodology/_wiki/_methods/selection-hygiene.md is currently absent; project owner must recover or ratify its authoritative replacement before any live confirmatory unblinding.",
+  "mainline_anchor": "AtomWeaver 跨模态电镜基础视觉框架的『模型创新、数据回收、知识回收、规律回收』四大子刊主线（以深度学习验证物理规律与知识挖掘为核心，绝不盲目堆文献数量）",
+  "already_inspected_cohorts_status": "ALL previously inspected cohorts (Pt/C, Clark MoS2, Kr2, Kang, Meana-Paneda, Crozier, WS2, Cu eSLI, GeBi2Te4, Wave-1A/1B/2A) remain strictly descriptive/exploratory and are EXCLUDED from confirmatory sample counts.",
+  "sample_size_and_replication_floors": {
+    "D1_D2_dynamic_laws_per_test": {
+      "min_new_independent_families": 20,
+      "min_independent_specimen_sessions_per_family": 2,
+      "min_matched_windows_per_session": 100,
+      "min_acquisition_intervals_per_session": 10,
+      "independent_unit_of_inference": "independent_publication_and_specimen_family",
+      "no_optional_stopping": true
+    },
+    "S1_S2_cross_class_static_laws_per_test": {
+      "min_eligible_independent_families": 30,
+      "min_distinct_support_classes": 3,
+      "min_distinct_metal_classes": 3,
+      "S2_additional_requirements": {
+        "min_usable_short_width_nm": 10.0,
+        "independent_accessible_site_map_required": true,
+        "min_targets": 20,
+        "min_expected_pairs": 10,
+        "real_and_injected_resolution_test_window_nm": [
+          0.5,
+          1.0
+        ]
+      }
+    },
+    "custom_endpoints_power_rule": "Any endpoint differing from D1/D2 or S1/S2 requires a prospective simulation-based power calculation hashed before data inspection."
+  },
+  "mandatory_T1_T3_series_admission_gates": {
+    "T1_acquisition_and_calibration": {
+      "min_consecutive_unique_constant_condition_scans": 20,
+      "max_pixel_scale_both_axes_A_per_px": 0.4,
+      "max_pixel_anisotropy_pct": 5.0,
+      "max_independent_indexed_reference_disagreement_pct": 5.0,
+      "min_indexed_projected_nearest_spacing_px": 7.0,
+      "max_timing_schedule_deviation_pct": 5.0,
+      "required_metadata": [
+        "exposure_time",
+        "electron_dose_rate",
+        "scan_order",
+        "usable_masks"
+      ],
+      "gap_policy": "Split series at any frame skip, repeat scan, magnification/dose change, or edit; reset all tracks across splits."
+    },
+    "T2_12scan_detectability_both_groups": {
+      "n_sampled_scans": 12,
+      "min_passing_scans_joint": 10,
+      "min_noncollinear_indexed_fft_peaks": 2,
+      "min_fft_azimuth_separation_deg": 20.0,
+      "min_fft_annular_robust_sd": 15.0,
+      "min_fft_period_px": 2.0,
+      "min_raw_atomic_cnr": 5.0,
+      "required_clean_references": 2,
+      "fit_outside_outcomes": true
+    },
+    "T3_heldout_registration_and_injection": {
+      "min_disjoint_stationary_validation_regions": 2,
+      "per_accepted_interval_max_residual_px": 0.5,
+      "per_accepted_interval_min_ncc": 0.5,
+      "min_valid_fraction_per_group": 0.85,
+      "max_group_valid_fraction_gap_pp": 5.0,
+      "max_median_residual_px": 0.3,
+      "max_valid_rmse_px": 0.5,
+      "injected_shift_recovery_requirement": "Must recover known injected shifts up to the largest observed interframe jump including +/- one indexed lattice period (alias rejection)."
+    }
+  },
+  "within_session_estimation_and_controls": {
+    "regime_stratification": [
+      "beam_driven",
+      "thermal",
+      "passive_ambient"
+    ],
+    "mandatory_beam_off_control_for_exposure_trends": true,
+    "mandatory_controls": [
+      "detection_recall_and_precision_ge_90pct_with_group_gap_le_5pp",
+      "right_censoring_and_left_truncation_KM_or_symmetric_censoring_with_adverse_bound",
+      "stationary_false_event_rate_le_1pct_and_identity_switch_rate_le_1pct",
+      "spatial_or_time_block_permutation_null_10000_replicates"
+    ],
+    "noise_floor_E_rule": "E = larger group 99th percentile of apparent stationary displacement after full pipeline (missing set to +infinity); require E < 0.25a."
+  },
+  "meta_analytic_pooling_and_falsification_rules": {
+    "pooling_model": "DerSimonian-Laird / REML random-effects on harmonized effect scale using family-clustered within-session variance estimates; pool ONLY strictly comparable endpoints.",
+    "mandatory_diagnostics": [
+      "pooled_effect_and_95pct_CI",
+      "cochran_Q_and_pvalue",
+      "I2_heterogeneity_pct",
+      "tau2_between_family_variance",
+      "95pct_prediction_interval_t_K_minus_2",
+      "leave_one_family_out_and_leave_one_lab_out_sensitivity"
+    ],
+    "sparse_strata_policy": "Any stratum with fewer families than the confirmatory floor remains strictly descriptive (never confirmatory).",
+    "falsification_and_inconclusive_gates": {
+      "INCONCLUSIVE": "Any failed T1-T3 validity gate, failed negative/false-event control, unmet family/session floor, or adverse missingness bound crossing null.",
+      "FAIL_HYPOTHESIS": "All validity and sample gates pass, but pooled 95% CI spans null OR leave-one-family/lab-out reverses sign OR 95% PI spans large opposite-sign effect exceeding pre-specified equivalence margin.",
+      "absence_of_evidence_rule": "Failed detection or INCONCLUSIVE/FAIL never establishes physical absence of motion or interaction."
+    }
+  }
+}

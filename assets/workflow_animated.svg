@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 280" width="1160" height="280" role="img" aria-label="AtomWeaver Physics-Guided MoE and Three-Stage Recovery Flowchart">
+  <defs>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B8525A"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5882A6"/>
+    </marker>
+    <style>
+      .lbl { font-family: 'Plus Jakarta Sans', 'DejaVu Sans', sans-serif; font-weight: 700; font-size: 16px; fill: #1A202C; }
+      .sub { font-family: 'Plus Jakarta Sans', 'DejaVu Sans', sans-serif; font-weight: 600; font-size: 13px; fill: #4A5568; }
+      .tag { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-weight: 700; font-size: 12px; fill: #B8525A; }
+      .flow { stroke-dasharray: 8 6; animation: dashMove 1.6s linear infinite; }
+      @keyframes dashMove { to { stroke-dashoffset: -28; } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1156" height="276" rx="16" fill="#FCFBF7" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="34" y="34" class="tag">ATOMWEAVER ARCHITECTURE  ·  PHYSICS-ROUTED MOE TO THREE-STAGE RECOVERY</text>
+
+  <!-- Node 1: Input -->
+  <rect x="34" y="114" width="136" height="64" rx="12" fill="#FFFFFF" stroke="#5882A6" stroke-width="2.2"/>
+  <text x="102" y="152" text-anchor="middle" class="lbl">Micrograph</text>
+
+  <!-- Node 2: 12D Sensor -->
+  <rect x="218" y="114" width="136" height="64" rx="12" fill="#FFFFFF" stroke="#B8525A" stroke-width="2.2"/>
+  <text x="286" y="152" text-anchor="middle" class="lbl">12D-Sensor</text>
+
+  <!-- Core PR-MoE Box -->
+  <rect x="402" y="54" width="234" height="196" rx="16" fill="#F4F7FA" stroke="#5882A6" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="519" y="78" text-anchor="middle" class="tag">PR-MOE ROUTER</text>
+
+  <rect x="424" y="92" width="88" height="44" rx="9" fill="#FFFFFF" stroke="#5882A6" stroke-width="1.8"/>
+  <text x="468" y="119" text-anchor="middle" class="sub">Null</text>
+
+  <rect x="526" y="92" width="88" height="44" rx="9" fill="#FFFFFF" stroke="#B8525A" stroke-width="1.8"/>
+  <text x="570" y="119" text-anchor="middle" class="sub">Local</text>
+
+  <rect x="424" y="150" width="88" height="44" rx="9" fill="#FFFFFF" stroke="#5882A6" stroke-width="1.8"/>
+  <text x="468" y="177" text-anchor="middle" class="sub">Meso</text>
+
+  <rect x="526" y="150" width="88" height="44" rx="9" fill="#FFFFFF" stroke="#B8525A" stroke-width="1.8"/>
+  <text x="570" y="177" text-anchor="middle" class="sub">Polar-FFT</text>
+
+  <text x="519" y="226" text-anchor="middle" class="sub">91.4% Non-Inferiority</text>
+
+  <!-- Node 4: Data Recovery -->
+  <rect x="688" y="114" width="124" height="64" rx="12" fill="#FFFFFF" stroke="#5882A6" stroke-width="2.2"/>
+  <text x="750" y="152" text-anchor="middle" class="lbl">OpenEM</text>
+
+  <!-- Node 5: Knowledge Recovery -->
+  <rect x="854" y="114" width="124" height="64" rx="12" fill="#FFFFFF" stroke="#B8525A" stroke-width="2.2"/>
+  <text x="916" y="152" text-anchor="middle" class="lbl">Atlas</text>
+
+  <!-- Node 6: Law Recovery -->
+  <rect x="1020" y="114" width="106" height="64" rx="12" fill="#B8525A" stroke="#9B3D45" stroke-width="2.2"/>
+  <text x="1073" y="152" text-anchor="middle" class="lbl" fill="#FFFFFF">Laws</text>
+
+  <!-- Clean zero-crossing horizontal arrows -->
+  <line x1="170" y1="146" x2="212" y2="146" stroke="#5882A6" stroke-width="2.4" class="flow" marker-end="url(#arrSlate)"/>
+  <line x1="354" y1="146" x2="396" y2="146" stroke="#B8525A" stroke-width="2.4" class="flow" marker-end="url(#arrRose)"/>
+  <line x1="636" y1="146" x2="682" y2="146" stroke="#5882A6" stroke-width="2.4" class="flow" marker-end="url(#arrSlate)"/>
+  <line x1="812" y1="146" x2="848" y2="146" stroke="#B8525A" stroke-width="2.4" class="flow" marker-end="url(#arrRose)"/>
+  <line x1="978" y1="146" x2="1014" y2="146" stroke="#B8525A" stroke-width="2.4" class="flow" marker-end="url(#arrRose)"/>
+</svg>

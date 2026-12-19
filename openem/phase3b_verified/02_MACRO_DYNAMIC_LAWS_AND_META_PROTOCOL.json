@@ -1,0 +1,644 @@
+{
+  "schema_version": "phase3b_verified_macro_dynamic_laws_and_meta_protocol_v1_1",
+  "generated_utc": "2026-12-17T20:14:45.217606+00:00",
+  "mainline_anchor": "AtomWeaver 跨模态电镜基础视觉框架的『模型创新、数据回收、知识回收、规律回收』四大子刊主线（以深度学习验证物理规律与知识挖掘为核心，绝不盲目堆文献数量）",
+  "phase3b_blocker4_resolutions": [
+    "Clark 2022 retention ratios: strictly labeled 1.386845 / 1.364915 (~1.39 / 1.36) as ratio_of_means, and listed unit_level_mean_of_ratios distinctly: vacuum 1.395951 [1.2419, 1.5500] and liquid 1.365752 [1.2351, 1.4964].",
+    "Sensitivity labels: 0.9987-1.0110 (0.99866-1.01096) strictly labeled as leave-one-channel-out sensitivity (K=5, channels share Pt/C ROIs and select 3 of 6 Pt/C edges) — NEVER leave-one-family-out; explicitly added leave-one-system-out sensitivity (K=2): dropping Pt/C (96.45% RE weight) -> 0.99113, dropping MoS2 (3.55% RE weight) -> 1.00376.",
+    "Documented Pt/C 96.45% system RE weight, log-SE percentile CI approximation, K=5 shared-ROI dependence, I2=0/tau2=0 truncation, and full-precision intermediate Clark Q=0.21678 vs rounded 0.21677.",
+    "Re-used exact frozen 02b_PROSPECTIVE_DYNAMIC_PROTOCOL_V1.json (SHA-256 fd9a1df7f25b16a39536e837cef7d4a25fc1bf08f614388f8d19f97675cf95c2) and reported Wave-1A/1B/2A cleanly as 0 cleared among 31 screened records."
+  ],
+  "prospective_protocol_v1_file": "/mnt/data/yongan-admin-2/projects/课题组-文博师兄-原子追踪-26f14c/_outputs/macro_upgrade_20261217/phase3b_verified/02b_PROSPECTIVE_DYNAMIC_PROTOCOL_V1.json",
+  "prospective_protocol_v1_sha256": "fd9a1df7f25b16a39536e837cef7d4a25fc1bf08f614388f8d19f97675cf95c2",
+  "prospective_protocol_v1_template_caveat": "Frozen pre-registration template only: _wiki-methodology/_wiki/_methods/selection-hygiene.md is absent, and endpoint estimands, multiplicity, equivalence margins, and estimator choice still require prospective specification before any confirmatory use.",
+  "reversible_flux_balance_meta_analysis": {
+    "epistemic_scope_warning": "K=2 independent physical systems (Pt/C & Pt1/2H-MoS2) supports DESCRIPTIVE FEASIBILITY ONLY, NOT universal proof of thermodynamic detailed balance.",
+    "methodological_disclosures": {
+      "pt_c_system_re_weight_pct": 96.45,
+      "mos2_system_re_weight_pct": 3.55,
+      "pt_c_log_se_approximation": "Pt/C log-scale SE is approximated from a percentile ROI-cluster bootstrap 95% CI via (ln(hi) - ln(lo)) / (2 * z_0.975).",
+      "k5_shared_roi_and_edge_selection": "K=5 transition-channel pooling includes 3 of 6 Pt/C graph edges that share the same 167 Pt/C ROIs; observations are correlated and selected, supporting descriptive sensitivity only.",
+      "heterogeneity_truncation": "I^2 and tau^2 truncate to 0 throughout (Q < df at K=2, K=3, K=5).",
+      "full_precision_intermediate_check": "Keeping full float64 precision for the intermediate within-system Clark combination yields K=2 Q = 0.21678 (vs 0.21677 using rounded intermediate log_ratio/se_log) with unchanged pooled ratio 1.00331 and 95% CI [0.99346, 1.01326]."
+    },
+    "sensitivity_summary": {
+      "leave_one_system_out_K2": {
+        "drop_PtC_96p45pct_weight": {
+          "remaining_system": "Pt1/2H-MoS2 combined (6 vac + 9 liq units)",
+          "pooled_ratio": 0.99113,
+          "ci95_ratio": [
+            0.94059,
+            1.04439
+          ]
+        },
+        "drop_MoS2_3p55pct_weight": {
+          "remaining_system": "Pt/C pooled (all 6 edges)",
+          "pooled_ratio": 1.00376,
+          "ci95_ratio": [
+            0.99373,
+            1.0139
+          ]
+        }
+      },
+      "leave_one_channel_out_K5": {
+        "label": "leave-one-channel-out sensitivity (K=5, channels share Pt/C ROIs and select 3 of 6 Pt/C edges)",
+        "range_exact": [
+          0.99866,
+          1.01096
+        ],
+        "range_4dp": "0.9987-1.0110",
+        "not_leave_one_family_out": true
+      }
+    },
+    "within_system_mos2_vac_liq": {
+      "analysis_label": "Within-system Pt1/2H-MoS2 (Vacuum + Liquid) Mo<->S flux balance",
+      "K": 2,
+      "studies": [
+        {
+          "id": "Pt1/2H-MoS2 Vacuum Mo<->S (n=6)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99271,
+          "ci95_input": [
+            0.88905,
+            1.10846
+          ],
+          "log_ratio": -0.007315,
+          "se_log": 0.042903,
+          "re_weight_pct": 38.74
+        },
+        {
+          "id": "Pt1/2H-MoS2 Liquid Mo<->S (n=9)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99013,
+          "ci95_input": [
+            0.91522,
+            1.07118
+          ],
+          "log_ratio": -0.009914,
+          "se_log": 0.034119,
+          "re_weight_pct": 61.26
+        }
+      ],
+      "fixed_effects": {
+        "log_ratio": -0.008907,
+        "se_log": 0.026704,
+        "pooled_ratio": 0.99113,
+        "ci95_ratio": [
+          0.94059,
+          1.04439
+        ]
+      },
+      "random_effects_DL": {
+        "log_ratio": -0.008907,
+        "se_log": 0.026704,
+        "pooled_ratio": 0.99113,
+        "ci95_ratio": [
+          0.94059,
+          1.04439
+        ],
+        "cochran_Q": 0.00225,
+        "df": 1,
+        "Q_pvalue": 0.96218,
+        "I2_pct": 0.0,
+        "tau2": 0.0,
+        "tau": 0.0,
+        "prediction_interval_95_ratio": null,
+        "prediction_interval_note": "Undefined exact Student-t 95% PI for K=2 (df=K-2=0); asymptotic normal-approx interval = [0.94059, 1.04439] (descriptive only)."
+      },
+      "sensitivity_scope_description": "Leave-one-condition-out sensitivity within Pt1/2H-MoS2 (Vacuum vs Liquid).",
+      "leave_one_condition_out_sensitivity": [
+        {
+          "dropped_unit": "Pt1/2H-MoS2 Vacuum Mo<->S (n=6)",
+          "dropped_unit_re_weight_pct": 38.74,
+          "remaining_k": 1,
+          "pooled_ratio": 0.99013,
+          "ci95_ratio": [
+            0.92609,
+            1.05861
+          ],
+          "I2_pct": null
+        },
+        {
+          "dropped_unit": "Pt1/2H-MoS2 Liquid Mo<->S (n=9)",
+          "dropped_unit_re_weight_pct": 61.26,
+          "remaining_k": 1,
+          "pooled_ratio": 0.99271,
+          "ci95_ratio": [
+            0.91265,
+            1.0798
+          ],
+          "I2_pct": null
+        }
+      ]
+    },
+    "system_level_K2": {
+      "analysis_label": "System-Level Finite-Window Reversible Flux Balance (K=2 independent systems: Pt/C vs Pt1/2H-MoS2)",
+      "K": 2,
+      "studies": [
+        {
+          "id": "Pt/C pooled (all 6 edges)",
+          "system": "Pt/C (167 ROIs)",
+          "ratio": 1.00376,
+          "ci95_input": [
+            0.99317,
+            1.01333
+          ],
+          "log_ratio": 0.003753,
+          "se_log": 0.005126,
+          "re_weight_pct": 96.45
+        },
+        {
+          "id": "Pt1/2H-MoS2 combined (6 vac + 9 liq units)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99113,
+          "ci95_input": [
+            0.94059,
+            1.04439
+          ],
+          "log_ratio": -0.008907,
+          "se_log": 0.026704,
+          "re_weight_pct": 3.55
+        }
+      ],
+      "fixed_effects": {
+        "log_ratio": 0.003303,
+        "se_log": 0.005035,
+        "pooled_ratio": 1.00331,
+        "ci95_ratio": [
+          0.99346,
+          1.01326
+        ]
+      },
+      "random_effects_DL": {
+        "log_ratio": 0.003303,
+        "se_log": 0.005035,
+        "pooled_ratio": 1.00331,
+        "ci95_ratio": [
+          0.99346,
+          1.01326
+        ],
+        "cochran_Q": 0.21677,
+        "df": 1,
+        "Q_pvalue": 0.64151,
+        "I2_pct": 0.0,
+        "tau2": 0.0,
+        "tau": 0.0,
+        "prediction_interval_95_ratio": null,
+        "prediction_interval_note": "Undefined exact Student-t 95% PI for K=2 (df=K-2=0); asymptotic normal-approx interval = [0.99346, 1.01326] (descriptive only)."
+      },
+      "sensitivity_scope_description": "Leave-one-system-out sensitivity (K=2): dropping Pt/C (96.45% RE weight) yields 0.99113; dropping Pt1/2H-MoS2 (3.55% RE weight) yields 1.00376.",
+      "leave_one_system_out_sensitivity": [
+        {
+          "dropped_unit": "Pt/C pooled (all 6 edges)",
+          "dropped_unit_re_weight_pct": 96.45,
+          "remaining_k": 1,
+          "pooled_ratio": 0.99113,
+          "ci95_ratio": [
+            0.94059,
+            1.04439
+          ],
+          "I2_pct": null
+        },
+        {
+          "dropped_unit": "Pt1/2H-MoS2 combined (6 vac + 9 liq units)",
+          "dropped_unit_re_weight_pct": 3.55,
+          "remaining_k": 1,
+          "pooled_ratio": 1.00376,
+          "ci95_ratio": [
+            0.99373,
+            1.0139
+          ],
+          "I2_pct": null
+        }
+      ]
+    },
+    "condition_level_K3": {
+      "analysis_label": "Condition-Level Finite-Window Reversible Flux Balance (K=3: Pt/C pooled, MoS2 Vacuum, MoS2 Liquid)",
+      "K": 3,
+      "studies": [
+        {
+          "id": "Pt/C pooled (all 6 edges)",
+          "system": "Pt/C (167 ROIs)",
+          "ratio": 1.00376,
+          "ci95_input": [
+            0.99317,
+            1.01333
+          ],
+          "log_ratio": 0.003753,
+          "se_log": 0.005126,
+          "re_weight_pct": 96.45
+        },
+        {
+          "id": "Pt1/2H-MoS2 Vacuum Mo<->S (n=6)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99271,
+          "ci95_input": [
+            0.88905,
+            1.10846
+          ],
+          "log_ratio": -0.007315,
+          "se_log": 0.042903,
+          "re_weight_pct": 1.38
+        },
+        {
+          "id": "Pt1/2H-MoS2 Liquid Mo<->S (n=9)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99013,
+          "ci95_input": [
+            0.91522,
+            1.07118
+          ],
+          "log_ratio": -0.009914,
+          "se_log": 0.034119,
+          "re_weight_pct": 2.18
+        }
+      ],
+      "fixed_effects": {
+        "log_ratio": 0.003303,
+        "se_log": 0.005035,
+        "pooled_ratio": 1.00331,
+        "ci95_ratio": [
+          0.99346,
+          1.01326
+        ]
+      },
+      "random_effects_DL": {
+        "log_ratio": 0.003303,
+        "se_log": 0.005035,
+        "pooled_ratio": 1.00331,
+        "ci95_ratio": [
+          0.99346,
+          1.01326
+        ],
+        "cochran_Q": 0.21903,
+        "df": 2,
+        "Q_pvalue": 0.89627,
+        "I2_pct": 0.0,
+        "tau2": 0.0,
+        "tau": 0.0,
+        "prediction_interval_95_ratio": [
+          0.94114,
+          1.06959
+        ],
+        "prediction_interval_note": "Student-t prediction interval (df=1, t_0.975=12.7062)"
+      },
+      "sensitivity_scope_description": "Leave-one-condition-out sensitivity across K=3 conditions (Pt/C pooled, MoS2 Vacuum, MoS2 Liquid).",
+      "leave_one_condition_out_sensitivity": [
+        {
+          "dropped_unit": "Pt/C pooled (all 6 edges)",
+          "dropped_unit_re_weight_pct": 96.45,
+          "remaining_k": 2,
+          "pooled_ratio": 0.99113,
+          "ci95_ratio": [
+            0.94059,
+            1.04439
+          ],
+          "I2_pct": 0.0
+        },
+        {
+          "dropped_unit": "Pt1/2H-MoS2 Vacuum Mo<->S (n=6)",
+          "dropped_unit_re_weight_pct": 1.38,
+          "remaining_k": 2,
+          "pooled_ratio": 1.00346,
+          "ci95_ratio": [
+            0.99354,
+            1.01348
+          ],
+          "I2_pct": 0.0
+        },
+        {
+          "dropped_unit": "Pt1/2H-MoS2 Liquid Mo<->S (n=9)",
+          "dropped_unit_re_weight_pct": 2.18,
+          "remaining_k": 2,
+          "pooled_ratio": 1.0036,
+          "ci95_ratio": [
+            0.99364,
+            1.01367
+          ],
+          "I2_pct": 0.0
+        }
+      ]
+    },
+    "transition_channel_level_K5": {
+      "analysis_label": "Transition-Channel-Level Finite-Window Reversible Flux Balance (K=5 channels across 2 systems; shared Pt/C ROIs, 3 of 6 Pt/C edges selected)",
+      "K": 5,
+      "studies": [
+        {
+          "id": "Pt/C mono<->dimer",
+          "system": "Pt/C (167 ROIs)",
+          "ratio": 0.99814,
+          "ci95_input": [
+            0.98606,
+            1.00904
+          ],
+          "log_ratio": -0.001862,
+          "se_log": 0.005877,
+          "re_weight_pct": 83.25
+        },
+        {
+          "id": "Pt/C dimer<->trimer",
+          "system": "Pt/C (167 ROIs)",
+          "ratio": 1.00942,
+          "ci95_input": [
+            0.97076,
+            1.05185
+          ],
+          "log_ratio": 0.009376,
+          "se_log": 0.020466,
+          "re_weight_pct": 6.86
+        },
+        {
+          "id": "Pt/C mono<->cluster",
+          "system": "Pt/C (167 ROIs)",
+          "ratio": 1.02669,
+          "ci95_input": [
+            0.98197,
+            1.07113
+          ],
+          "log_ratio": 0.02634,
+          "se_log": 0.022171,
+          "re_weight_pct": 5.85
+        },
+        {
+          "id": "Pt1/2H-MoS2 Vacuum Mo<->S (n=6)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99271,
+          "ci95_input": [
+            0.88905,
+            1.10846
+          ],
+          "log_ratio": -0.007315,
+          "se_log": 0.042903,
+          "re_weight_pct": 1.56
+        },
+        {
+          "id": "Pt1/2H-MoS2 Liquid Mo<->S (n=9)",
+          "system": "Pt1/2H-MoS2 (Clark 2022)",
+          "ratio": 0.99013,
+          "ci95_input": [
+            0.91522,
+            1.07118
+          ],
+          "log_ratio": -0.009914,
+          "se_log": 0.034119,
+          "re_weight_pct": 2.47
+        }
+      ],
+      "fixed_effects": {
+        "log_ratio": 0.000275,
+        "se_log": 0.005362,
+        "pooled_ratio": 1.00028,
+        "ci95_ratio": [
+          0.98982,
+          1.01084
+        ]
+      },
+      "random_effects_DL": {
+        "log_ratio": 0.000275,
+        "se_log": 0.005362,
+        "pooled_ratio": 1.00028,
+        "ci95_ratio": [
+          0.98982,
+          1.01084
+        ],
+        "cochran_Q": 1.83253,
+        "df": 4,
+        "Q_pvalue": 0.76653,
+        "I2_pct": 0.0,
+        "tau2": 0.0,
+        "tau": 0.0,
+        "prediction_interval_95_ratio": [
+          0.98335,
+          1.01749
+        ],
+        "prediction_interval_note": "Student-t prediction interval (df=3, t_0.975=3.1824)"
+      },
+      "sensitivity_scope_description": "leave-one-channel-out sensitivity (K=5, channels share Pt/C ROIs and select 3 of 6 Pt/C edges) — NOT leave-one-family-out.",
+      "leave_one_channel_out_sensitivity": [
+        {
+          "dropped_unit": "Pt/C mono<->dimer",
+          "dropped_unit_re_weight_pct": 83.25,
+          "remaining_k": 4,
+          "pooled_ratio": 1.01096,
+          "ci95_ratio": [
+            0.98533,
+            1.03726
+          ],
+          "I2_pct": 0.0
+        },
+        {
+          "dropped_unit": "Pt/C dimer<->trimer",
+          "dropped_unit_re_weight_pct": 6.86,
+          "remaining_k": 4,
+          "pooled_ratio": 0.9996,
+          "ci95_ratio": [
+            0.98878,
+            1.01055
+          ],
+          "I2_pct": 0.0
+        },
+        {
+          "dropped_unit": "Pt/C mono<->cluster",
+          "dropped_unit_re_weight_pct": 5.85,
+          "remaining_k": 4,
+          "pooled_ratio": 0.99866,
+          "ci95_ratio": [
+            0.9879,
+            1.00953
+          ],
+          "I2_pct": 0.0
+        },
+        {
+          "dropped_unit": "Pt1/2H-MoS2 Vacuum Mo<->S (n=6)",
+          "dropped_unit_re_weight_pct": 1.56,
+          "remaining_k": 4,
+          "pooled_ratio": 1.0004,
+          "ci95_ratio": [
+            0.98985,
+            1.01105
+          ],
+          "I2_pct": 0.0
+        },
+        {
+          "dropped_unit": "Pt1/2H-MoS2 Liquid Mo<->S (n=9)",
+          "dropped_unit_re_weight_pct": 2.47,
+          "remaining_k": 4,
+          "pooled_ratio": 1.00053,
+          "ci95_ratio": [
+            0.98994,
+            1.01124
+          ],
+          "I2_pct": 0.0
+        }
+      ]
+    }
+  },
+  "site_specific_retention_censoring_and_falsification": {
+    "verified_bounded_positive_signals": [
+      {
+        "cohort": "Pt/C Multi-Tilt In-Situ STEM (IN_HOUSE_NO_DOI, 167 ROIs)",
+        "endpoint": "Right-Censored KM_ALL 2.5 A Graph-State Residence & Censoring Contrast",
+        "exact_metrics": {
+          "mono_episodes": 53347,
+          "mono_right_censoring_pct": 65.32,
+          "dimer_right_censoring_pct": 36.73,
+          "median_frames_mono_dimer_trimer_cluster": {
+            "mono": 9,
+            "dimer": 2,
+            "trimer": 1,
+            "cluster": 2
+          },
+          "mono_to_dimer_median_residence_ratio": 4.5
+        },
+        "epistemic_boundary": "Monomers show 4.5x longer KM median residence than dimers (9 vs 2 frames) under heavy right-censoring (65.32%); uncensored/naive comparisons severely distort residence distributions. Bounded to observed graph states (left-truncation and tracking-loss censoring disclosed)."
+      },
+      {
+        "cohort": "Pt1/2H-MoS2 (Clark et al., Nature 2022, 10.1038/s41586-022-05130-0)",
+        "endpoint": "Site-Specific Retention (S vs Mo sublattice) & Null-Subtracted Persistence",
+        "exact_metrics": {
+          "vacuum_n6_S_minus_Mo_escape_pp": "-17.28 [-22.17, -12.39]",
+          "liquid_n9_S_minus_Mo_escape_pp": "-13.65 [-19.08, -8.21]",
+          "vacuum_retention_ratio_of_means": 1.386845,
+          "liquid_retention_ratio_of_means": 1.364915,
+          "vacuum_retention_unit_level_mean_of_ratios": 1.395951,
+          "vacuum_retention_unit_level_mean_of_ratios_t95ci": [
+            1.2419,
+            1.55
+          ],
+          "liquid_retention_unit_level_mean_of_ratios": 1.365752,
+          "liquid_retention_unit_level_mean_of_ratios_t95ci": [
+            1.2351,
+            1.4964
+          ],
+          "retention_ratio_label_note": "1.386845 (~1.39) vacuum and 1.364915 (~1.36) liquid are ratio_of_means = mean(1-lam_S)/mean(1-lam_Mo); unit_level_mean_of_ratios are 1.395951 [1.2419, 1.5500] (vac, n=6) and 1.365752 [1.2351, 1.4964] (liq, n=9).",
+          "vacuum_delta_rho_P_primary": "+0.166 [0.026, 0.307]",
+          "liquid_delta_rho_P_primary": "+0.225 [0.094, 0.356]",
+          "raw_shuffled_null_mean": 0.027
+        },
+        "epistemic_boundary": "Observational conditional kinetics across 6 vacuum + 9 liquid units; does not directly measure intrinsic trap activation barrier."
+      }
+    ],
+    "falsification_and_negative_boundary_gates": [
+      {
+        "cohort": "Kang et al. (Nat. Commun. 2025, 10.1038/s41467-025-56476-8) vs Meana-Paneda et al. (Sci. Adv. 2025, 10.1126/sciadv.ady1413)",
+        "endpoint": "3D Pt Nanocrystal Radial Outwardness Dissolution Conditional Odds Ratio",
+        "exact_metrics": {
+          "kang_1_nc": "n=185 (55 removed), delta=+2.78 [1.62, 4.54]/A, OR=2.64 [1.76, 4.89] per within-CN SD (0.3497 A)",
+          "meana_11_traj": "11 trajectories, 21 intervals, 4,627 obs, OR=1.27 [1.01, 1.60], 7/11 positive (sign p=0.2744), V_ok=False, null FP>0.10, gCN-adjusted CI [-0.08, 1.51]"
+        },
+        "gate_verdict": "SINGLE_PARTICLE_FALSIFICATION_GATE -> MEANA_UNINTERPRETABLE"
+      },
+      {
+        "cohort": "Pt/C R2 Isolated-Site Lag-2 Reversal Audit (162 ROIs, R_iso=4 A)",
+        "endpoint": "Isolated-Site Lag-2 Reversal Fraction vs 16.67% Isotropic Null",
+        "exact_metrics": {
+          "isolated_lag2": "230/1,187 = 19.38% [16.6%, 22.18%]",
+          "isotropic_null_pct": 16.67
+        },
+        "gate_verdict": "NULL_SPANNED_PENDING_SIGNOFF (isolated excess reversal NOT established)"
+      },
+      {
+        "cohort": "Crozier et al. (Science 2025, 10.1126/science.ads2688) CeO2{111} Surface vs Interior",
+        "endpoint": "Frame-to-Frame Decorrelation Ratio & Sensitivity Grid Pass Fraction",
+        "exact_metrics": {
+          "F3P2_sep25_rho": "10.1 [1.7, 64]",
+          "F3P2_sensitivity_grid_pass": "314/350 = 89.7% (< 90% pre-registered gate)",
+          "F2P5_sep25_rho": "6.08 [4.15, 41.2] (96.9% pass; Sep 24 C1_I=0.581 gate fail)",
+          "near_Pt_vs_far_Pt": "negative / directionally inconsistent; no beam-off control"
+        },
+        "gate_verdict": "METHOD_SENSITIVE_NO_SMSI_CAUSAL_CLAIM"
+      },
+      {
+        "cohort": "Cui et al. (Nat. Commun. 2023, 10.1038/s41467-023-35972-9) GeBi2Te4 Sequential STEM",
+        "endpoint": "Near-Defect vs Far-Field 0.25a Column Retention (F10M3, 51 scanned frames)",
+        "exact_metrics": {
+          "near_defect_all_starts": "3,705/3,813 = 97.17% (matched subset 3,705/3,769 = 98.30%)",
+          "far_field": "15,785/15,786 = 99.99%",
+          "far_field_p99_E_matched": "0.464 A (0.155a; diagnostic only)"
+        },
+        "gate_verdict": "DYNAMIC_EXPLORATORY (fails missing-set-to-infinity dual-group E gate)"
+      }
+    ]
+  },
+  "three_wave_open_insitu_em_bottleneck": {
+    "headline_verdict": "0 cleared among 31 screened records",
+    "total_screened_records": 31,
+    "strict_T1_T3_confirmatory_passes": 0,
+    "counting_and_independence_caveats": [
+      "The earlier Wave-1A 4/4 inventory screen differs from strict T1-T3 confirmatory gates (5/17 passed that earlier non-T1-T3 screen; 0 strict T1-T3 clearances are documented).",
+      "One Wave-1B record (W1B_SCI2026_BUOH_DM4) is a single-frame snapshot (n=1 < 20).",
+      "Paired detectors in Wave-2A (e.g., NEM-0019 FeI2 BF+HAADF STACK(30)) share physical acquisitions.",
+      "Overlay location varies across Wave-1A exports (9 MP4, 4 MOV, 3 AVI, 1 WMV); distortion, aliasing, and causal scale-bar effects remain unisolated."
+    ],
+    "waves": [
+      {
+        "wave": "Wave 1A (Published Nat. Commun. Supplementary Movies)",
+        "screened_records": 17,
+        "independent_families": 13,
+        "format_breakdown": {
+          "MP4": 9,
+          "MOV": 4,
+          "AVI": 3,
+          "WMV": 1
+        },
+        "earlier_non_T1_T3_4of4_screen_passes": 5,
+        "strict_T1_T3_confirmatory_passes": 0,
+        "receipt": "/mnt/data/yongan-admin-2/projects/课题组-文博师兄-原子追踪-26f14c/_outputs/routeA_insitu_movies_20261217/01_insitu_movie_inventory.json",
+        "verified_failure_modes": [
+          "17 exports (9 MP4, 4 MOV, 3 AVI, 1 WMV) from 13 papers lacking native DM/EMD/SER headers (5 passed earlier non-T1-T3 4/4 screen; 0 strict T1-T3 clearances)",
+          "Missing per-frame hardware acquisition clocks (playback fps != acquisition interval)",
+          "Burned-in overlays/arrows/timestamps/false-color LUTs (overlay location varies)"
+        ]
+      },
+      {
+        "wave": "Wave 1B (Mixed Native DM3/DM4 + Targeted Compressed Movies)",
+        "screened_records": 6,
+        "independent_families": 5,
+        "verdict_breakdown": {
+          "FAIL_CPU_TRIAGE": 5,
+          "HOLD_NEEDS_METADATA_OR_REF": 1,
+          "includes_single_frame_snapshot": 1
+        },
+        "strict_T1_T3_confirmatory_passes": 0,
+        "receipt": "/mnt/data/yongan-admin-2/projects/课题组-文博师兄-原子追踪-26f14c/_outputs/law_upgrade_100papers_20261217/wave2_quality_first/03_dynamic_wave1b_cpu_triage.json",
+        "verified_failure_modes": [
+          "W1B_SCI2026_BUOH_DM4: single-frame snapshot (n=1 < 20), CNR 0/1 (FAIL)",
+          "W1B_SCI2026_ACE_L_DM3: fails T2 (FFT 8/12, CNR 9/12) and T3 registration (0%/0% valid, med res 10.36/9.88 px) (FAIL)",
+          "4 compressed MP4/AVI movies: lack native header calibration (3 FAIL T2 CNR/LUT; 1 HOLD_NEEDS_METADATA_OR_REF)"
+        ]
+      },
+      {
+        "wave": "Wave 2A (Pinned Native Multi-Frame Stacks + Local D52 SER)",
+        "screened_records": 8,
+        "independent_families": 4,
+        "verdict_breakdown": {
+          "REJECT_DYNAMIC": 8,
+          "note": "paired detectors share acquisitions"
+        },
+        "strict_T1_T3_confirmatory_passes": 0,
+        "receipt": "/mnt/data/yongan-admin-2/projects/课题组-文博师兄-原子追踪-26f14c/_outputs/macro_upgrade_20261217/phase2_wave2a/03_wave2a_cpu_admission_audit.json",
+        "correction_receipt": "/mnt/data/yongan-admin-2/projects/课题组-文博师兄-原子追踪-26f14c/_outputs/macro_upgrade_20261217/phase2_wave2a/03b_wave2a_timing_and_lineage_correction.json",
+        "verified_failure_modes": [
+          "NEM-0014 (S4/S5/S9 TIFFs): visible fixed scale bars, no validated stationary reference, FFT 0/12, 0/12, 4/12, no per-frame hardware clocks",
+          "NEM-0019 (FeI2 BF/HAADF STACK(30) DM3s, paired detectors sharing acquisition): T2 CNR 1/12 & 3/12, T3 held-out residuals 50.18/58.57 & 78.39/74.95 px (0% valid), BF clean run 14 < 20, and corrected TIMING_UNVERIFIED (5.454545% max step dev > 5%)",
+          "NEM-0033 (1144/1356 EMDs): coarse pixel scale 0.9338 & 0.6603 A/px (> 0.40), CNR 0/12 & 0/8, 1356 only 8 frames, timing unresolved",
+          "Local D52 (103-plane SER): 1-s quantized tags with 1-2 s steps (unresolved overhead), CNR 1/12, valid held-out fractions 0%/2.5% (likely 3D AET tilt series)"
+        ]
+      }
+    ],
+    "epistemic_separation_per_astra_s2": {
+      "established_verified_failure_modes": [
+        "Coarse spatial sampling (>0.40 A/px) or insufficient frame count (<20 unique consecutive frames)",
+        "Weak raw atomic signal (raw CNR < 5 on >=3/12 sampled frames) and/or absent non-collinear atomic FFT peaks",
+        "Held-out stationary-landmark registration failure (0%-2.5% valid pairs across Wave-2A stacks)",
+        "Unverified or >5% imprecise frame-to-frame timing clocks (including corrected NEM-0019 5.454545% step deviation)",
+        "Burned-in scale bars/annotations/LUTs (overlay location varies) and lossy video encoding in supplementary movies"
+      ],
+      "unisolated_hypotheses_not_causally_proven": [
+        "Intra-frame non-rigid raster scan distortion (flyback/line-jitter) vs rigid drift vs specimen structural evolution",
+        "Spatial aliasing / sub-Nyquist lattice phase wrapping",
+        "Causal isolation of burned-in scale bar effects on registration failure"
+      ]
+    }
+  }
+}

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtomWeaver — Physics-Guided Foundation Model for Electron Microscopy</title>
+  <meta name="description" content="One Physics-Guided Model. Zero Negative Transfer. Dormant Micrographs to Atomic Laws. Official project portal for AtomWeaver V5-Ultra and AtomWeaver-OpenEM v1.2." />
+  <style>
+    :root {
+      --bg: #FCFBF7;
+      --bg-soft: #F5F1E8;
+      --card: #FFFFFF;
+      --ink: #1A202C;
+      --ink-body: #334155;
+      --muted: #64748B;
+      --rose: #B8525A;
+      --rose-dark: #973D45;
+      --rose-soft: #FDF2F3;
+      --slate: #5882A6;
+      --slate-dark: #3E6485;
+      --slate-soft: #EFF5FA;
+      --safe: #1F7A5A;
+      --border: #E2E8F0;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--slate-dark); text-decoration: none; }
+    a:hover { color: var(--rose); }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--slate));
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--ink-body); }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* Container */
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 38px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 12% 18%, rgba(184, 82, 90, 0.06), transparent 42%),
+                  radial-gradient(circle at 88% 12%, rgba(88, 130, 166, 0.08), transparent 44%),
+                  var(--bg);
+    }
+    .venue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid rgba(184, 82, 90, 0.22);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.2;
+      margin: 18px 0 12px;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .slogan {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin: 0 0 16px;
+    }
+    .authors {
+      font-size: 0.98rem;
+      color: var(--ink-body);
+      margin: 0 0 6px;
+    }
+    .authors sup { color: var(--rose); font-weight: 700; }
+    .affils {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      border-color: var(--slate);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--rose-dark); border-color: var(--rose-dark); color: #FFFFFF; }
+    .btn-slate {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #FFFFFF;
+    }
+    .btn-slate:hover { background: var(--slate-dark); border-color: var(--slate-dark); color: #FFFFFF; }
+
+    /* KPI Ribbon */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--rose);
+      line-height: 1.2;
+      font-family: var(--font-mono);
+    }
+    .kpi:nth-child(even) .kpi-val { color: var(--slate-dark); }
+    .kpi-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      margin: 6px 0 10px;
+      color: var(--ink);
+    }
+    .sec-lead { color: var(--ink-body); max-width: 820px; margin: 0 0 26px; }
+
+    /* Video Card */
+    .video-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .video-shell video {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      background: #141922;
+    }
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 6px 2px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Swipe Inspector */
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .demo-tab {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .demo-tab.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.08fr) minmax(290px, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .demo-grid { grid-template-columns: 1fr; } }
+
+    .swipe-card, .telemetry-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .swipe-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F1419;
+      user-select: none;
+    }
+    .swipe-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .swipe-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .swipe-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    .swipe-badge {
+      position: absolute;
+      top: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(20, 25, 34, 0.80);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+    }
+    .swipe-badge.left { left: 12px; }
+    .swipe-badge.right { right: 12px; background: rgba(184, 82, 90, 0.92); }
+    .swipe-range {
+      width: 100%;
+      margin-top: 14px;
+      accent-color: var(--rose);
+      cursor: ew-resize;
+    }
+
+    .metric-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--slate);
+      transition: width 0.35s ease;
+    }
+    .bar-fill.rose { background: var(--rose); }
+
+    .phys-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .phys-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+    }
+
+    /* Live Local/Gaia API connector */
+    .api-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background: var(--slate-soft);
+      border: 1px solid rgba(88, 130, 166, 0.28);
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+    .api-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .api-controls input[type="text"] {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+    }
+
+    /* Pillars */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 18px;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--rose);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+    }
+    .pillar:nth-child(even) { border-top-color: var(--slate); }
+    .pillar h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .pillar p { margin: 0; font-size: 0.9rem; color: var(--ink-body); }
+
+    /* Figure Gallery */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .fig-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      cursor: zoom-in;
+      transition: transform 0.18s ease;
+    }
+    .fig-card:hover { transform: translateY(-2px); }
+    .fig-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .fig-cap { padding: 14px 16px; }
+    .fig-cap strong { display: block; font-size: 0.95rem; margin-bottom: 4px; color: var(--ink); }
+    .fig-cap span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Explorer Table */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .table-toolbar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: auto;
+      max-height: 460px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      position: sticky; top: 0;
+      background: var(--bg-soft);
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-body);
+    }
+    tr:hover td { background: var(--bg); }
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--slate-soft);
+      color: var(--slate-dark);
+      font-weight: 600;
+    }
+
+    /* BibTeX */
+    .bib-box {
+      position: relative;
+      background: #1A202C;
+      color: #F8FAFC;
+      border-radius: 14px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #FFFFFF;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .copy-btn:hover { background: var(--rose); border-color: var(--rose); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw; max-height: 90vh;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#"><span class="brand-dot"></span>AtomWeaver</a>
+    <nav class="nav-links">
+      <a href="#overview-video">Video</a>
+      <a href="#interactive-demo">Frozen Demo</a>
+      <a href="#pillars">Four Pillars</a>
+      <a href="#figures">Figures</a>
+      <a href="#openem">OpenEM v1.2</a>
+      <a href="#citation">Citation</a>
+      <a href="https://yonganzhang.github.io/">Yongan Zhang Home</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="venue-pill">Submitted to Nature Machine Intelligence · Open-Science Release</span>
+    <h1>A Physics-Guided Foundation Model Paradigm for Data, Knowledge, and Law Recovery in Materials Electron Microscopy</h1>
+    <p class="slogan">One Physics-Guided Model. Zero Negative Transfer. Dormant Micrographs to Atomic Laws.</p>
+    <p class="authors">
+      Wenbo Zhou<sup>1,2,4,†</sup>, Yongan Zhang<sup>2,5,†</sup>, Wenpei Gao<sup>1,6,*</sup>, Jacob G. Smith<sup>6</sup>, Chao Zhang<sup>1</sup>, Jianbo Wu<sup>1</sup>, Tianhao Wu<sup>2,4,*</sup>, Yuntian Chen<sup>2,3,*</sup>, Tao Deng<sup>1</sup>, Dongxiao Zhang<sup>2,3,4,*</sup>
+    </p>
+    <p class="affils">
+      <sup>1</sup>Shanghai Jiao Tong University · <sup>2</sup>Eastern Institute of Technology, Ningbo · <sup>3</sup>Ningbo Institute of Digital Twin · <sup>4</sup>Zhejiang Key Lab of Industrial Intelligence &amp; Digital Twin · <sup>5</sup>The Hong Kong Polytechnic University · <sup>6</sup>North Carolina State University &nbsp;|&nbsp; <sup>†</sup>Co-first authors &nbsp;<sup>*</sup>Corresponding authors
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/YonganZhang/AtomWeaver/blob/main/notebooks/AtomWeaver_OneClick_Colab.ipynb" target="_blank" rel="noopener">▶ Open One-Click Colab</a>
+      <a class="btn btn-slate" href="https://github.com/YonganZhang/AtomWeaver" target="_blank" rel="noopener">GitHub Repository</a>
+      <a class="btn" href="https://huggingface.co/ZhangYA9989/AtomWeaver-V5-Ultra" target="_blank" rel="noopener">🤗 Frozen Weights (V5-Ultra)</a>
+      <a class="btn" href="https://huggingface.co/datasets/ZhangYA9989/AtomWeaver-OpenEM" target="_blank" rel="noopener">🤗 OpenEM v1.2 Benchmark</a>
+      <a class="btn" href="#interactive-demo">🔬 Try Interactive Demo</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">91.4%</div><div class="kpi-lbl">Win / Non-Inferiority across 93 Equal-Budget Benchmarks</div></div>
+      <div class="kpi"><div class="kpi-val">100.0%</div><div class="kpi-lbl">Leadership in 4D-STEM, EELS, Atomic Loc &amp; Regression</div></div>
+      <div class="kpi"><div class="kpi-val">273</div><div class="kpi-lbl">Publisher-Verified Studies &amp; OpenEM v1.2 Audit</div></div>
+      <div class="kpi"><div class="kpi-val">14.8%→1.1%</div><div class="kpi-lbl">0D-to-3D Local Lattice Strain Convergence</div></div>
+      <div class="kpi"><div class="kpi-val">4.5×</div><div class="kpi-lbl">Single-Atom vs. Dimer Intrinsic Residence Advantage</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview-video">
+  <div class="wrap">
+    <div class="sec-tag">00 · Narrated Research Overview</div>
+    <h2>1080p Scientific Explainer Video</h2>
+    <p class="sec-lead">A concise walkthrough of the physics-guided mixture-of-experts foundation model, cryptographic data recovery, 0D-to-3D quantitative knowledge atlas, and single-atom transport law discovery.</p>
+    <div class="video-shell">
+      <video controls preload="metadata" poster="assets/video_poster.jpg">
+        <source src="assets/atomweaver_explainer_1080p.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="video-meta">
+        <span><strong>AtomWeaver V5-Ultra &amp; OpenEM v1.2</strong> · Full HD 1920×1080 · English Narration &amp; Subtitles</span>
+        <a href="assets/atomweaver_explainer_1080p.mp4" download>Download MP4</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interactive-demo">
+  <div class="wrap">
+    <div class="sec-tag">01 · Real Frozen-Weight Inference Showcase</div>
+    <h2>Interactive 4-Paradigm Before / After Inspector</h2>
+    <p class="sec-lead">Drag the slider to compare raw held-out electron micrographs against genuine <strong>frozen AtomWeaver V5-Ultra</strong> forward predictions (no retraining). Inspect live 12-D electron-scattering descriptors and parallel 4-expert MoE routing weights on the right.</p>
+
+    <div class="demo-tabs" id="demoTabs"></div>
+
+    <div class="demo-grid">
+      <div class="swipe-card">
+        <div class="swipe-stage" id="swipeStage">
+          <img id="imgBefore" src="assets/demo_hrtem_denoise_in.png" alt="Raw electron micrograph" />
+          <div class="swipe-after-wrap" id="swipeAfterWrap">
+            <img id="imgAfter" src="assets/demo_hrtem_denoise_out.png" alt="AtomWeaver V5-Ultra prediction" />
+          </div>
+          <div class="swipe-divider" id="swipeDivider"></div>
+          <span class="swipe-badge left">RAW INPUT</span>
+          <span class="swipe-badge right">ATOMWEAVER V5-ULTRA</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="swipe-range" id="swipeSlider" aria-label="Before and after split position" />
+      </div>
+
+      <div class="telemetry-card">
+        <h3 id="demoTitle" style="margin:0 0 8px;">HRTEM Denoising (Pt/CeO2)</h3>
+        <div class="metric-pill" id="demoMetric">Loading real frozen metrics...</div>
+
+        <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:var(--ink);">Parallel 4-Expert PR-MoE Routing Probabilities</div>
+        <div id="routingBars"></div>
+
+        <div style="font-size:0.86rem;font-weight:700;margin-top:16px;color:var(--ink);">Zero-Parameter 12-D Scattering Physics Descriptor</div>
+        <div class="phys-grid" id="physGrid"></div>
+
+        <div class="api-box">
+          <strong>Run on Your Own Micrograph (Local FastAPI / Gaia Endpoint):</strong>
+          <div style="color:var(--ink-body);margin-top:4px;">Start <code>uvicorn demo.app_fastapi:app --port 7860</code> locally (or use Google Colab), then upload any PNG/TIF micrograph below:</div>
+          <div class="api-controls">
+            <input type="text" id="apiEndpoint" value="http://127.0.0.1:7860/predict" aria-label="FastAPI endpoint" />
+            <input type="file" id="userFile" accept="image/*" style="font-size:0.82rem;" />
+            <button class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;" id="runLiveBtn">Run Live</button>
+          </div>
+          <div id="liveStatus" style="margin-top:8px;font-family:var(--font-mono);font-size:0.78rem;color:var(--slate-dark);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="wrap">
+    <div class="sec-tag">02 · Scientific Architecture</div>
+    <h2>Four Synergistic Research Contributions</h2>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <h3>1. Physics-Guided Foundation Model</h3>
+        <p>Pairs a provenance-isolated multi-dose SSL ResNet34 encoder with a zero-parameter 12-D scattering sensor and 4-expert PR-MoE (Null, Crisp Local, Meso Low-Pass, Polar Fourier), eliminating cross-modal negative transfer across 93 equal-budget benchmarks.</p>
+      </div>
+      <div class="pillar">
+        <h3>2. Data Recovery &amp; OpenEM v1.2</h3>
+        <p>Audits 273 verified microscopy studies and reveals only ~5% preserve native detector pixel headers. Introduces cryptographic SHA-256 pretrain-to-eval isolation (0 overlap) and drift purification cutting 86.7% of spurious step noise.</p>
+      </div>
+      <div class="pillar">
+        <h3>3. Cross-Dimensional Knowledge Atlas</h3>
+        <p>Maps dormant 0D single atoms through 3D nanocrystals across 24 native detector channels onto a single parameter-free ruler, uncovering monotonic strain convergence (14.8% → 1.1%) and a 63.7% ferroelectric MPB polarization collapse.</p>
+      </div>
+      <div class="pillar">
+        <h3>4. Atomic Transport Laws &amp; Metadata Bottleneck</h3>
+        <p>Demonstrates deep local chemical escape barriers yielding a 4.5× single-atom intrinsic residence advantage over dimers with reversible flux balance, while proving stripped native headers &amp; frame clocks are the prime barrier to autonomous discovery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="figures">
+  <div class="wrap">
+    <div class="sec-tag">03 · Publication Figure Suite</div>
+    <h2>Main &amp; Extended Data Figures (Click to Enlarge)</h2>
+    <div class="fig-grid">
+      <div class="fig-card" data-full="assets/fig1.png"><img src="assets/fig1.png" alt="Figure 1" loading="lazy" /><div class="fig-cap"><strong>Figure 1 · Cross-Modal Foundation Model &amp; 93-Benchmark Validation</strong><span>Physics-routed MoE architecture, real 4-paradigm frozen predictions, and 91.4% equal-budget non-inferiority.</span></div></div>
+      <div class="fig-card" data-full="assets/fig2.png"><img src="assets/fig2.png" alt="Figure 2" loading="lazy" /><div class="fig-cap"><strong>Figure 2 · Dark-Data Recovery &amp; AtomWeaver-OpenEM v1.2</strong><span>273-study archival audit funnel, native-header survival (~5%), SHA-256 firewall, and -86.7% drift purification.</span></div></div>
+      <div class="fig-card" data-full="assets/fig3.png"><img src="assets/fig3.png" alt="Figure 3" loading="lazy" /><div class="fig-cap"><strong>Figure 3 · 0D-to-3D Quantitative Physical Knowledge Atlas</strong><span>Monotonic lattice-strain convergence (14.8% → 1.1%), ferroelectric MPB collapse (63.7%), and porous confinement.</span></div></div>
+      <div class="fig-card" data-full="assets/fig4.png"><img src="assets/fig4.png" alt="Figure 4" loading="lazy" /><div class="fig-cap"><strong>Figure 4 · Calibrated Operando Single-Atom Kinetic Laws</strong><span>Reversible flux balance, deep local chemical escape barriers, and 4.5× single-atom residence advantage over dimers.</span></div></div>
+      <div class="fig-card" data-full="assets/fig5.png"><img src="assets/fig5.png" alt="Figure 5" loading="lazy" /><div class="fig-cap"><strong>Figure 5 · Human-AI Discovery Paradigm &amp; Archival Metadata Bottleneck</strong><span>Cross-system physical synthesis, metadata loss diagnosis across public videos, and sintering-resistant design map.</span></div></div>
+      <div class="fig-card" data-full="assets/ed_fig1.png"><img src="assets/ed_fig1.png" alt="Extended Data Figure 1" loading="lazy" /><div class="fig-cap"><strong>Extended Data Fig. 1 · Full 93-Benchmark Stratified Performance</strong><span>Complete per-benchmark breakdown across 32 PSNR restoration, 55 [0,1] metric, and 6 physical regression tasks.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="openem">
+  <div class="wrap">
+    <div class="sec-tag">04 · Interactive Benchmark &amp; Atlas Explorer</div>
+    <h2>AtomWeaver-OpenEM v1.2 Registry</h2>
+    <p class="sec-lead">Filter all 100 Track-I supervised microscopy benchmarks and 29 Track-II cross-dimensional physical atlas cohorts directly from the cryptographically verified OpenEM v1.2 manifest.</p>
+
+    <div class="table-toolbar">
+      <button class="demo-tab active" id="tabTrack1">Track I · 100 Benchmarks</button>
+      <button class="demo-tab" id="tabTrack2">Track II · 29 Physical Atlas Cohorts</button>
+      <input type="text" id="tableSearch" placeholder="Filter by ID, material, modality, or DOI (e.g., STEM, BM180, Pt, 4D)..." />
+      <span id="rowCount" style="font-family:var(--font-mono);font-size:0.84rem;color:var(--muted);"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Dataset / Material System</th>
+            <th>Task / Dimensionality</th>
+            <th>Primary Metric / Observable</th>
+            <th>Rights &amp; Source DOI</th>
+          </tr>
+        </thead>
+        <tbody id="openemTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="citation">
+  <div class="wrap">
+    <div class="sec-tag">05 · Cite &amp; Reproduce</div>
+    <h2>BibTeX Citation</h2>
+    <div class="bib-box">
+      <button class="copy-btn" id="copyBib">Copy BibTeX</button>
+      <pre id="bibText" style="margin:0;white-space:pre-wrap;">@article{zhou2026atomweaver,
+  title   = {A Physics-Guided Foundation Model Paradigm for Data, Knowledge, and Law Recovery in Materials Electron Microscopy},
+  author  = {Zhou, Wenbo and Zhang, Yongan and Gao, Wenpei and Smith, Jacob G. and Zhang, Chao and Wu, Jianbo and Wu, Tianhao and Chen, Yuntian and Deng, Tao and Zhang, Dongxiao},
+  journal = {Submitted to Nature Machine Intelligence},
+  year    = {2026},
+  url     = {https://github.com/YonganZhang/AtomWeaver}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    AtomWeaver Open-Science Release · Code under MIT · AtomWeaver-OpenEM v1.2 under CC-BY-4.0 · Hosted on <a href="https://github.com/YonganZhang/AtomWeaver">GitHub</a> &amp; <a href="https://huggingface.co/ZhangYA9989">Hugging Face</a> · <a href="https://yonganzhang.github.io/">Yongan Zhang Homepage</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Enlarged figure" /></div>
+
+<script>
+let portalData = null;
+let currentTask = 'hrtem_denoise';
+let currentTrack = 'track1';
+
+function setSwipe(pct) {
+  const wrap = document.getElementById('swipeAfterWrap');
+  const div = document.getElementById('swipeDivider');
+  wrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  div.style.left = `${pct}%`;
+}
+
+document.getElementById('swipeSlider').addEventListener('input', (e) => setSwipe(e.target.value));
+
+function renderDemo(taskKey) {
+  if (!portalData) return;
+  currentTask = taskKey;
+  const card = portalData.demo_cards.find(d => d.task === taskKey) || portalData.demo_cards[0];
+  document.querySelectorAll('#demoTabs .demo-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.task === card.task);
+  });
+  document.getElementById('imgBefore').src = card.in_img;
+  document.getElementById('imgAfter').src = card.out_img;
+  document.getElementById('demoTitle').textContent = `${card.title} (${card.benchmark_id})`;
+  document.getElementById('demoMetric').textContent = card.metric_badge;
+
+  const r = card.expert_routing_probs;
+  const bars = [
+    ['E0 · Null Identity (Anti-Negative-Transfer)', r.E0_null_identity, false],
+    ['E1 · Crisp Local Peak & Edge Expert', r.E1_crisp_local, true],
+    ['E2 · Meso-Context & Low-Pass Expert', r.E2_meso_lowpass, false],
+    ['E3 · Polar (r, θ) 8×8 Fourier Expert', r.E3_polar_fourier, true],
+  ];
+  document.getElementById('routingBars').innerHTML = bars.map(([label, val, isRose]) => `
+    <div class="bar-row">
+      <div class="bar-head"><span>${label}</span><span style="font-family:var(--font-mono);">${(val * 100).toFixed(1)}%</span></div>
+      <div class="bar-track"><div class="bar-fill ${isRose ? 'rose' : ''}" style="width:${Math.min(100, val * 100).toFixed(1)}%"></div></div>
+    </div>
+  `).join('');
+
+  const p = card.physics_descriptor_12d;
+  const keys = ['sigma_mad', 'kappa_bragg', 'eta_aniso', 'edge_to_noise', 'freq_low_ratio', 'freq_mid_ratio', 'freq_high_ratio', 'intensity_std'];
+  document.getElementById('physGrid').innerHTML = keys.map(k => `
+    <div class="phys-chip"><span style="color:var(--muted);">${k}</span><strong>${Number(p[k] ?? 0).toFixed(3)}</strong></div>
+  `).join('');
+}
+
+function renderTable() {
+  if (!portalData) return;
+  const q = (document.getElementById('tableSearch').value || '').trim().toLowerCase();
+  const rows = currentTrack === 'track1' ? portalData.benchmarks : portalData.track2_atlas_entries;
+  const filtered = rows.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+  document.getElementById('rowCount').textContent = `Showing ${filtered.length} / ${rows.length} entries`;
+  document.getElementById('openemTbody').innerHTML = filtered.map(r => {
+    const doi = r.pub_doi && r.pub_doi.startsWith('10.')
+      ? `<a href="https://doi.org/${r.pub_doi}" target="_blank" rel="noopener">${r.pub_doi}</a>`
+      : (r.pub_doi || '—');
+    return `
+      <tr>
+        <td><span class="tag-pill">${r.id || r.record_id}</span></td>
+        <td><strong>${r.name || '—'}</strong></td>
+        <td>${r.task || '—'}</td>
+        <td style="font-family:var(--font-mono);font-size:0.81rem;">${r.metric || '—'}</td>
+        <td>${r.rights || '—'} · ${doi}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+document.getElementById('tabTrack1').addEventListener('click', () => {
+  currentTrack = 'track1';
+  document.getElementById('tabTrack1').classList.add('active');
+  document.getElementById('tabTrack2').classList.remove('active');
+  renderTable();
+});
+document.getElementById('tabTrack2').addEventListener('click', () => {
+  currentTrack = 'track2';
+  document.getElementById('tabTrack2').classList.add('active');
+  document.getElementById('tabTrack1').classList.remove('active');
+  renderTable();
+});
+document.getElementById('tableSearch').addEventListener('input', renderTable);
+
+// Lightbox
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.fig-card').forEach(card => {
+  card.addEventListener('click', () => {
+    lbImg.src = card.dataset.full;
+    lb.classList.add('open');
+  });
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+
+// Copy BibTeX
+document.getElementById('copyBib').addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('bibText').textContent);
+  const btn = document.getElementById('copyBib');
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy BibTeX', 1600);
+});
+
+// Live FastAPI custom upload connector
+document.getElementById('runLiveBtn').addEventListener('click', async () => {
+  const endpoint = document.getElementById('apiEndpoint').value.trim();
+  const fileInput = document.getElementById('userFile');
+  const statusEl = document.getElementById('liveStatus');
+  statusEl.textContent = 'Sending micrograph to frozen AtomWeaver FastAPI server...';
+  const fd = new FormData();
+  fd.append('task', currentTask);
+  fd.append('return_image', 'true');
+  if (fileInput.files && fileInput.files[0]) {
+    fd.append('file', fileInput.files[0]);
+    const reader = new FileReader();
+    reader.onload = (ev) => { document.getElementById('imgBefore').src = ev.target.result; };
+    reader.readAsDataURL(fileInput.files[0]);
+  }
+  try {
+    const resp = await fetch(endpoint, { method: 'POST', body: fd });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (data.prediction_png_base64) {
+      document.getElementById('imgAfter').src = `data:image/png;base64,${data.prediction_png_base64}`;
+    }
+    statusEl.textContent = `Live inference OK (${data.benchmark_id}) · E0=${data.expert_routing_probs.E0_null_identity}, E3=${data.expert_routing_probs.E3_polar_fourier}`;
+  } catch (err) {
+    statusEl.textContent = `Could not reach ${endpoint} (${err.message}). Start uvicorn locally or use One-Click Colab above.`;
+  }
+});
+
+// Hydrate from portal_data.json
+fetch('data/portal_data.json')
+  .then(r => r.json())
+  .then(data => {
+    portalData = data;
+    const tabs = document.getElementById('demoTabs');
+    tabs.innerHTML = data.demo_cards.map(c =>
+      `<button class="demo-tab" data-task="${c.task}">${c.title}</button>`
+    ).join('');
+    tabs.querySelectorAll('.demo-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderDemo(btn.dataset.task));
+    });
+    renderDemo(data.demo_cards[0].task);
+    renderTable();
+  })
+  .catch(err => {
+    document.getElementById('demoMetric').textContent = 'Failed to load data/portal_data.json: ' + err.message;
+  });
+</script>
+</body>
+</html>

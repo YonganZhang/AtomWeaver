@@ -1,0 +1,173 @@
+{
+  "schema_version": "phase2_wave2a_timing_and_lineage_correction_v1",
+  "generated_utc": "2026-12-17T19:43:26.962912+00:00",
+  "authorization_reference": {
+    "astra_audit_report": "_reports/_foreign_aid/20261217T192843__codex__167660/result.md",
+    "gate1_verdict": "PASS_GO_PHASE3A_MACRO_ATLAS",
+    "gate2_verdict": "SKIP_FOCUS_PHASE3",
+    "append_only_policy": "Original Phase 2 receipts remain strictly untouched and immutable."
+  },
+  "immutable_phase2_receipt_digests": {
+    "00_wave2a_pinned_manifest.json": "09fc2fdbf53fcea743f47121142fef5ce8b30919a0ce7809736a23c7c21d5293",
+    "01_download_receipts.json": "98c268ec6030dd3a31752dadc8b4cecf1c5e01e9f3c40c3f66ee85a31634a03b",
+    "02_anti_leakage_and_parent_ledger.json": "fd1944069b73bb3077187a538302ebbd3d5808af85b663c01ed14312b3f064a2",
+    "03_wave2a_cpu_admission_audit.json": "c80f17342589659c41195587d92815ed4f7592e970f3ef1da53a3492d4518ebf",
+    "04_reserve_zip_eocd_probe.json": "12b8d10ca2d349f8ac6d18e33a306b225af188c39ec76d59f2b113b76cc8aee9"
+  },
+  "correction_1_nem0019_timing_reclassification": {
+    "affected_files": [
+      {
+        "candidate_id": "NEM-0019",
+        "file_id": "60555674",
+        "filename": "BF STACK(30)_0004.dm3",
+        "detector": "BF",
+        "original_timing_status": "VERIFIED_DIGISCAN_11p4S_CADENCE_1S_QUANTIZED",
+        "original_interval_accuracy_le_5pct_verified": true,
+        "original_t1_timing_pass": true,
+        "original_t1_full_pass": false,
+        "corrected_timing_status": "TIMING_UNVERIFIED",
+        "corrected_interval_accuracy_le_5pct_verified": false,
+        "corrected_t1_timing_pass": false,
+        "corrected_t1_full_pass": false,
+        "dynamic_verdict_unchanged": "REJECT_DYNAMIC",
+        "static_verdict_unchanged": "HOLD_STATIC"
+      },
+      {
+        "candidate_id": "NEM-0019",
+        "file_id": "60555677",
+        "filename": "HAADF STACK(30)_0004.dm3",
+        "detector": "HAADF",
+        "original_timing_status": "VERIFIED_DIGISCAN_11p4S_CADENCE_1S_QUANTIZED",
+        "original_interval_accuracy_le_5pct_verified": true,
+        "original_t1_timing_pass": true,
+        "original_t1_full_pass": true,
+        "corrected_timing_status": "TIMING_UNVERIFIED",
+        "corrected_interval_accuracy_le_5pct_verified": false,
+        "corrected_t1_timing_pass": false,
+        "corrected_t1_full_pass": false,
+        "dynamic_verdict_unchanged": "REJECT_DYNAMIC",
+        "static_verdict_unchanged": "HOLD_STATIC"
+      }
+    ],
+    "quantitative_basis": {
+      "n_frames": 30,
+      "n_intervals": 29,
+      "first_timestamp": "16:58:51",
+      "last_timestamp": "17:04:21",
+      "total_span_s": 330.0,
+      "step_counts_s": {
+        "11": 18,
+        "12": 11
+      },
+      "mean_dt_s": 11.37931,
+      "theoretical_digiscan_scan_s": 11.1002,
+      "mean_vs_theoretical_pct": 2.5145,
+      "max_step_dev_from_mean_pct": 5.4545,
+      "required_threshold_pct": 5.0,
+      "defect_in_phase2_script": "scripts/01_anti_leakage_and_cpu_audit.py lines 1090-1107 accepted up to 10% step deviation despite the <=5% timing rule.",
+      "impact_on_admissions": "Zero change to admission tallies: both stacks remain REJECT_DYNAMIC (0/8 dynamic pass) and HOLD_STATIC (CNR 4.265 and 4.701 < 5.0)."
+    }
+  },
+  "correction_2_nem0019_material_and_instrument_separation": {
+    "authoritative_sidecar": {
+      "filename": "60556595_Content.txt.txt",
+      "sha256": "59d8670470befd5f3113fd7ca319b8316310e39ee84b11c65af7f7bf3bd21226"
+    },
+    "distinct_records": [
+      {
+        "material": "NiI2",
+        "file_id": "60555686",
+        "filename": "1144 STEM HAADF-BF 4.00 Mx.emd",
+        "instrument": "FEI Titan \"ChemiSTEM\"",
+        "accelerating_voltage_kV": 200,
+        "probe_current_pA": 60,
+        "channels": [
+          "HAADF",
+          "BF"
+        ],
+        "shape": [
+          2048,
+          2048
+        ],
+        "native_scale_A_per_px": 0.121992,
+        "fov_nm": [
+          24.9839,
+          24.9839
+        ],
+        "static_verdict": "PASS_STATIC",
+        "s2_width_ge_10nm_flag": true,
+        "s2_full_clearance": false,
+        "phase2_paired_diagnostic_note": "Original 03_wave2a_cpu_admission_audit.json paired_detector_diagnostics reported FeI2 STACK(30) frame 0 instead of this NiI2 1144 EMD pair; local 4x4 paired registration on this NiI2 EMD pair is computed in Phase 3A."
+      },
+      {
+        "material": "FeI2",
+        "file_ids": [
+          "60555674",
+          "60555677"
+        ],
+        "filenames": [
+          "BF STACK(30)_0004.dm3",
+          "HAADF STACK(30)_0004.dm3"
+        ],
+        "instrument": "JEOL ARM300CF",
+        "accelerating_voltage_kV": 80,
+        "probe_current_pA": 8,
+        "channels": [
+          "BF",
+          "HAADF"
+        ],
+        "shape": [
+          30,
+          1024,
+          1024
+        ],
+        "native_scale_A_per_px": 0.195826,
+        "fov_nm": [
+          20.0526,
+          20.0526
+        ],
+        "static_verdict": "HOLD_STATIC",
+        "dynamic_verdict": "REJECT_DYNAMIC",
+        "timing_status_corrected": "TIMING_UNVERIFIED"
+      }
+    ],
+    "note_on_unfetched_material": "Content.txt.txt also lists CoI2 DM4 files (JEOL ARM300CF, 80 kV, 8 pA), which were not part of the pinned Wave-2A 4-file acquisition."
+  },
+  "correction_3_nem0025_adf_lineage_and_csv_comparison": {
+    "candidate_id": "NEM-0025",
+    "publication_doi": "10.1021/acsami.9b21619",
+    "pinned_data_doi": "10.82444/warw.33796957.v1",
+    "readme_discrepancy": {
+      "readme_filename": "68635180_dataset readme.txt",
+      "readme_sha256": "19dfa2e558b44e2b64b8c99f72f7ac265c3db9088067f188acb06b3d55a8c725",
+      "readme_named_adf_file": "ADF.dm3",
+      "figshare_v1_pinned_adf_file": "ADF.dm4",
+      "pinned_adf_file_id": "68635159",
+      "pinned_adf_sha256": "2d68e4d1b307ff4878870c2ec911c78fb2027132b21e4a8914b67c9b3724cf3b",
+      "pinned_abf_file_id": "68635156",
+      "pinned_abf_sha256": "96e8d189972cea81db55f1f07c2474ffadae5b6072deda3b4341b533f8422ff1"
+    },
+    "quantitative_scale_and_profile_lineage": {
+      "adf_dm4_shape": [
+        1024,
+        2048
+      ],
+      "adf_dm4_dtype": "float32",
+      "adf_dm4_native_scale_nm_per_px": 0.0096213529,
+      "adf_dm4_native_scale_A_per_px": 0.096214,
+      "csv_filename": "68635174_ADF intensity profile.csv",
+      "csv_sha256": "1a02632c36563dc1fb2f347bb9204bf4144c7933d4455f156a72e901f984dda6",
+      "csv_rows": 672,
+      "csv_x_start_nm": 0.0,
+      "csv_x_end_nm": 6.46040813,
+      "csv_step_nm": 0.00962803,
+      "csv_step_A": 0.09628,
+      "csv_vs_dm4_scale_diff_pct": 0.0694,
+      "equivalent_off_axis_tilt_deg_if_same_scale": 2.134,
+      "full_width_row_mean_best_lag_pearson_r": 0.9786,
+      "full_width_row_mean_best_row_offset": 340,
+      "lineage_status": "SAME_IMAGE_STRUCTURE_CONSISTENT_BUT_LINE_ORIGIN_WIDTH_AND_DM3_EQUIVALENCE_UNVERIFIED",
+      "scoring_boundary": "Author CSVs are treated strictly as same-source replication checks (never independent ground truth and never used for tuning); exact line-profile x-origin, integration width, rotation, and P_up/P_down domain box boundaries remain unspecified in dataset readme.txt."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "generated_utc": "2026-12-19T00:14:10.895585+00:00",
+  "total_tests": 8,
+  "all_passed": true,
+  "manifest_sha256": "49775d4c5798023ab244d10cd84cc503bd64025c2483124b68390b11690ef14f",
+  "loader_sha256": "89dc183c29898ddd810fcc46489ab870474a15d09266b1d33631cddbcae30a6c",
+  "tests": [
+    {
+      "test": "clean_on_disk_pass",
+      "passed": true,
+      "ok": true
+    },
+    {
+      "test": "neg_empty_checksum_map",
+      "passed": true,
+      "rejected_as_expected": true
+    },
+    {
+      "test": "neg_missing_required_key",
+      "passed": true,
+      "rejected_as_expected": true
+    },
+    {
+      "test": "neg_extra_valid_eighth_checksum_key",
+      "passed": true,
+      "rejected_as_expected": true,
+      "gate_error": "EXTRA_UNEXPECTED_CHECKSUM_KEYS"
+    },
+    {
+      "test": "neg_mutated_track1_row",
+      "passed": true,
+      "rejected_as_expected": true
+    },
+    {
+      "test": "neg_mutated_track2_row",
+      "passed": true,
+      "rejected_as_expected": true
+    },
+    {
+      "test": "neg_cross_track_move_101_28_split",
+      "passed": true,
+      "rejected_as_expected": true,
+      "gate_error": "PER_TRACK_ROW_COUNT_MISMATCH"
+    },
+    {
+      "test": "readme_pins_and_experimental_filter",
+      "passed": true,
+      "exp_rows": 26
+    }
+  ]
+}
