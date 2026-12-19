@@ -1,10 +1,14 @@
 {
-  "endpoint": "http://127.0.0.1:17860/predict",
+  "endpoint": "http://127.0.0.1:17861/predict",
+  "pure_pytorch_no_scipy": true,
   "tasks": {
     "hrtem_denoise": {
       "benchmark_id": "BM180",
+      "checkpoint_file": "checkpoints/bm180_hrtem_denoise.pt",
+      "checkpoint_sha256": "d89f881c1a69ec5add2b28cc9f24780fb3bb51de14060bb9df6a232164688159",
       "clean_output": {
         "output_mean": 0.302234,
+        "output_std": 0.25045,
         "l1_delta_vs_input": 0.092226,
         "expert_routing_probs": {
           "E0_null_identity": 0.70132,
@@ -13,8 +17,10 @@
           "E3_polar_fourier": 0.11297
         }
       },
+      "clean_sigma_mad": 0.10152,
       "perturbed_sigma008_output": {
         "output_mean": 0.312342,
+        "output_std": 0.242532,
         "l1_delta_vs_input": 0.10771,
         "expert_routing_probs": {
           "E0_null_identity": 0.70147,
@@ -23,6 +29,7 @@
           "E3_polar_fourier": 0.11285
         }
       },
+      "perturbed_sigma_mad": 0.122,
       "verified_prediction_delta": 0.025592,
       "verified_sigma_mad_delta": 0.02048,
       "verified_routing_delta": 0.00015,
@@ -30,8 +37,11 @@
     },
     "pacbed_restore": {
       "benchmark_id": "BM070",
+      "checkpoint_file": "checkpoints/bm070_pacbed_restore.pt",
+      "checkpoint_sha256": "97a4a8e5f270ce49b5820c72b5cf4eb6edcf34602c013898ce7dabf80a37f9dc",
       "clean_output": {
         "output_mean": 0.489761,
+        "output_std": 0.354501,
         "l1_delta_vs_input": 0.105365,
         "expert_routing_probs": {
           "E0_null_identity": 0.80794,
@@ -40,8 +50,10 @@
           "E3_polar_fourier": 0.05274
         }
       },
+      "clean_sigma_mad": 0.11765,
       "perturbed_sigma008_output": {
         "output_mean": 0.491452,
+        "output_std": 0.340964,
         "l1_delta_vs_input": 0.11746,
         "expert_routing_probs": {
           "E0_null_identity": 0.80895,
@@ -50,6 +62,7 @@
           "E3_polar_fourier": 0.05228
         }
       },
+      "perturbed_sigma_mad": 0.13327,
       "verified_prediction_delta": 0.013786,
       "verified_sigma_mad_delta": 0.01562,
       "verified_routing_delta": 0.00101,
@@ -57,6 +70,8 @@
     },
     "catalyst_seg": {
       "benchmark_id": "BM204",
+      "checkpoint_file": "checkpoints/bm204_catalyst_seg.pt",
+      "checkpoint_sha256": "91b8cdd0597470a34a3d1d01784219b2e05d2bcef367c5b5fb3d3df64f142c6a",
       "clean_output": {
         "mean_confidence": 0.951965,
         "class_fractions": {
@@ -71,6 +86,7 @@
           "E3_polar_fourier": 0.13095
         }
       },
+      "clean_sigma_mad": 0.00301,
       "perturbed_sigma008_output": {
         "mean_confidence": 0.952694,
         "class_fractions": {
@@ -85,6 +101,7 @@
           "E3_polar_fourier": 0.12392
         }
       },
+      "perturbed_sigma_mad": 0.05853,
       "verified_prediction_delta": 0.005535,
       "verified_sigma_mad_delta": 0.05552,
       "verified_routing_delta": 0.01845,
@@ -92,9 +109,12 @@
     },
     "atomic_loc": {
       "benchmark_id": "BM007",
+      "checkpoint_file": "checkpoints/bm007_atomic_loc.pt",
+      "checkpoint_sha256": "ce2507ea1e8285ca020476cb11d04693cd522726d25d454fbad45f8592f359bb",
       "clean_output": {
         "n_detected_atoms": 91,
         "prob_mean": 0.054437,
+        "prob_max": 0.831272,
         "expert_routing_probs": {
           "E0_null_identity": 0.07645,
           "E1_crisp_local": 0.04182,
@@ -102,9 +122,11 @@
           "E3_polar_fourier": 0.4951
         }
       },
+      "clean_sigma_mad": 0.12548,
       "perturbed_sigma008_output": {
         "n_detected_atoms": 91,
         "prob_mean": 0.052489,
+        "prob_max": 0.824535,
         "expert_routing_probs": {
           "E0_null_identity": 0.07971,
           "E1_crisp_local": 0.04229,
@@ -112,6 +134,7 @@
           "E3_polar_fourier": 0.49227
         }
       },
+      "perturbed_sigma_mad": 0.14181,
       "verified_prediction_delta": 0.001948,
       "verified_sigma_mad_delta": 0.01633,
       "verified_routing_delta": 0.00326,
@@ -131,8 +154,15 @@
   },
   "upload_png_test": {
     "status": "PASS",
-    "source": "upload:tmpfjnp303d.png",
+    "input_png_sha256": "aba054a9d45c5ec5d4851d99ba7ceca2cea98de8c5582e57af23c8de27cb7a72",
+    "output_png_sha256": "3e654883c6892a96f9748315c5d88bf763aff5e04b987e24aeaadc5706de9d7f",
+    "output_png_bytes": 32462,
     "output_mean": 0.300756,
-    "png_base64_len": 43284
+    "expert_routing_probs": {
+      "E0_null_identity": 0.7012,
+      "E1_crisp_local": 0.09397,
+      "E2_meso_lowpass": 0.09174,
+      "E3_polar_fourier": 0.1131
+    }
   }
 }

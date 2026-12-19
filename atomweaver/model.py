@@ -21,7 +21,6 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from scipy.ndimage import maximum_filter
 
 
 # ---------------------------------------------------------------------------
@@ -865,9 +864,11 @@ def load_task_model(
 
 
 def detect_atomic_peaks(prob_map: np.ndarray, threshold: float = 0.40, min_distance: int = 5) -> np.ndarray:
-    """Extract sub-pixel-refined atomic column centroids (x, y) from a localization probability map."""
+    """Extract sub-pixel-refined atomic column centroids (x, y) using pure PyTorch max pooling."""
     size = 2 * min_distance + 1
-    local_max = (prob_map == maximum_filter(prob_map, size=size)) & (prob_map >= threshold)
+    t = torch.from_numpy(np.asarray(prob_map, dtype=np.float32))[None, None]
+    pooled = F.max_pool2d(t, kernel_size=size, stride=1, padding=min_distance)[0, 0].numpy()
+    local_max = (prob_map == pooled) & (prob_map >= threshold)
     ys, xs = np.nonzero(local_max)
     if len(xs) == 0:
         return np.zeros((0, 2), dtype=np.float32)

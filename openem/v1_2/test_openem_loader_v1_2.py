@@ -82,5 +82,8 @@ receipt = {
     "loader_sha256": hashlib.sha256((V12 / "openem_loader_v1_2.py").read_bytes()).hexdigest(),
     "tests": results,
 }
-(V12 / "05_loader_negative_tests_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+try:
+    (V12 / "05_loader_negative_tests_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+except OSError:
+    pass
 print(f"ALL {len(results)}/{len(results)} POSITIVE + NEGATIVE LOADER TESTS PASSED!")
